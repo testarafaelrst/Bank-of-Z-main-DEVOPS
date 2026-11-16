@@ -1,0 +1,304 @@
+name: boz-dbb-build-single
+
+# =============================================================================
+# Bank of Z — Build Individual DBB (por Programa)
+#
+# Executa o processo de compilação DBB para um único programa z/OS especificado
+# pelo usuário via workflow_dispatch. Ideal para recompilar um programa
+# específico sem acionar o pipeline completo.
+#
+# Fluxo:
+#   1. controller   — valida parâmetros e imprime resumo da execução
+#   2. clone        — clona o repositório no z/OS USS
+#   3. build        — executa o DBB apenas para o programa informado
+#   4. logs         — exibe o log de compilação detalhado
+#
+# Como disparar:
+#   GitHub → Actions → "boz-dbb-build-single" → Run workflow
+#   Informe o campo "Nome do programa" (ex: SAM1, PSAM1, ASAM1, DEVOPSPL)
+#
+# Required repository variables (Settings > Variables):
+#   ZOS_HOST          — hostname/IP do z/OS USS (ex: zos-server.empresa.com)
+#   ZOS_SSH_USER      — usuário SSH no z/OS (ex: IBMUSER)
+#   ZOS_SSH_PORT      — porta SSH do z/OS (padrão: 22)
+#   ZOS_SANDBOX_DIR   — diretório base do workspace no z/OS USS
+#   BOZ_BUILD_HLQ     — HLQ destino dos artefatos compilados (ex: BANKZ)
+#
+# Required repository secrets (Settings > Secrets):
+#   ZOS_SSH_KEY       — chave privada SSH (conteúdo PEM completo)
+#   GH_ACTIONS_PAT    — GitHub Personal Access Token para git clone no z/OS
+# =============================================================================
+
+on:
+    workflow_dispatch:
+        inputs:
+            programName:
+                description: >
+                    Nome do programa a compilar (sem extensão).
+                    Exemplos COBOL: SAM1, SAM2, SAM1LIB, PCFDEMO, DEVOPSPL, LSTCUST
+                    Exemplos PL/I:  PSAM1, PSAM2, PSAM1LIB, MACSAMP
+                    Exemplos ASM:   ASAM1, MASAM1
+                    Exemplos REXX:  RSAM1, FIB
+                required: true
+                type: string
+            buildType:
+                description: >
+                    Tipo de build DBB.
+                    pipeline = compila apenas se houver impacto (alterações detectadas)
+                    full     = força recompilação completa do programa
+                required: false
+                default: "full"
+                type: choice
+                options:
+                    - full
+                    - pipeline
+            branch:
+                description: >
+                    Branch do repositório a usar no build. Deixe em branco para usar
+                    a branch atual do workflow (main).
+                required: false
+                default: "main"
+                type: string
+
+# =============================================================================
+# Variáveis de ambiente globais — disponíveis em todos os jobs
+# =============================================================================
+env:
+    programName: ${{ github.event.inputs.programName }}
+    buildType: ${{ github.event.inputs.buildType || 'full' }}
+    targetBranch: ${{ github.event.inputs.branch || 'main' }}
+    application: ${{ github.event.repository.name }}
+    zosHost: ${{ vars.ZOS_HOST }}
+    zosPort: ${{ vars.ZOS_SSH_PORT || '22' }}
+    zosUser: ${{ vars.ZOS_SSH_USER }}
+    buildHlq: ${{ vars.BOZ_BUILD_HLQ }}
+    # Workspace isolado por run — evita conflito com execuções paralelas
+    uniqueWorkspaceId: ${{ vars.ZOS_SANDBOX_DIR }}/single-build/${{ github.repository }}/${{ github.ref_name }}/run_${{ github.run_number }}
+
+jobs:
+    # -------------------------------------------------------------------------
+    # 1. Validação e resumo dos parâmetros de entrada
+    # -------------------------------------------------------------------------
+    controller:
+        name: "1/4 — Parâmetros do Build"
+        runs-on: [self-hosted, macOS, ARM64]
+        steps:
+            - name: validate-inputs
+              run: |
+                  if [ -z "${{ env.programName }}" ]; then
+                    echo "::error:: ❌ Nome do programa não informado. Cancele e tente novamente."
+                    exit 1
+                  fi
+
+            - name: print-build-parameters
+              run: |
+                  echo " "
+                  echo "Bank of Z — Build Individual DBB"
+                  echo "=============================================="
+                  echo "Run ID        = ${{ github.run_number }}"
+                  echo "Acionado por  = ${{ github.actor }}"
+                  echo "Branch alvo   = ${{ env.targetBranch }}"
+                  echo "Programa      = ${{ env.programName }}"
+                  echo "Tipo de build = ${{ env.buildType }}"
+                  echo "Application   = ${{ env.application }}"
+                  echo "z/OS Host     = ${{ env.zosHost }}:${{ env.zosPort }}"
+                  echo "HLQ destino   = ${{ env.buildHlq }}"
+                  echo "Workspace USS = ${{ env.uniqueWorkspaceId }}"
+                  echo "=============================================="
+
+    # -------------------------------------------------------------------------
+    # 2. Clone do repositório no z/OS USS
+    # -------------------------------------------------------------------------
+    clone:
+        name: "2/4 — Clone no z/OS USS"
+        needs: controller
+        runs-on: [self-hosted, macOS, ARM64]
+        steps:
+            - name: cleanup-workspace
+              env:
+                  ZOS_SSH_KEY: ${{ secrets.ZOS_SSH_KEY }}
+              run: |
+                  KEY_FILE=$(mktemp) && chmod 600 "$KEY_FILE"
+                  echo "$ZOS_SSH_KEY" > "$KEY_FILE"
+                  ssh -i "$KEY_FILE" \
+                      -p ${{ env.zosPort }} \
+                      -o StrictHostKeyChecking=no \
+                      ${{ env.zosUser }}@${{ env.zosHost }} \
+                      "set +e; . ~/.profile 2>/dev/null; \
+                       rm -rf '${{ env.uniqueWorkspaceId }}' 2>/dev/null; \
+                       mkdir -p '${{ env.uniqueWorkspaceId }}'; \
+                       echo '[OK] ✅ Workspace preparado'"
+                  rm -f "$KEY_FILE"
+
+            - name: clone-repository-to-uss
+              env:
+                  ZOS_SSH_KEY: ${{ secrets.ZOS_SSH_KEY }}
+                  GH_ACTIONS_PAT: ${{ secrets.GH_ACTIONS_PAT }}
+              run: |
+                  KEY_FILE=$(mktemp) && chmod 600 "$KEY_FILE"
+                  echo "$ZOS_SSH_KEY" > "$KEY_FILE"
+                  ssh -i "$KEY_FILE" \
+                      -p ${{ env.zosPort }} \
+                      -o StrictHostKeyChecking=no \
+                      ${{ env.zosUser }}@${{ env.zosHost }} \
+                      ". ~/.profile && gitClone.sh \
+                        -w '${{ env.uniqueWorkspaceId }}' \
+                        -r 'https://${{ secrets.GH_ACTIONS_PAT }}@github.com/${{ github.repository }}.git' \
+                        -b '${{ env.targetBranch }}'"
+                  rm -f "$KEY_FILE"
+
+    # -------------------------------------------------------------------------
+    # 3. DBB Build — compila apenas o programa especificado
+    # -------------------------------------------------------------------------
+    build:
+        name: "3/4 — DBB Build: ${{ github.event.inputs.programName }}"
+        needs: clone
+        runs-on: [self-hosted, macOS, ARM64]
+        steps:
+            - name: run-dbb-single-build
+              env:
+                  ZOS_SSH_KEY: ${{ secrets.ZOS_SSH_KEY }}
+              run: |
+                  KEY_FILE=$(mktemp) && chmod 600 "$KEY_FILE"
+                  echo "$ZOS_SSH_KEY" > "$KEY_FILE"
+
+                  SSH_OPTS="-i $KEY_FILE -p ${{ env.zosPort }} -o StrictHostKeyChecking=no -o BatchMode=yes"
+
+                  ssh $SSH_OPTS ${{ env.zosUser }}@${{ env.zosHost }} << 'ENDSSH'
+                    set -e
+
+                    echo "::group::⚙️ Carregando ambiente z/OS"
+                    . ~/.profile || { echo "::error:: ❌ Falha ao carregar ~/.profile"; exit 1; }
+                    echo "[OK] ✅ Profile carregado"
+                    echo "[INFO] DBB_HOME = ${DBB_HOME:-não definido}"
+                    echo "[INFO] JAVA_HOME = ${JAVA_HOME:-não definido}"
+                    echo "::endgroup::"
+
+                    echo "::group::📁 Verificando repositório clonado"
+                    REPO_DIR="${{ env.uniqueWorkspaceId }}/${{ env.application }}"
+                    if [ ! -d "$REPO_DIR" ]; then
+                      echo "::error:: ❌ Repositório não encontrado em: $REPO_DIR"
+                      exit 1
+                    fi
+                    echo "[OK] ✅ Repositório encontrado: $REPO_DIR"
+                    echo "::endgroup::"
+
+                    echo "::group::🔎 Localizando fonte do programa ${{ env.programName }}"
+                    cd "$REPO_DIR"
+                    # Busca recursiva por arquivos com o nome do programa (case-insensitive)
+                    SOURCE_FILE=$(find . -type f \( \
+                      -iname "${{ env.programName }}.cbl" -o \
+                      -iname "${{ env.programName }}.cob" -o \
+                      -iname "${{ env.programName }}.pli" -o \
+                      -iname "${{ env.programName }}.pl1" -o \
+                      -iname "${{ env.programName }}.asm" -o \
+                      -iname "${{ env.programName }}.hlasm" -o \
+                      -iname "${{ env.programName }}.rexx" \
+                    \) 2>/dev/null | head -1)
+
+                    if [ -z "$SOURCE_FILE" ]; then
+                      echo "::error:: ❌ Arquivo fonte não encontrado para o programa: ${{ env.programName }}"
+                      echo "Arquivos disponíveis em src/:"
+                      find ./src -type f \( -name "*.cbl" -o -name "*.pli" -o -name "*.asm" -o -name "*.rexx" \) | sort
+                      exit 1
+                    fi
+                    echo "[OK] ✅ Fonte localizado: $SOURCE_FILE"
+                    echo "::endgroup::"
+
+                    echo "::group::🔨 Executando DBB Build"
+                    mkdir -p "${{ env.uniqueWorkspaceId }}/logs"
+
+                    export APP_HLQ="${{ env.buildHlq }}"
+                    export BANK_OF_Z_WORK_DIR="${{ env.uniqueWorkspaceId }}"
+                    export BUILD_TYPE="${{ env.buildType }}"
+                    export DBB_LOG_FOLDER="${{ env.uniqueWorkspaceId }}/logs"
+
+                    echo "[INFO] Programa     : ${{ env.programName }}"
+                    echo "[INFO] Fonte        : $SOURCE_FILE"
+                    echo "[INFO] Build type   : ${{ env.buildType }}"
+                    echo "[INFO] HLQ          : ${{ env.buildHlq }}"
+                    echo "[INFO] Log dir      : $DBB_LOG_FOLDER"
+                    echo "[INFO] Iniciando build em: $(date '+%d/%m/%Y %H:%M:%S')"
+
+                    bash .setup/pipeline-common.sh build "${{ env.buildType }}" \
+                      || { echo "::error:: ❌ Falha no DBB Build (pipeline-common.sh)"; exit 1; }
+
+                    echo "[OK] ✅ DBB Build concluído em: $(date '+%d/%m/%Y %H:%M:%S')"
+                    echo "::endgroup::"
+                  ENDSSH
+
+                  rm -f "$KEY_FILE"
+
+    # -------------------------------------------------------------------------
+    # 4. Exibição dos logs de compilação
+    # -------------------------------------------------------------------------
+    logs:
+        name: "4/4 — Logs de Compilação"
+        needs: build
+        runs-on: [self-hosted, macOS, ARM64]
+        if: always()
+        steps:
+            - name: display-build-logs
+              env:
+                  ZOS_SSH_KEY: ${{ secrets.ZOS_SSH_KEY }}
+              run: |
+                  KEY_FILE=$(mktemp) && chmod 600 "$KEY_FILE"
+                  echo "$ZOS_SSH_KEY" > "$KEY_FILE"
+
+                  SSH_OPTS="-i $KEY_FILE -p ${{ env.zosPort }} -o StrictHostKeyChecking=no -o BatchMode=yes"
+
+                  ssh $SSH_OPTS ${{ env.zosUser }}@${{ env.zosHost }} << 'ENDSSH'
+                    set +e
+                    . ~/.profile 2>/dev/null
+
+                    LOG_DIR="${{ env.uniqueWorkspaceId }}/logs"
+                    PROG="${{ env.programName }}"
+
+                    echo "::group::📋 Relatório de Build — $PROG"
+                    echo "=============================================="
+                    echo " Programa   : $PROG"
+                    echo " Tipo       : ${{ env.buildType }}"
+                    echo " HLQ        : ${{ env.buildHlq }}"
+                    echo " Workspace  : ${{ env.uniqueWorkspaceId }}"
+                    echo " Run        : ${{ github.run_number }}"
+                    echo "=============================================="
+
+                    # Exibe log específico do programa (caso exista)
+                    for EXT in cbl cob pli pl1 asm hlasm rexx; do
+                      LOG_FILE="${LOG_DIR}/compile-${PROG}.${EXT}.log"
+                      if [ -f "$LOG_FILE" ]; then
+                        echo ""
+                        echo "--- Log de compilação: $LOG_FILE ---"
+                        cat "$LOG_FILE"
+                      fi
+                    done
+
+                    # Exibe logs genéricos de build se existirem
+                    if [ -d "$LOG_DIR" ]; then
+                      for LOG in "$LOG_DIR"/*.log "$LOG_DIR"/*.lst; do
+                        [ -f "$LOG" ] || continue
+                        echo ""
+                        echo "--- $LOG ---"
+                        cat "$LOG"
+                      done
+                    else
+                      echo "[WARN] ⚠️  Diretório de logs não encontrado: $LOG_DIR"
+                    fi
+                    echo "::endgroup::"
+                  ENDSSH
+
+                  rm -f "$KEY_FILE"
+
+            - name: print-summary
+              if: always()
+              run: |
+                  echo "# 📦 Build Individual DBB — Resumo" >> $GITHUB_STEP_SUMMARY
+                  echo "" >> $GITHUB_STEP_SUMMARY
+                  echo "| Campo        | Valor |" >> $GITHUB_STEP_SUMMARY
+                  echo "|-------------|-------|" >> $GITHUB_STEP_SUMMARY
+                  echo "| **Programa**     | \`${{ env.programName }}\` |" >> $GITHUB_STEP_SUMMARY
+                  echo "| **Tipo de build**| \`${{ env.buildType }}\` |" >> $GITHUB_STEP_SUMMARY
+                  echo "| **Branch**       | \`${{ env.targetBranch }}\` |" >> $GITHUB_STEP_SUMMARY
+                  echo "| **HLQ destino**  | \`${{ env.buildHlq }}\` |" >> $GITHUB_STEP_SUMMARY
+                  echo "| **Run**          | \`${{ github.run_number }}\` |" >> $GITHUB_STEP_SUMMARY
+                  echo "| **Acionado por** | \`${{ github.actor }}\` |" >> $GITHUB_STEP_SUMMARY
