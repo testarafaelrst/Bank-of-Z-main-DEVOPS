@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bank of Z – IBM Z Banking Application</title>
+    <title>Bank of Z — IBM Z Modern Development Demo</title>
     <link rel="stylesheet" href="html/assets/style.css">
 </head>
 <body>
     <header class="header">
         <div class="header-left">
-            <span class="header-app-name">Bank of Z – IBM Z Banking Application</span>
+            <span class="header-app-name">Bank of Z — IBM Z Modern Development Demo</span>
         </div>
         <div class="header-right">
         </div>
@@ -32,7 +32,7 @@
         <div class="nav-group-label">Application Documentation</div>
         <div class="nav-section">
             <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">About Bank of Z</span>
+                <span class="nav-toggle-text">Overview</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -40,25 +40,9 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="html/pages/about-overview.html" class="nav-link" data-page-id="about-overview">Project Overview</a>
-                <a href="html/pages/about-capabilities.html" class="nav-link" data-page-id="about-capabilities">Key Capabilities</a>
-                <a href="html/pages/about-architecture-overview.html" class="nav-link" data-page-id="about-architecture-overview">Architecture Overview</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Getting Started</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="html/pages/prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
-                <a href="html/pages/installation-setup.html" class="nav-link" data-page-id="installation-setup">Installation &amp; Setup</a>
-                <a href="html/pages/environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
-                <a href="html/pages/verification.html" class="nav-link" data-page-id="verification">Verification &amp; Smoke Testing</a>
+                <a href="html/pages/about-bank-of-z.html" class="nav-link" data-page-id="about-bank-of-z">About Bank of Z</a>
+                <a href="html/pages/key-capabilities.html" class="nav-link" data-page-id="key-capabilities">Key Capabilities</a>
+                <a href="html/pages/architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
             </div>
         </div>
         <div class="nav-section">
@@ -71,14 +55,14 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="html/pages/architecture-components.html" class="nav-link" data-page-id="architecture-components">Application Components</a>
-                <a href="html/pages/architecture-flow.html" class="nav-link" data-page-id="architecture-flow">Application Flow</a>
-                <a href="html/pages/architecture-build-deployment.html" class="nav-link" data-page-id="architecture-build-deployment">Build &amp; Deployment Architecture</a>
+                <a href="html/pages/application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
+                <a href="html/pages/application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
+                <a href="html/pages/build-and-deployment.html" class="nav-link" data-page-id="build-and-deployment">Build &amp; Deployment Architecture</a>
             </div>
         </div>
         <div class="nav-section">
             <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Program Reference</span>
+                <span class="nav-toggle-text">Installation &amp; Setup</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -86,9 +70,11 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="html/pages/program-bnkmenu.html" class="nav-link" data-page-id="program-bnkmenu">BNKMENU – Main Menu Program</a>
-                <a href="html/pages/program-crdtagy2.html" class="nav-link" data-page-id="program-crdtagy2">CRDTAGY2 – Credit Agency Simulator</a>
-                <a href="html/pages/program-delacc.html" class="nav-link" data-page-id="program-delacc">DELACC – Delete Account Program</a>
+                <a href="html/pages/prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
+                <a href="html/pages/local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Tools Setup</a>
+                <a href="html/pages/deploying.html" class="nav-link" data-page-id="deploying">Deploying Bank of Z</a>
+                <a href="html/pages/environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
+                <a href="html/pages/verification.html" class="nav-link" data-page-id="verification">Installation Verification</a>
             </div>
         </div>
         <div class="nav-section">
@@ -102,9 +88,9 @@
             </button>
             <div class="nav-section-items">
                 <a href="html/pages/workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflows Overview</a>
-                <a href="html/pages/workflow-zowe-cli.html" class="nav-link" data-page-id="workflow-zowe-cli">Zowe CLI Workflow</a>
-                <a href="html/pages/workflow-grub.html" class="nav-link" data-page-id="workflow-grub">GRUB Workflow</a>
-                <a href="html/pages/workflow-best-practices.html" class="nav-link" data-page-id="workflow-best-practices">Development Best Practices</a>
+                <a href="html/pages/zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
+                <a href="html/pages/grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
+                <a href="html/pages/development-best-practices.html" class="nav-link" data-page-id="development-best-practices">Development Best Practices</a>
             </div>
         </div>
         <div class="nav-section">
@@ -117,10 +103,24 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="html/pages/tutorial-deploy.html" class="nav-link" data-page-id="tutorial-deploy">Tutorial: Deploy Bank of Z</a>
-                <a href="html/pages/tutorial-cics-enhancement.html" class="nav-link" data-page-id="tutorial-cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
-                <a href="html/pages/tutorial-incremental-build.html" class="nav-link" data-page-id="tutorial-incremental-build">Tutorial: Incremental Build</a>
-                <a href="html/pages/tutorial-debug-cics.html" class="nav-link" data-page-id="tutorial-debug-cics">Tutorial: Debug a CICS Transaction</a>
+                <a href="html/pages/deploy-bank-of-z.html" class="nav-link" data-page-id="deploy-bank-of-z">Tutorial: Deploy Bank of Z</a>
+                <a href="html/pages/cics-enhancement-scenario.html" class="nav-link" data-page-id="cics-enhancement-scenario">Tutorial: CICS Enhancement Scenario</a>
+                <a href="html/pages/incremental-build.html" class="nav-link" data-page-id="incremental-build">Tutorial: Incremental Build</a>
+                <a href="html/pages/debug-cics-transaction.html" class="nav-link" data-page-id="debug-cics-transaction">Tutorial: Debug a CICS Transaction</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Program Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="html/pages/cics-cobol-programs.html" class="nav-link" data-page-id="cics-cobol-programs">CICS COBOL Programs</a>
+                <a href="html/pages/devops-pipeline.html" class="nav-link" data-page-id="devops-pipeline">DevOps Pipeline</a>
             </div>
         </div>
         <div class="nav-section">
@@ -133,14 +133,39 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="html/pages/ref-configuration.html" class="nav-link" data-page-id="ref-configuration">Configuration Reference</a>
-                <a href="html/pages/ref-commands.html" class="nav-link" data-page-id="ref-commands">Commands Reference</a>
-                <a href="html/pages/ref-repository-structure.html" class="nav-link" data-page-id="ref-repository-structure">Repository Structure</a>
-                <a href="html/pages/ref-glossary.html" class="nav-link" data-page-id="ref-glossary">Glossary</a>
+                <a href="html/pages/configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
+                <a href="html/pages/commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="html/pages/repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
+                <a href="html/pages/glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
             </div>
         </div>
         <div class="nav-divider"></div>
         <div class="nav-group-label">Program Documentation</div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="html/sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
+            </div>
+        </div>
+        </div>
+    </div>
     <div class="nav-section">
         <button class="nav-section-toggle" type="button">
             <span class="nav-toggle-text">program</span>
@@ -191,9 +216,9 @@
                             </span>
                         </button>
                         <div class="nav-section-items">
-                            <a href="html/sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
-                            <a href="html/sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
                             <a href="html/sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                            <a href="html/sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="html/sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
                         </div>
                     </div>
                     </div>
@@ -204,109 +229,71 @@
         </div>
         </div>
     </div>
-    <div class="nav-section">
-        <button class="nav-section-toggle" type="button">
-            <span class="nav-toggle-text">docs</span>
-            <span class="nav-section-chevron">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </span>
-        </button>
-        <div class="nav-section-items">
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">about-bank-of-z</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="html/sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
-            </div>
-        </div>
-        </div>
-    </div>
             </nav>
         </aside>
         <main class="main">
             <div class="ov-page">
                 <div class="page-header">
-                    <h1 class="page-title">Bank of Z – IBM Z Banking Application</h1>
-                    <p class="page-desc">A sample enterprise banking application built on IBM Z, demonstrating modern development practices, CICS/COBOL/DB2 architecture, and end-to-end build and deployment automation.</p>
+                    <h1 class="page-title">Bank of Z — IBM Z Modern Development Demo</h1>
+                    <p class="page-desc">A sample enterprise banking application on IBM Z demonstrating modern development practices, CI/CD pipelines, and tooling for educational and proof-of-concept purposes.</p>
                 </div>
                 <div class="ov-group-heading ov-group-heading--first">Application Documentation</div>
         <div class="ov-section">
-            <span class="ov-section-title">About Bank of Z</span>
+            <span class="ov-section-title">Overview</span>
             <div class="card-grid">
-                <a href="html/pages/about-overview.html" class="card">
-                    <span class="card-title">Project Overview</span>
-                    <span class="card-description">Introduction to Bank of Z, its purpose, intended audience, and how it can be used for learning, demonstration, and proof-of-concept scenarios on IBM Z.</span>
+                <a href="html/pages/about-bank-of-z.html" class="card">
+                    <span class="card-title">About Bank of Z</span>
+                    <span class="card-description">Introduction to the Bank of Z project, its purpose, intended audience, and primary use cases.</span>
                 </a>
-                <a href="html/pages/about-capabilities.html" class="card">
+                <a href="html/pages/key-capabilities.html" class="card">
                     <span class="card-title">Key Capabilities</span>
-                    <span class="card-description">Describes the core capabilities of Bank of Z, including supported banking functions, IBM Z tooling integrations, and modernization features.</span>
+                    <span class="card-description">Highlights of the core capabilities demonstrated by Bank of Z, including tooling, automation, and modernization features.</span>
                 </a>
-                <a href="html/pages/about-architecture-overview.html" class="card">
+                <a href="html/pages/architecture-overview.html" class="card">
                     <span class="card-title">Architecture Overview</span>
-                    <span class="card-description">High-level architectural overview of Bank of Z, covering the main technology stack (CICS, COBOL, DB2) and how the components interact.</span>
-                </a>
-            </div>
-        </div>
-        <div class="ov-section">
-            <span class="ov-section-title">Getting Started</span>
-            <div class="card-grid">
-                <a href="html/pages/prerequisites.html" class="card">
-                    <span class="card-title">Prerequisites</span>
-                    <span class="card-description">All prerequisites required before installing and running Bank of Z, including IBM Z access, software versions, and tooling requirements.</span>
-                </a>
-                <a href="html/pages/installation-setup.html" class="card">
-                    <span class="card-title">Installation &amp; Setup</span>
-                    <span class="card-description">Step-by-step guide to installing Bank of Z, covering all deployment paths (direct, Zowe CLI, GRUB) and local tool setup including IDE and Zowe profiles.</span>
-                </a>
-                <a href="html/pages/environment-configuration.html" class="card">
-                    <span class="card-title">Environment Configuration</span>
-                    <span class="card-description">Details on configuring the Bank of Z environment, including system variables, dataset names, CICS region settings, and backup configuration.</span>
-                </a>
-                <a href="html/pages/verification.html" class="card">
-                    <span class="card-title">Verification &amp; Smoke Testing</span>
-                    <span class="card-description">How to verify a successful Bank of Z installation by running smoke tests, checking CICS transactions, and confirming DB2 connectivity.</span>
+                    <span class="card-description">High-level architecture of Bank of Z, covering technology stack, middleware (CICS, DB2), and design principles.</span>
                 </a>
             </div>
         </div>
         <div class="ov-section">
             <span class="ov-section-title">Architecture</span>
             <div class="card-grid">
-                <a href="html/pages/architecture-components.html" class="card">
+                <a href="html/pages/application-components.html" class="card">
                     <span class="card-title">Application Components</span>
-                    <span class="card-description">Detailed breakdown of all Bank of Z application components, including CICS programs, DB2 tables, BMS maps, copybooks, and supporting utilities.</span>
+                    <span class="card-description">Detailed breakdown of each application component, including CICS programs, DB2 tables, BMS maps, and supporting modules.</span>
                 </a>
-                <a href="html/pages/architecture-flow.html" class="card">
+                <a href="html/pages/application-flow.html" class="card">
                     <span class="card-title">Application Flow</span>
-                    <span class="card-description">End-to-end walkthrough of transaction flows within Bank of Z, from menu navigation through account management, credit scoring, and fund transfers.</span>
+                    <span class="card-description">End-to-end transaction flow across the banking application, from user input at a terminal through CICS, COBOL programs, and DB2.</span>
                 </a>
-                <a href="html/pages/architecture-build-deployment.html" class="card">
+                <a href="html/pages/build-and-deployment.html" class="card">
                     <span class="card-title">Build &amp; Deployment Architecture</span>
-                    <span class="card-description">Overview of the build pipeline and deployment architecture, including DBB (Dependency Based Build), packaging, and pipeline automation for IBM Z.</span>
+                    <span class="card-description">Overview of the build pipeline, deployment strategies, and automation tools used to compile and deploy Bank of Z artifacts.</span>
                 </a>
             </div>
         </div>
         <div class="ov-section">
-            <span class="ov-section-title">Program Reference</span>
+            <span class="ov-section-title">Installation &amp; Setup</span>
             <div class="card-grid">
-                <a href="html/pages/program-bnkmenu.html" class="card">
-                    <span class="card-title">BNKMENU – Main Menu Program</span>
-                    <span class="card-description">Reference documentation for the BNKMENU CICS COBOL program, the primary navigation hub of Bank of Z. Covers BMS screen handling, pseudo-conversational logic, option routing, and error/abend handling.</span>
+                <a href="html/pages/prerequisites.html" class="card">
+                    <span class="card-title">Prerequisites</span>
+                    <span class="card-description">Software, access, and environment requirements that must be in place before installing or running Bank of Z.</span>
                 </a>
-                <a href="html/pages/program-crdtagy2.html" class="card">
-                    <span class="card-title">CRDTAGY2 – Credit Agency Simulator</span>
-                    <span class="card-description">Reference documentation for the CRDTAGY2 CICS COBOL program. Covers asynchronous credit scoring via CICS channels and containers, random score generation, deliberate latency simulation, and timeout behavior.</span>
+                <a href="html/pages/local-tools-setup.html" class="card">
+                    <span class="card-title">Local Tools Setup</span>
+                    <span class="card-description">Step-by-step instructions for installing and configuring local developer tools, including the IDE, Zowe CLI, Zowe profiles, and GRUB.</span>
                 </a>
-                <a href="html/pages/program-delacc.html" class="card">
-                    <span class="card-title">DELACC – Delete Account Program</span>
-                    <span class="card-description">Reference documentation for the DELACC CICS COBOL program. Covers RACF security checks, DB2 account record deletion, audit trail writing to PROCTRAN, communication area conventions, and abend handling.</span>
+                <a href="html/pages/deploying.html" class="card">
+                    <span class="card-title">Deploying Bank of Z</span>
+                    <span class="card-description">All available deployment methods — direct deployment, Zowe CLI-based deployment, and GRUB-based deployment — with guidance on choosing the right approach.</span>
+                </a>
+                <a href="html/pages/environment-configuration.html" class="card">
+                    <span class="card-title">Environment Configuration</span>
+                    <span class="card-description">Configuration parameters, environment variables, and customisation options required to adapt Bank of Z to a specific z/OS environment.</span>
+                </a>
+                <a href="html/pages/verification.html" class="card">
+                    <span class="card-title">Installation Verification</span>
+                    <span class="card-description">Steps and checks to verify that the Bank of Z environment has been correctly deployed and all components are operational.</span>
                 </a>
             </div>
         </div>
@@ -315,61 +302,74 @@
             <div class="card-grid">
                 <a href="html/pages/workflow-overview.html" class="card">
                     <span class="card-title">Development Workflows Overview</span>
-                    <span class="card-description">Comparison and selection guide for the supported Bank of Z development workflows: direct mainframe editing, Zowe CLI, and GRUB.</span>
+                    <span class="card-description">Introduction to the development workflows supported by Bank of Z, with a comparison of the available approaches.</span>
                 </a>
-                <a href="html/pages/workflow-zowe-cli.html" class="card">
+                <a href="html/pages/zowe-cli-workflow.html" class="card">
                     <span class="card-title">Zowe CLI Workflow</span>
-                    <span class="card-description">Step-by-step guide to using the Zowe CLI workflow for developing, building, and deploying Bank of Z changes from a local workstation.</span>
+                    <span class="card-description">Using Zowe CLI to edit, build, and deploy Bank of Z changes from a local workstation, including profile setup and common commands.</span>
                 </a>
-                <a href="html/pages/workflow-grub.html" class="card">
+                <a href="html/pages/grub-workflow.html" class="card">
                     <span class="card-title">GRUB Workflow</span>
-                    <span class="card-description">Step-by-step guide to using the GRUB (Git Remote Utilities for Build) workflow for source control integration and automated build triggering on IBM Z.</span>
+                    <span class="card-description">Using GRUB (Git Remote Utilities for Build) to manage source code and automate builds for IBM Z artifacts directly from a Git repository.</span>
                 </a>
-                <a href="html/pages/workflow-best-practices.html" class="card">
+                <a href="html/pages/development-best-practices.html" class="card">
                     <span class="card-title">Development Best Practices</span>
-                    <span class="card-description">Recommended practices for IBM Z development with Bank of Z, covering branching strategies, incremental builds, testing, and team collaboration.</span>
+                    <span class="card-description">Recommended practices for developing, testing, and maintaining IBM Z applications, covering branching strategies, incremental builds, and code quality.</span>
                 </a>
             </div>
         </div>
         <div class="ov-section">
             <span class="ov-section-title">Tutorials</span>
             <div class="card-grid">
-                <a href="html/pages/tutorial-deploy.html" class="card">
+                <a href="html/pages/deploy-bank-of-z.html" class="card">
                     <span class="card-title">Tutorial: Deploy Bank of Z</span>
-                    <span class="card-description">Guided tutorial walking through a full end-to-end deployment of the Bank of Z application onto an IBM Z environment.</span>
+                    <span class="card-description">Guided walkthrough for performing a first full deployment of Bank of Z onto a z/OS system.</span>
                 </a>
-                <a href="html/pages/tutorial-cics-enhancement.html" class="card">
+                <a href="html/pages/cics-enhancement-scenario.html" class="card">
                     <span class="card-title">Tutorial: CICS Enhancement Scenario</span>
-                    <span class="card-description">Hands-on tutorial demonstrating how to make, build, and deploy an enhancement to a CICS program within Bank of Z.</span>
+                    <span class="card-description">Step-by-step scenario demonstrating how to extend a CICS COBOL program in Bank of Z, from code change to deployment.</span>
                 </a>
-                <a href="html/pages/tutorial-incremental-build.html" class="card">
+                <a href="html/pages/incremental-build.html" class="card">
                     <span class="card-title">Tutorial: Incremental Build</span>
-                    <span class="card-description">Tutorial on triggering and validating an incremental build in Bank of Z, demonstrating how only changed components are recompiled and redeployed.</span>
+                    <span class="card-description">Demonstrates how to trigger and manage incremental builds so that only changed IBM Z artifacts are recompiled and redeployed.</span>
                 </a>
-                <a href="html/pages/tutorial-debug-cics.html" class="card">
+                <a href="html/pages/debug-cics-transaction.html" class="card">
                     <span class="card-title">Tutorial: Debug a CICS Transaction</span>
-                    <span class="card-description">Step-by-step tutorial for debugging a CICS transaction in Bank of Z, covering how to set breakpoints, inspect storage, and diagnose abends.</span>
+                    <span class="card-description">Walkthrough for debugging a failing CICS transaction in Bank of Z, including abend analysis and use of debugging tools.</span>
+                </a>
+            </div>
+        </div>
+        <div class="ov-section">
+            <span class="ov-section-title">Program Reference</span>
+            <div class="card-grid">
+                <a href="html/pages/cics-cobol-programs.html" class="card">
+                    <span class="card-title">CICS COBOL Programs</span>
+                    <span class="card-description">Reference documentation for the core CICS COBOL programs in Bank of Z, including BNKMENU (main menu), DELACC (account deletion), and CRDTAGY2 (credit agency simulation).</span>
+                </a>
+                <a href="html/pages/devops-pipeline.html" class="card">
+                    <span class="card-title">DevOps Pipeline</span>
+                    <span class="card-description">Description of the CI/CD pipeline configuration, pipeline stages, and DevOps toolchain integration for Bank of Z.</span>
                 </a>
             </div>
         </div>
         <div class="ov-section">
             <span class="ov-section-title">Reference</span>
             <div class="card-grid">
-                <a href="html/pages/ref-configuration.html" class="card">
+                <a href="html/pages/configuration-reference.html" class="card">
                     <span class="card-title">Configuration Reference</span>
-                    <span class="card-description">Complete reference for all Bank of Z configuration parameters, dataset naming conventions, CICS definitions, and environment-level settings.</span>
+                    <span class="card-description">Complete reference for all configuration files and parameters used across Bank of Z, including backup and environment-specific settings.</span>
                 </a>
-                <a href="html/pages/ref-commands.html" class="card">
+                <a href="html/pages/commands-reference.html" class="card">
                     <span class="card-title">Commands Reference</span>
-                    <span class="card-description">Reference guide for all CLI commands, JCL jobs, and scripts used to build, deploy, and manage Bank of Z.</span>
+                    <span class="card-description">Quick-reference guide for all CLI commands, scripts, and utility invocations used to operate Bank of Z.</span>
                 </a>
-                <a href="html/pages/ref-repository-structure.html" class="card">
+                <a href="html/pages/repository-structure.html" class="card">
                     <span class="card-title">Repository Structure</span>
-                    <span class="card-description">Annotated map of the Bank of Z repository layout, explaining the purpose of each directory and key file.</span>
+                    <span class="card-description">Map of the Bank of Z repository layout, explaining the purpose of each directory and key file.</span>
                 </a>
-                <a href="html/pages/ref-glossary.html" class="card">
+                <a href="html/pages/glossary.html" class="card">
                     <span class="card-title">Glossary</span>
-                    <span class="card-description">Definitions of key terms, acronyms, and IBM Z concepts used throughout the Bank of Z documentation.</span>
+                    <span class="card-description">Definitions of IBM Z, CICS, DB2, Zowe, and project-specific terms used throughout the Bank of Z documentation.</span>
                 </a>
             </div>
         </div>

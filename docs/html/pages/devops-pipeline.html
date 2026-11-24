@@ -1,0 +1,1004 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Pipeline - Bank of Z — IBM Z Modern Development Demo</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <script src="../assets/mermaid.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            flowchart: { useMaxWidth: true }
+        });
+    </script>
+
+    <!-- Prism.js for syntax highlighting (bundled — no CDN required) -->
+    <link rel="stylesheet" href="../assets/prism-tomorrow.css">
+    <script src="../assets/prism-core.js"></script>
+    <script src="../assets/prism-languages.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Modern Development Demo</a></span>
+        </div>
+        <div class="header-right">
+        </div>
+    </header>
+    <div class="shell">
+        <aside class="sidebar" id="wiki-sidebar">
+            <nav>
+                
+        <div class="nav-home-wrap">
+            <a href="../../index.html" class="nav-home">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6.5L8 2l6 4.5V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6.5z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M6 15V9h4v6" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Application Documentation</div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Overview</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="about-bank-of-z.html" class="nav-link" data-page-id="about-bank-of-z">About Bank of Z</a>
+                <a href="key-capabilities.html" class="nav-link" data-page-id="key-capabilities">Key Capabilities</a>
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Architecture</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
+                <a href="build-and-deployment.html" class="nav-link" data-page-id="build-and-deployment">Build &amp; Deployment Architecture</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Installation &amp; Setup</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
+                <a href="local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Tools Setup</a>
+                <a href="deploying.html" class="nav-link" data-page-id="deploying">Deploying Bank of Z</a>
+                <a href="environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Installation Verification</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Development Workflows</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflows Overview</a>
+                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
+                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
+                <a href="development-best-practices.html" class="nav-link" data-page-id="development-best-practices">Development Best Practices</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Tutorials</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="deploy-bank-of-z.html" class="nav-link" data-page-id="deploy-bank-of-z">Tutorial: Deploy Bank of Z</a>
+                <a href="cics-enhancement-scenario.html" class="nav-link" data-page-id="cics-enhancement-scenario">Tutorial: CICS Enhancement Scenario</a>
+                <a href="incremental-build.html" class="nav-link" data-page-id="incremental-build">Tutorial: Incremental Build</a>
+                <a href="debug-cics-transaction.html" class="nav-link" data-page-id="debug-cics-transaction">Tutorial: Debug a CICS Transaction</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle open" type="button">
+                <span class="nav-toggle-text">Program Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items open">
+                <a href="cics-cobol-programs.html" class="nav-link" data-page-id="cics-cobol-programs">CICS COBOL Programs</a>
+                <a href="devops-pipeline.html" class="nav-link active" data-page-id="devops-pipeline">DevOps Pipeline</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
+                <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
+                <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+            </div>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Program Documentation</div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">program</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">src</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+            <div class="nav-section">
+                <button class="nav-section-toggle" type="button">
+                    <span class="nav-toggle-text">base</span>
+                    <span class="nav-section-chevron">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+                <div class="nav-section-items">
+                <div class="nav-section">
+                    <button class="nav-section-toggle" type="button">
+                        <span class="nav-toggle-text">cics</span>
+                        <span class="nav-section-chevron">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="nav-section-items">
+                    <div class="nav-section">
+                        <button class="nav-section-toggle" type="button">
+                            <span class="nav-toggle-text">cobol</span>
+                            <span class="nav-section-chevron">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="nav-section-items">
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+            </nav>
+        </aside>
+        <main class="main">
+            <div class="page-container">
+                <div class="content-layout">
+                    <div class="prose">
+                        
+                        <h1 id="devops-pipeline" tabindex="-1">DevOps Pipeline</h1>
+<p>The <strong>Bank of Z DevOps Pipeline</strong> is a seven-stage automated delivery pipeline built on IBM Z technologies. It orchestrates the full software delivery lifecycle — from planning and coding through static analysis, build, testing, deployment, and runtime monitoring — using a suite of IBM Z-native tools. The pipeline is implemented and demonstrated by the <strong>DEVOPSPL</strong> COBOL batch program, which simulates each stage’s execution, tracks outcomes, and produces a structured summary report. This document describes the pipeline’s architecture, stages, configuration, and toolchain integration.</p>
+<hr>
+<h2 id="1-overview" tabindex="-1">1. Overview</h2>
+<p>The Bank of Z CI/CD pipeline models a modern DevOps workflow adapted for IBM Z mainframe workloads. It is designed to ensure that every code change to COBOL applications passes through a consistent, traceable sequence of quality gates before reaching production. The pipeline is fully controlled by a single COBOL batch program (<code>DEVOPSPL</code>) that:</p>
+<ul>
+<li>Loads a table of <strong>7 pipeline stage definitions</strong> at initialization</li>
+<li>Executes each stage in sequence, evaluating success or failure</li>
+<li>Halts processing immediately upon detecting a failure (fail-fast behavior)</li>
+<li>Produces a structured summary report with per-stage statuses and a final return code</li>
+</ul>
+<p>The pipeline supports <strong>failure simulation</strong> via the <code>WS-FALHA-SIMULADA</code> control field, enabling teams to test abort handling, return code propagation, and downstream JCL <code>COND</code> parameter logic without modifying production code.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Program ID</td>
+<td><code>DEVOPSPL</code></td>
+</tr>
+<tr>
+<td>Program Type</td>
+<td>Batch COBOL (non-CICS, non-IMS, no MQ, no DB2)</td>
+</tr>
+<tr>
+<td>Entry Point</td>
+<td>Paragraph <code>000-MAIN</code></td>
+</tr>
+<tr>
+<td>Termination Verb</td>
+<td><code>GOBACK</code></td>
+</tr>
+<tr>
+<td>Number of Pipeline Stages</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Output Medium</td>
+<td>SYSOUT (via COBOL <code>DISPLAY</code>)</td>
+</tr>
+<tr>
+<td>Failure RC</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Success RC</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<p>The DEVOPSPL program operates as a self-contained batch unit. All pipeline stage data lives in WORKING-STORAGE; there are no external file, database, queue, or middleware dependencies at runtime. The architecture is composed of a master orchestrator paragraph (<code>000-MAIN</code>), an initialization subsystem, a stage execution engine, an abort handler, and a summary reporter.</p>
+<div class="mermaid">
+graph TD
+    A([JCL Job Step\nExec DEVOPSPL]) --> B[000-MAIN\nMaster Orchestrator]
+
+    B --> C[100-INICIALIZAR\nCapture Timestamp\nDisplay Banner]
+    C --> D[110-CARREGAR-TABELA\nLoad 7 Stage Definitions\ninto WORKING-STORAGE Table]
+
+    D --> E{Stage Execution Loop\nPERFORM VARYING WS-IDX 1 to 7}
+
+    E --> F[200-EXECUTAR-ETAPA\nDisplay Stage Info\nName / Product / Activity]
+    F --> G[240-AVALIAR-STATUS\nEvaluate Success or Failure]
+
+    G --> H{WS-IDX =\nWS-FALHA-SIMULADA?}
+    H -- NO --> I[SUCESSO\nIncrement WS-QTD-OK]
+    H -- YES --> J[FALHA\nSet ESTEIRA-ABORTADA = S\nRecord WS-IDX-FALHA]
+
+    I --> E
+    J --> K{ESTEIRA-ABORTADA?}
+
+    E -- Loop Complete or Abort --> K
+
+    K -- YES --> L[800-ABORTAR-ESTEIRA\nDisplay Alert\nMOVE 8 TO RETURN-CODE]
+    K -- NO --> M[900-RESUMO-FINAL\nNormalize Statuses\nDisplay Summary Table\nDisplay Final Banner]
+    L --> M
+
+    M --> N([GOBACK\nReturn to OS / JCL])
+
+    style A fill:#b5ead7,stroke:#5a9e82,color:#000
+    style N fill:#b5ead7,stroke:#5a9e82,color:#000
+    style J fill:#ffb7b2,stroke:#c94040,color:#000
+    style L fill:#ffb7b2,stroke:#c94040,color:#000
+    style K fill:#fff9b1,stroke:#c8b400,color:#000
+    style H fill:#fff9b1,stroke:#c8b400,color:#000
+    style M fill:#e2d9f3,stroke:#7c5cbf,color:#000
+</div>
+<p>The diagram above illustrates how control flows from the JCL job step through initialization, the stage execution loop, conditional abort handling, and finally into the summary reporter before returning to the operating system.</p>
+<hr>
+<h2 id="3-pipeline-stages" tabindex="-1">3. Pipeline Stages</h2>
+<h3 id="31-stage-definitions" tabindex="-1">3.1 Stage Definitions</h3>
+<p>Each of the seven pipeline stages maps to a named IBM Z product and a specific DevOps activity. These definitions are loaded into the <code>WS-TABELA-ETAPAS</code> WORKING-STORAGE table at initialization:</p>
+<table>
+<thead>
+<tr>
+<th>Stage #</th>
+<th>Stage Name</th>
+<th>IBM Product</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>PLAN</code></td>
+<td>IBM Z Understand / IBM EWM</td>
+<td>Impact analysis and change planning</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>CODE</code></td>
+<td>IBM Z Open Editor / IBM Developer for z/OS (IDz)</td>
+<td>COBOL code development and editing</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>Z CODE SCAN</code></td>
+<td>IBM Z Code Scan (ZCodeScan)</td>
+<td>Static quality and standards analysis</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>BUILD</code></td>
+<td>IBM Dependency Based Build (DBB)</td>
+<td>Compilation and link-edit with dependencies</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>TEST (TAZ)</code></td>
+<td>IBM Test Accelerator for Z (TAZ)</td>
+<td>Automated test execution</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>DEPLOY</code></td>
+<td>IBM Wazi Deploy</td>
+<td>Package deployment to target environment</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>MONITOR</code></td>
+<td>IBM Z Anomaly Analytics / IBM OMEGAMON</td>
+<td>Performance and anomaly monitoring</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-stage-table-data-structure" tabindex="-1">3.2 Stage Table Data Structure</h3>
+<p>Each stage entry in the <code>WS-TABELA-ETAPAS</code> table is defined as a group item <code>WS-ETAPA</code> with four elementary fields:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">01  WS-TABELA-ETAPAS.
+    05  WS-ETAPA OCCURS 7 TIMES.
+        10  WS-ET-NOME      PIC X(12).   *&gt; Stage label   e.g. &#039;Z CODE SCAN&#039;
+        10  WS-ET-PRODUTO   PIC X(50).   *&gt; IBM product name
+        10  WS-ET-ATIVIDADE PIC X(50).   *&gt; Activity description
+        10  WS-ET-STATUS    PIC X(10).   *&gt; Runtime outcome: SUCESSO / FALHA / NAO EXEC.</code></pre>
+</div>
+<p>At initialization, all four fields are set to <code>'PENDENTE'</code> via an <code>INITIALIZE … REPLACING ALPHANUMERIC DATA BY 'PENDENTE'</code> clause, establishing a clean, known-state baseline before any stage data is loaded.</p>
+<hr>
+<h2 id="4-pipeline-execution-flow" tabindex="-1">4. Pipeline Execution Flow</h2>
+<h3 id="41-initialization-phase" tabindex="-1">4.1 Initialization Phase</h3>
+<p>The pipeline begins in paragraph <code>100-INICIALIZAR</code>, which captures the system timestamp using the COBOL intrinsic function <code>CURRENT-DATE</code> and stores it in the 21-character field <code>WS-DATA-HORA</code>. The date and time are then sliced using <strong>reference modification</strong> and displayed in the pipeline header banner:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">100-INICIALIZAR.
+    MOVE FUNCTION CURRENT-DATE TO WS-DATA-HORA
+    DISPLAY &#039;DATA: &#039; WS-DATA-HORA(1:8)
+    DISPLAY &#039;HORA: &#039; WS-DATA-HORA(9:6)
+    PERFORM 110-CARREGAR-TABELA.
+
+110-CARREGAR-TABELA.
+    INITIALIZE WS-TABELA-ETAPAS
+        REPLACING ALPHANUMERIC DATA BY &#039;PENDENTE&#039;
+    MOVE &#039;PLAN&#039;          TO WS-ET-NOME(1)
+    MOVE &#039;IBM Z Understand / IBM EWM&#039;
+                         TO WS-ET-PRODUTO(1)
+    *&gt; ... (stages 2–7 loaded similarly)</code></pre>
+</div>
+<p><code>FUNCTION CURRENT-DATE</code> returns a 21-character string formatted as <code>YYYYMMDDHHMMSSCC±HHMM</code> (year, month, day, hour, minute, second, hundredths, UTC offset). Reference modification <code>WS-DATA-HORA(1:8)</code> extracts characters 1–8 (the date), and <code>WS-DATA-HORA(9:6)</code> extracts characters 9–14 (the time).</p>
+<h3 id="42-stage-execution-loop" tabindex="-1">4.2 Stage Execution Loop</h3>
+<p>The master loop in <code>000-MAIN</code> uses a <code>PERFORM VARYING</code> with a <strong>compound UNTIL condition</strong> — it exits either when all 7 stages have been processed or when a failure is detected:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">000-MAIN.
+    PERFORM 100-INICIALIZAR
+    PERFORM 200-EXECUTAR-ETAPA
+        VARYING WS-IDX FROM 1 BY 1
+        UNTIL WS-IDX &gt; WS-QTD-ETAPAS
+           OR ESTEIRA-ABORTADA
+    IF ESTEIRA-ABORTADA
+        PERFORM 800-ABORTAR-ESTEIRA
+    END-IF
+    PERFORM 900-RESUMO-FINAL
+    GOBACK.</code></pre>
+</div>
+<p>This implements <strong>fail-fast</strong> semantics: the moment a stage raises the <code>ESTEIRA-ABORTADA</code> flag, the loop exits without processing any remaining stages.</p>
+<h3 id="43-status-evaluation" tabindex="-1">4.3 Status Evaluation</h3>
+<p>For each iteration, <code>240-AVALIAR-STATUS</code> compares the current loop index against the simulated failure index. If they match, the stage is marked as failed and the abort flag is raised; otherwise, the stage is recorded as successful:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">240-AVALIAR-STATUS.
+    IF WS-IDX = WS-FALHA-SIMULADA
+        MOVE &#039;FALHA&#039;      TO WS-STATUS-ETAPA
+        MOVE WS-IDX       TO WS-IDX-FALHA
+        SET ESTEIRA-ABORTADA TO TRUE
+    ELSE
+        MOVE &#039;SUCESSO&#039;    TO WS-STATUS-ETAPA
+        ADD 1             TO WS-QTD-OK
+    END-IF
+    MOVE WS-STATUS-ETAPA TO WS-ET-STATUS(WS-IDX).</code></pre>
+</div>
+<p>The sequence diagram below illustrates one complete successful stage execution cycle:</p>
+<div class="mermaid">
+sequenceDiagram
+    participant MAIN as 000-MAIN
+    participant EXEC as 200-EXECUTAR-ETAPA
+    participant EVAL as 240-AVALIAR-STATUS
+    participant TABLE as WS-TABELA-ETAPAS
+    participant SYSOUT as SYSOUT Output
+
+    MAIN->>EXEC: PERFORM (WS-IDX = N)
+    EXEC->>SYSOUT: DISPLAY [N/7] Stage Name
+    EXEC->>SYSOUT: DISPLAY Product & Activity
+    EXEC->>EVAL: PERFORM 240-AVALIAR-STATUS
+    EVAL->>TABLE: Read WS-ET-NOME(N), WS-FALHA-SIMULADA
+    alt WS-IDX ≠ WS-FALHA-SIMULADA
+        EVAL->>TABLE: Write WS-ET-STATUS(N) = 'SUCESSO'
+        EVAL->>EVAL: ADD 1 TO WS-QTD-OK
+        EVAL-->>EXEC: Return (no abort)
+        EXEC->>SYSOUT: DISPLAY [N/7] CONCLUIDA
+        EXEC-->>MAIN: Return (loop continues)
+    else WS-IDX = WS-FALHA-SIMULADA
+        EVAL->>TABLE: Write WS-ET-STATUS(N) = 'FALHA'
+        EVAL->>EVAL: SET ESTEIRA-ABORTADA TO TRUE
+        EVAL-->>EXEC: Return (abort flagged)
+        EXEC->>SYSOUT: DISPLAY [N/7] FALHA
+        EXEC-->>MAIN: Return (loop exits)
+    end
+</div>
+<hr>
+<h2 id="5-abort-and-failure-handling" tabindex="-1">5. Abort and Failure Handling</h2>
+<h3 id="51-abort-handler--800-abortar-esteira" tabindex="-1">5.1 Abort Handler — <code>800-ABORTAR-ESTEIRA</code></h3>
+<p>When <code>ESTEIRA-ABORTADA</code> is <code>TRUE</code> after the execution loop, the abort handler emits an alert and sets <code>RETURN-CODE</code> to <code>8</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">800-ABORTAR-ESTEIRA.
+    DISPLAY &#039;[ALERTA] ESTEIRA INTERROMPIDA NA ETAPA: &#039;
+            FUNCTION TRIM(WS-ET-NOME(WS-IDX-FALHA) TRAILING)
+    MOVE 8 TO RETURN-CODE.</code></pre>
+</div>
+<p>A <code>RETURN-CODE</code> of <code>8</code> is the standard z/OS batch convention for signalling a warning-level or error condition. Downstream JCL steps can test this value via <code>COND</code> parameters or <code>IF/THEN/ELSE</code> logic, allowing dependent steps to be conditionally bypassed.</p>
+<h3 id="52-abort-flag--ws-flag-aborta" tabindex="-1">5.2 Abort Flag — <code>WS-FLAG-ABORTA</code></h3>
+<p>The abort state is managed by the field <code>WS-FLAG-ABORTA PIC X(01)</code> with two 88-level condition names:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">05  WS-FLAG-ABORTA        PIC X(01)  VALUE &#039;N&#039;.
+    88  ESTEIRA-ABORTADA             VALUE &#039;S&#039;.
+    88  ESTEIRA-EM-CURSO             VALUE &#039;N&#039;.</code></pre>
+</div>
+<p><code>SET ESTEIRA-ABORTADA TO TRUE</code> moves the character <code>'S'</code> into <code>WS-FLAG-ABORTA</code>, which satisfies the compound <code>UNTIL</code> condition in the master loop and causes it to exit on the next iteration boundary (<code>PERFORM VARYING</code> uses <code>TEST BEFORE</code> semantics by default).</p>
+<hr>
+<h2 id="6-summary-reporting" tabindex="-1">6. Summary Reporting</h2>
+<h3 id="61-final-report--900-resumo-final" tabindex="-1">6.1 Final Report — <code>900-RESUMO-FINAL</code></h3>
+<p>The summary paragraph always executes, regardless of pipeline outcome. It performs three key operations:</p>
+<ol>
+<li><strong>Status normalization</strong> — Any stage whose <code>WS-ET-STATUS</code> still holds <code>'PENDENTE'</code> (i.e., was never reached) is updated to <code>'NAO EXEC.'</code>, clearly distinguishing skipped stages from successfully executed ones.</li>
+<li><strong>Aligned display table</strong> — Each stage’s summary line is formatted using a dot-fill technique: <code>MOVE ALL '.' TO WS-RES-NOME</code> fills the 16-character display buffer with periods, then <code>MOVE WS-ET-NOME(WS-IDX) TO WS-RES-NOME</code> overwrites the left portion with the stage name, producing visual column alignment.</li>
+<li><strong>Statistics and return code</strong> — The count of successful stages (<code>WS-QTD-OK</code>) and the final <code>RETURN-CODE</code> value are displayed, followed by a success or failure banner.</li>
+</ol>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">900-RESUMO-FINAL.
+    PERFORM VARYING WS-IDX FROM 1 BY 1
+        UNTIL WS-IDX &gt; WS-QTD-ETAPAS
+        IF WS-ET-STATUS(WS-IDX) = &#039;PENDENTE&#039;
+            MOVE &#039;NAO EXEC.&#039; TO WS-ET-STATUS(WS-IDX)
+        END-IF
+        MOVE ALL &#039;.&#039;          TO WS-RES-NOME
+        MOVE WS-ET-NOME(WS-IDX) TO WS-RES-NOME
+        DISPLAY WS-RES-NOME &#039; &#039; 
+                FUNCTION TRIM(WS-ET-STATUS(WS-IDX) TRAILING)
+    END-PERFORM
+    DISPLAY &#039;ETAPAS CONCLUIDAS: &#039; WS-QTD-OK &#039; DE &#039; WS-QTD-ETAPAS
+    MOVE RETURN-CODE TO WS-RC-EXIBIR
+    DISPLAY &#039;RETURN CODE: &#039; WS-RC-EXIBIR
+    IF ESTEIRA-ABORTADA
+        DISPLAY &#039;*** ESTEIRA FINALIZADA COM FALHA ***&#039;
+    ELSE
+        DISPLAY &#039;*** ESTEIRA FINALIZADA COM SUCESSO ***&#039;
+    END-IF.</code></pre>
+</div>
+<hr>
+<h2 id="7-failure-simulation-mechanics" tabindex="-1">7. Failure Simulation Mechanics</h2>
+<h3 id="71-configuration" tabindex="-1">7.1 Configuration</h3>
+<p>The pipeline’s failure behavior is entirely controlled by the single WORKING-STORAGE field <code>WS-FALHA-SIMULADA</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">05  WS-FALHA-SIMULADA   PIC S9(04) BINARY SYNC VALUE 0.
+*&gt; Para simular falha, informe o numero da etapa em WS-FALHA-SIMULADA
+*&gt; (0 = nenhuma falha, 3 = Z CODE SCAN)</code></pre>
+</div>
+<table>
+<thead>
+<tr>
+<th><code>WS-FALHA-SIMULADA</code> Value</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code> (default)</td>
+<td>All 7 stages complete successfully; <code>RETURN-CODE = 0</code></td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Stage 1 (PLAN) fails; pipeline aborts immediately; <code>RETURN-CODE = 8</code></td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>Stage 3 (Z CODE SCAN) fails; stages 1–2 succeed; stages 4–7 show <code>NAO EXEC.</code></td>
+</tr>
+<tr>
+<td><code>7</code></td>
+<td>Stage 7 (MONITOR) fails; stages 1–6 succeed; <code>RETURN-CODE = 8</code></td>
+</tr>
+</tbody>
+</table>
+<p>This field can be overridden at runtime via a JCL <code>PARM</code> override or by a calling program, enabling targeted failure injection at any stage without code modification.</p>
+<h3 id="72-control-field-summary" tabindex="-1">7.2 Control Field Summary</h3>
+<p>The full set of WORKING-STORAGE control fields governing pipeline execution:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">01  WS-CONTROLE.
+    05  WS-IDX            PIC S9(04) BINARY SYNC VALUE 0.
+    05  WS-NUM-ETAPA      PIC 9(01)             VALUE 0.
+    05  WS-QTD-ETAPAS     PIC S9(04) BINARY SYNC VALUE 7.
+    05  WS-QTD-OK         PIC S9(04) BINARY SYNC VALUE 0.
+    05  WS-IDX-FALHA      PIC S9(04) BINARY SYNC VALUE 0.
+    05  WS-FALHA-SIMULADA PIC S9(04) BINARY SYNC VALUE 0.
+    05  WS-RC-EXIBIR      PIC S9(04) BINARY SYNC VALUE 0.
+    05  WS-FLAG-ABORTA    PIC X(01)             VALUE &#039;N&#039;.
+        88  ESTEIRA-ABORTADA                    VALUE &#039;S&#039;.
+        88  ESTEIRA-EM-CURSO                    VALUE &#039;N&#039;.
+    05  WS-STATUS-ETAPA   PIC X(10)             VALUE SPACES.
+    05  WS-DATA-HORA      PIC X(21)             VALUE SPACES.
+    05  WS-RES-NOME       PIC X(16)             VALUE SPACES.</code></pre>
+</div>
+<hr>
+<h2 id="8-devops-toolchain-integration" tabindex="-1">8. DevOps Toolchain Integration</h2>
+<h3 id="81-ibm-z-toolchain-map" tabindex="-1">8.1 IBM Z Toolchain Map</h3>
+<p>Each pipeline stage integrates with a dedicated IBM Z DevOps tool. The diagram below maps every stage to its corresponding product:</p>
+<div class="mermaid">
+graph LR
+    P1[PLAN\nStage 1] --> T1[IBM Z Understand\nIBM EWM]
+    P2[CODE\nStage 2] --> T2[IBM Z Open Editor\nIBM Developer for z/OS IDz]
+    P3[Z CODE SCAN\nStage 3] --> T3[IBM Z Code Scan\nZCodeScan]
+    P4[BUILD\nStage 4] --> T4[IBM Dependency\nBased Build DBB]
+    P5[TEST TAZ\nStage 5] --> T5[IBM Test Accelerator\nfor Z TAZ]
+    P6[DEPLOY\nStage 6] --> T6[IBM Wazi Deploy]
+    P7[MONITOR\nStage 7] --> T7[IBM Z Anomaly Analytics\nIBM OMEGAMON]
+
+    style P1 fill:#c7ceea,stroke:#6a74b8,color:#000
+    style P2 fill:#c7ceea,stroke:#6a74b8,color:#000
+    style P3 fill:#c7ceea,stroke:#6a74b8,color:#000
+    style P4 fill:#c7ceea,stroke:#6a74b8,color:#000
+    style P5 fill:#c7ceea,stroke:#6a74b8,color:#000
+    style P6 fill:#c7ceea,stroke:#6a74b8,color:#000
+    style P7 fill:#c7ceea,stroke:#6a74b8,color:#000
+    style T1 fill:#b5ead7,stroke:#5a9e82,color:#000
+    style T2 fill:#b5ead7,stroke:#5a9e82,color:#000
+    style T3 fill:#b5ead7,stroke:#5a9e82,color:#000
+    style T4 fill:#b5ead7,stroke:#5a9e82,color:#000
+    style T5 fill:#b5ead7,stroke:#5a9e82,color:#000
+    style T6 fill:#b5ead7,stroke:#5a9e82,color:#000
+    style T7 fill:#b5ead7,stroke:#5a9e82,color:#000
+</div>
+<h3 id="82-tool-descriptions" tabindex="-1">8.2 Tool Descriptions</h3>
+<ul>
+<li><strong>IBM Z Understand / IBM EWM</strong> — Used in the PLAN stage for impact analysis, change tracking, and work item management. Provides visibility into code dependencies before development begins.</li>
+<li><strong>IBM Z Open Editor / IDz</strong> — The primary development environment for COBOL editing in the CODE stage, with syntax awareness, copybook resolution, and z/OS connectivity.</li>
+<li><strong>IBM Z Code Scan (ZCodeScan)</strong> — Performs automated static analysis of COBOL source code in the Z CODE SCAN stage, enforcing coding standards and identifying quality issues before build.</li>
+<li><strong>IBM Dependency Based Build (DBB)</strong> — Manages smart, incremental compilation and link-edit in the BUILD stage, resolving inter-program dependencies to build only what has changed.</li>
+<li><strong>IBM Test Accelerator for Z (TAZ)</strong> — Runs automated unit and integration tests in the TEST stage, generating test cases and capturing coverage data for COBOL programs.</li>
+<li><strong>IBM Wazi Deploy</strong> — Handles controlled, repeatable deployment of compiled artifacts to target z/OS environments in the DEPLOY stage.</li>
+<li><strong>IBM Z Anomaly Analytics / IBM OMEGAMON</strong> — Provides post-deployment performance monitoring, anomaly detection, and alerting in the MONITOR stage.</li>
+</ul>
+<hr>
+<h2 id="9-output-and-observability" tabindex="-1">9. Output and Observability</h2>
+<h3 id="91-sysout-output-structure" tabindex="-1">9.1 SYSOUT Output Structure</h3>
+<p>All pipeline output is written to <code>SYSOUT</code> via COBOL <code>DISPLAY</code> statements. The <code>FUNCTION TRIM TRAILING</code> intrinsic function is applied throughout to strip padding from fixed-length table fields, producing clean, unpadded display text:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">200-EXECUTAR-ETAPA.
+    MOVE WS-IDX TO WS-NUM-ETAPA
+    DISPLAY &#039;[&#039; WS-NUM-ETAPA &#039;/7] ETAPA: &#039;
+            FUNCTION TRIM(WS-ET-NOME(WS-IDX) TRAILING)
+    DISPLAY &#039;[&#039; WS-NUM-ETAPA &#039;/7] PRODUTO: &#039;
+            FUNCTION TRIM(WS-ET-PRODUTO(WS-IDX) TRAILING)
+    DISPLAY &#039;[&#039; WS-NUM-ETAPA &#039;/7] ATIVIDADE: &#039;
+            FUNCTION TRIM(WS-ET-ATIVIDADE(WS-IDX) TRAILING)
+    PERFORM 240-AVALIAR-STATUS
+    DISPLAY &#039;[&#039; WS-NUM-ETAPA &#039;/7] STATUS: &#039; WS-STATUS-ETAPA.</code></pre>
+</div>
+<h3 id="92-output-sections" tabindex="-1">9.2 Output Sections</h3>
+<p>The complete SYSOUT output is organized into the following sections:</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Header Banner</td>
+<td>Pipeline title, system date (<code>YYYYMMDD</code>), system time (<code>HHMMSS</code>)</td>
+</tr>
+<tr>
+<td>Per-Stage Block</td>
+<td>Stage number, name, product, activity, and status (one block per executed stage)</td>
+</tr>
+<tr>
+<td>Abort Alert</td>
+<td><code>[ALERTA]</code> message with the name of the failing stage (only on failure)</td>
+</tr>
+<tr>
+<td>Summary Table</td>
+<td>Dot-filled aligned table of all 7 stages with final statuses</td>
+</tr>
+<tr>
+<td>Statistics</td>
+<td>Count of completed stages (e.g., <code>ETAPAS CONCLUIDAS: 3 DE 7</code>)</td>
+</tr>
+<tr>
+<td>Return Code</td>
+<td><code>RETURN CODE: 0</code> or <code>RETURN CODE: 8</code></td>
+</tr>
+<tr>
+<td>Final Banner</td>
+<td><code>*** ESTEIRA FINALIZADA COM SUCESSO ***</code> or <code>*** ESTEIRA FINALIZADA COM FALHA ***</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="93-jcl-return-code-integration" tabindex="-1">9.3 JCL Return Code Integration</h3>
+<p>The <code>RETURN-CODE</code> special register is set to <code>8</code> by <code>800-ABORTAR-ESTEIRA</code> on pipeline failure, or remains <code>0</code> on success. This value is readable by the z/OS job scheduler and can be used in downstream JCL step conditioning:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">JCL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-jcl">//STEP1    EXEC PGM=DEVOPSPL
+//STEP2    EXEC PGM=NEXTPGM,COND=(8,LE,STEP1)</code></pre>
+</div>
+<p>In this example, <code>STEP2</code> is bypassed if <code>DEVOPSPL</code> returned a code of 8 or higher, enabling conditional job stream flow control based on pipeline outcome.</p>
+
+                        <div class="related-pages">
+                            <p class="related-pages-title">Related Pages</p>
+                            <div class="card-grid">
+                                
+            <a href="build-and-deployment.html" class="card">
+                <span class="card-title">Build &amp; Deployment Architecture</span>
+                <span class="card-description">Overview of the build pipeline, deployment strategies, and automation tools used to compile and deploy Bank of Z artifacts.</span>
+            </a>
+            <a href="development-best-practices.html" class="card">
+                <span class="card-title">Development Best Practices</span>
+                <span class="card-description">Recommended practices for developing, testing, and maintaining IBM Z applications, covering branching strategies, incremental builds, and code quality.</span>
+            </a>
+            <a href="workflow-overview.html" class="card">
+                <span class="card-title">Development Workflows Overview</span>
+                <span class="card-description">Introduction to the development workflows supported by Bank of Z, with a comparison of the available approaches.</span>
+            </a>
+                            </div>
+                        </div>
+                    </div>
+                    <nav class="toc-panel" aria-label="On this page">
+  <span class="toc-panel-label">On this page</span>
+  <ul class="toc-list">
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a></li>
+<li class="toc-level-2"><a href="#3-pipeline-stages">3. Pipeline Stages</a>
+<ul>
+<li class="toc-level-3"><a href="#31-stage-definitions">3.1 Stage Definitions</a></li>
+<li class="toc-level-3"><a href="#32-stage-table-data-structure">3.2 Stage Table Data Structure</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#4-pipeline-execution-flow">4. Pipeline Execution Flow</a>
+<ul>
+<li class="toc-level-3"><a href="#41-initialization-phase">4.1 Initialization Phase</a></li>
+<li class="toc-level-3"><a href="#42-stage-execution-loop">4.2 Stage Execution Loop</a></li>
+<li class="toc-level-3"><a href="#43-status-evaluation">4.3 Status Evaluation</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#5-abort-and-failure-handling">5. Abort and Failure Handling</a>
+<ul>
+<li class="toc-level-3"><a href="#51-abort-handler--800-abortar-esteira">5.1 Abort Handler — 800-ABORTAR-ESTEIRA</a></li>
+<li class="toc-level-3"><a href="#52-abort-flag--ws-flag-aborta">5.2 Abort Flag — WS-FLAG-ABORTA</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#6-summary-reporting">6. Summary Reporting</a>
+<ul>
+<li class="toc-level-3"><a href="#61-final-report--900-resumo-final">6.1 Final Report — 900-RESUMO-FINAL</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#7-failure-simulation-mechanics">7. Failure Simulation Mechanics</a>
+<ul>
+<li class="toc-level-3"><a href="#71-configuration">7.1 Configuration</a></li>
+<li class="toc-level-3"><a href="#72-control-field-summary">7.2 Control Field Summary</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#8-devops-toolchain-integration">8. DevOps Toolchain Integration</a>
+<ul>
+<li class="toc-level-3"><a href="#81-ibm-z-toolchain-map">8.1 IBM Z Toolchain Map</a></li>
+<li class="toc-level-3"><a href="#82-tool-descriptions">8.2 Tool Descriptions</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#9-output-and-observability">9. Output and Observability</a>
+<ul>
+<li class="toc-level-3"><a href="#91-sysout-output-structure">9.1 SYSOUT Output Structure</a></li>
+<li class="toc-level-3"><a href="#92-output-sections">9.2 Output Sections</a></li>
+<li class="toc-level-3"><a href="#93-jcl-return-code-integration">9.3 JCL Return Code Integration</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+    /* toc-spy.js — highlights the active heading in the TOC panel on scroll */
+    (function () {
+      function init() {
+        var panel = document.querySelector('.toc-panel');
+        if (!panel) return;
+        var links = Array.prototype.slice.call(panel.querySelectorAll('a[href^="#"]'));
+        if (!links.length) return;
+
+        var headingIds = links.map(function (a) { return a.getAttribute('href').slice(1); });
+        var headings = headingIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+        function clearActive() {
+          panel.querySelectorAll('.toc-active').forEach(function (el) { el.classList.remove('toc-active'); });
+          panel.querySelectorAll('.toc-parent-active').forEach(function (el) { el.classList.remove('toc-parent-active'); });
+        }
+
+        function setActive(id) {
+          clearActive();
+          var link = panel.querySelector('a[href="#' + id + '"]');
+          if (!link) return;
+          link.classList.add('toc-active');
+          var li = link.closest('li');
+          if (li) {
+            var parentLi = li.parentElement && li.parentElement.closest('li');
+            if (parentLi) parentLi.classList.add('toc-parent-active');
+          }
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+            }
+          });
+        }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+    </script>
+    <script>
+    /* sidebar-toggle.js — persists open/closed state across navigation */
+    (function () {
+
+      var STORAGE_KEY = 'sb_open';
+
+      function getOpenSet() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function saveOpenSet(set) {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(set)); } catch (e) {}
+      }
+
+      function findItems(toggle) {
+        var node = toggle.nextSibling;
+        while (node) {
+          if (node.nodeType === 1 && node.classList.contains('nav-section-items'))
+            return node;
+          node = node.nextSibling;
+        }
+        return null;
+      }
+
+      function toggleKey(toggle, index) {
+        var label = (toggle.querySelector('.nav-toggle-text') || toggle).textContent.trim().replace(/\s+/g, ' ');
+        return index + ':' + label;
+      }
+
+      function openSection(toggle, items, key, set) {
+        toggle.classList.add('open');
+        items.classList.add('open');
+        if (set) set[key] = true;
+      }
+
+      function closeSection(toggle, items, key, set) {
+        toggle.classList.remove('open');
+        items.classList.remove('open');
+        if (set) set[key] = false;
+      }
+
+      function init() {
+        var sidebar = document.getElementById('wiki-sidebar');
+        var toggles = Array.prototype.slice.call(
+          document.querySelectorAll('.nav-section-toggle')
+        );
+
+        var activeIdx = -1;
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+          if (items.querySelector('.nav-link.active')) {
+            activeIdx = idx;
+          }
+        });
+
+        var savedSet = getOpenSet();
+        var openSet = savedSet || {};
+
+        if (activeIdx !== -1) {
+          openSet[toggleKey(toggles[activeIdx], activeIdx)] = true;
+        }
+
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+
+          var key = toggleKey(toggle, idx);
+          var shouldOpen = openSet[key] === true;
+
+          if (shouldOpen) {
+            toggle.classList.add('open');
+            items.classList.add('open');
+          }
+
+          toggle.addEventListener('click', function () {
+            var nowOpen = toggle.classList.contains('open');
+            if (nowOpen) {
+              closeSection(toggle, items, key, openSet);
+            } else {
+              openSection(toggle, items, key, openSet);
+            }
+            saveOpenSet(openSet);
+          });
+        });
+
+        saveOpenSet(openSet);
+
+        /* Restore sidebar scroll position after sections are expanded so the
+           scroll height is correct when we apply scrollTop. */
+        if (sidebar) {
+          try {
+            var savedScroll = sessionStorage.getItem('sb_scroll');
+            if (savedScroll !== null) { sidebar.scrollTop = parseInt(savedScroll, 10) || 0; }
+          } catch (_e) {}
+        }
+
+        window.addEventListener('pagehide', function () {
+          saveOpenSet(openSet);
+          if (sidebar) {
+            try { sessionStorage.setItem('sb_scroll', String(sidebar.scrollTop)); } catch (_e) {}
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+    </script>
+    <script>
+    /* nav-tracking.js — only stamps sessionStorage when clicking a source-file link
+       that lives inside the "Source Files" disclosure section, not from sidebar or cards. */
+    (function () {
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href.indexOf('sources/') === -1) return;
+        /* Only set referrer when the click originates from inside the Source Files
+           disclosure (.source-files-disclosure). Any other path — sidebar, cards,
+           direct navigation — must not set a referrer. */
+        if (!link.closest('.source-files-disclosure')) return;
+        try {
+          sessionStorage.setItem('wiki_referrer', JSON.stringify({
+            href: location.href,
+            title: document.title,
+            file: location.pathname.split('/').pop()
+          }));
+        } catch (_e) {}
+      });
+    })();
+    </script>
+    <footer class="wiki-footer">Made by IBM Bob Premium Package for Z</footer>
+</body>
+</html>

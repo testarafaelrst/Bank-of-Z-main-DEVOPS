@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tutorial: Debug a CICS Transaction - Bank of Z – IBM Z Modern Development Reference</title>
+    <title>Tutorial: Debug a CICS Transaction - Bank of Z — IBM Z Modern Development Demo</title>
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/mermaid.js"></script>
     <script>
@@ -23,7 +23,7 @@
 <body>
     <header class="header">
         <div class="header-left">
-            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z – IBM Z Modern Development Reference</a></span>
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Modern Development Demo</a></span>
         </div>
         <div class="header-right">
         </div>
@@ -45,7 +45,7 @@
         <div class="nav-group-label">Application Documentation</div>
         <div class="nav-section">
             <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">About Bank of Z</span>
+                <span class="nav-toggle-text">Overview</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -53,9 +53,9 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="about-overview.html" class="nav-link" data-page-id="about-overview">Project Overview</a>
-                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
+                <a href="about-bank-of-z.html" class="nav-link" data-page-id="about-bank-of-z">About Bank of Z</a>
                 <a href="key-capabilities.html" class="nav-link" data-page-id="key-capabilities">Key Capabilities</a>
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
             </div>
         </div>
         <div class="nav-section">
@@ -70,7 +70,7 @@
             <div class="nav-section-items">
                 <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
                 <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
-                <a href="build-and-deployment-arch.html" class="nav-link" data-page-id="build-and-deployment-arch">Build &amp; Deployment Architecture</a>
+                <a href="build-and-deployment.html" class="nav-link" data-page-id="build-and-deployment">Build &amp; Deployment Architecture</a>
             </div>
         </div>
         <div class="nav-section">
@@ -83,10 +83,10 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="prerequisites-env.html" class="nav-link" data-page-id="prerequisites-env">Prerequisites &amp; Environment Configuration</a>
-                <a href="deploying-options.html" class="nav-link" data-page-id="deploying-options">Deployment Options</a>
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
                 <a href="local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Tools Setup</a>
-                <a href="zowe-cli-setup.html" class="nav-link" data-page-id="zowe-cli-setup">Zowe CLI &amp; Profile Setup</a>
+                <a href="deploying.html" class="nav-link" data-page-id="deploying">Deploying Bank of Z</a>
+                <a href="environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
                 <a href="verification.html" class="nav-link" data-page-id="verification">Installation Verification</a>
             </div>
         </div>
@@ -100,9 +100,9 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflow Overview</a>
+                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflows Overview</a>
                 <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
-                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">Grub Workflow</a>
+                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
                 <a href="development-best-practices.html" class="nav-link" data-page-id="development-best-practices">Development Best Practices</a>
             </div>
         </div>
@@ -117,9 +117,23 @@
             </button>
             <div class="nav-section-items open">
                 <a href="deploy-bank-of-z.html" class="nav-link" data-page-id="deploy-bank-of-z">Tutorial: Deploy Bank of Z</a>
-                <a href="cics-enhancement.html" class="nav-link" data-page-id="cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
+                <a href="cics-enhancement-scenario.html" class="nav-link" data-page-id="cics-enhancement-scenario">Tutorial: CICS Enhancement Scenario</a>
                 <a href="incremental-build.html" class="nav-link" data-page-id="incremental-build">Tutorial: Incremental Build</a>
                 <a href="debug-cics-transaction.html" class="nav-link active" data-page-id="debug-cics-transaction">Tutorial: Debug a CICS Transaction</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Program Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="cics-cobol-programs.html" class="nav-link" data-page-id="cics-cobol-programs">CICS COBOL Programs</a>
+                <a href="devops-pipeline.html" class="nav-link" data-page-id="devops-pipeline">DevOps Pipeline</a>
             </div>
         </div>
         <div class="nav-section">
@@ -132,25 +146,10 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
                 <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
-                <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+                <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
                 <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Troubleshooting</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="troubleshooting-overview.html" class="nav-link" data-page-id="troubleshooting-overview">Troubleshooting Overview</a>
-                <a href="fix-abend-cino.html" class="nav-link" data-page-id="fix-abend-cino">Fix: OMEN ABEND CINO</a>
-                <a href="program-internals.html" class="nav-link" data-page-id="program-internals">Program Internals: CRDTAGY2 Credit Agency Simulator</a>
+                <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
             </div>
         </div>
         <div class="nav-divider"></div>
@@ -230,7 +229,9 @@
                             </span>
                         </button>
                         <div class="nav-section-items">
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
                             <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
                         </div>
                     </div>
                     </div>
@@ -249,49 +250,40 @@
                     <div class="prose">
                         
                         <h1 id="tutorial-debug-a-cics-transaction" tabindex="-1">Tutorial: Debug a CICS Transaction</h1>
-<p>This tutorial walks you through debugging the Bank of Z <code>INQCUST</code> COBOL program — the CICS customer inquiry transaction — using <strong>IBM Z Open Debug</strong> in Visual Studio Code. It covers tooling setup, debug profile configuration, breakpoint management, and how to interpret diagnostic output during a live CICS debug session.</p>
+<p>This tutorial walks through the process of debugging the Bank of Z <code>INQCUST</code> COBOL program — the CICS customer inquiry transaction — using IBM Z Open Debug in Visual Studio Code. It also covers a real-world abend analysis scenario involving the <code>OMEN</code> transaction, demonstrating how to identify, diagnose, and resolve CICS transaction failures using system logs, CEMT commands, and structured debugging workflows.</p>
 <hr>
-<h2 id="1-overview" tabindex="-1">1. Overview</h2>
-<p>The Bank of Z application exposes a customer inquiry feature through the <code>INQCUST</code> COBOL program, which runs as a CICS transaction. When a user looks up a customer from the web UI, the request travels from the browser through <strong>z/OS Connect</strong> into <strong>CICS</strong>, where <code>INQCUST</code> is executed.</p>
-<p>Debugging this transaction requires intercepting a live CICS task and attaching a source-level debugger to it — without disrupting other users sharing the same CICS region. This is achieved through two server-side daemons:</p>
-<ul>
-<li><strong>Debug Profile Service (DPS):</strong> Manages debug profiles that identify which transactions and which user IDs to intercept.</li>
-<li><strong>Remote Debug Service (RDS):</strong> Acts as a protocol bridge that routes an intercepted CICS task to a specific VS Code instance using the Debug Adapter Protocol (DAP).</li>
-</ul>
-<p>Together, they allow a developer to step through COBOL source, inspect working-storage variables, and diagnose issues in a running CICS environment safely.</p>
-<hr>
-<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
-<p>The following diagram illustrates how VS Code, the debug daemons, and the CICS region interact during a debug session.</p>
+<h2 id="1-system-architecture" tabindex="-1">1. System Architecture</h2>
+<p>The debugging infrastructure connects your local VS Code instance to a live CICS region running on z/OS through two server-side daemons: the <strong>Debug Profile Service (DPS)</strong> and the <strong>Remote Debug Service (RDS)</strong>. The DPS manages named debug profiles that selectively intercept transactions for a specific TSO user ID, while the RDS acts as a protocol bridge between the DPS and VS Code’s Debug Adapter Protocol (DAP).</p>
 <div class="mermaid">
 graph TD
-    A[Browser / Bank of Z Web UI] -->|HTTP Request| B[z/OS Connect]
-    B -->|IPIC Connection| C[CICS Region]
-    C -->|Executes| D[INQCUST COBOL Program]
-    D -->|Task Intercepted| E[Debug Profile Service DPS :8192]
-    E -->|Parks Session| F[Remote Debug Service RDS :8194]
-    F -->|DAP Protocol| G[VS Code - IBM Z Open Debug]
-    G -->|Breakpoints / Step Commands| F
+    A[VS Code + IBM Z Open Debug] -->|DAP Protocol| B[Remote Debug Service - RDS\nPort 8194]
+    B -->|Profile Lookup| C[Debug Profile Service - DPS\nPort 8192]
+    C -->|Intercept Signal| D[CICS Region\nCICSAOR1 / CICSBOZ]
+    D -->|Parks CICS Task| E[INQCUST COBOL Program]
+    F[Bank of Z Web UI] -->|Customer Lookup| G[z/OS Connect]
+    G -->|IPIC Connection| D
+    E -->|Customer Data| G
+    G -->|Response| F
 </div>
-<p>When a matching transaction is triggered under the profiled user ID, CICS suspends the task and notifies the DPS. The RDS then bridges that parked session to VS Code over the Debug Adapter Protocol, making source-level debugging possible in real time.</p>
-<h3 id="21-component-reference-table" tabindex="-1">2.1 Component Reference Table</h3>
+<p>The table below summarises the role and default port of each component in the Bank of Z debug topology:</p>
 <table>
 <thead>
 <tr>
 <th>Component</th>
 <th>Role</th>
-<th>Default Port</th>
+<th>Port (Bank of Z Default)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Debug Profile Service (DPS)</td>
-<td>Stores and serves debug profiles; identifies which transactions to intercept</td>
-<td><code>8192</code></td>
+<td>Stores and serves debug profiles; selectively intercepts transactions</td>
+<td>8192</td>
 </tr>
 <tr>
 <td>Remote Debug Service (RDS)</td>
 <td>Protocol bridge between DPS and VS Code DAP</td>
-<td><code>8194</code></td>
+<td>8194</td>
 </tr>
 <tr>
 <td>IBM Z Open Debug (VS Code)</td>
@@ -299,55 +291,56 @@ graph TD
 <td>—</td>
 </tr>
 <tr>
-<td>z/OS Connect</td>
-<td>REST-to-CICS gateway for the Bank of Z web UI</td>
+<td>CICS Region</td>
+<td>Runs <code>INQCUST</code>; parks the task when a matching DPS profile is active</td>
 <td>—</td>
 </tr>
 <tr>
-<td>CICS Region</td>
-<td>Hosts and executes the <code>INQCUST</code> program</td>
+<td>z/OS Connect</td>
+<td>Routes HTTP requests from the web UI into CICS</td>
 <td>—</td>
 </tr>
 </tbody>
 </table>
 <hr>
-<h2 id="3-prerequisites" tabindex="-1">3. Prerequisites</h2>
-<p>Before starting this tutorial, ensure the following are in place:</p>
-<ul>
-<li>The <a href="../installation-and-setup/quick-start.md">Quick Start</a> has been completed and Bank of Z is successfully built and deployed.</li>
-<li><strong>VS Code</strong> is installed with the <strong>IBM Developer for z/OS Enterprise Edition (IDzEE)</strong> extension pack, which includes IBM Z Open Debug.</li>
-<li>The Bank of Z CICS region is running and the <code>OMEN</code> transaction is reachable.</li>
-<li>The <code>INQCUST</code> load module was compiled with the <code>TEST</code> or <code>TEST(SOURCE)</code> compiler option so that a side-file listing (<code>.dbg</code>) exists on USS.</li>
-</ul>
-<hr>
-<h2 id="4-how-the-debug-flow-works" tabindex="-1">4. How the Debug Flow Works</h2>
-<p>The sequence below shows the full lifecycle of a debug session — from triggering the transaction to stepping through COBOL source in VS Code.</p>
+<h2 id="2-overview" tabindex="-1">2. Overview</h2>
+<p>The Bank of Z application exposes a customer inquiry flow driven by the <code>INQCUST</code> CICS COBOL program. When something goes wrong — whether a logic error or an infrastructure failure like a closed Transient Data Queue — you need a reliable, non-disruptive way to inspect the running program without affecting other users on the same CICS region.</p>
+<p>This tutorial covers two complementary debugging scenarios:</p>
+<ol>
+<li><strong>Interactive debugging</strong> of <code>INQCUST</code> using IBM Z Open Debug and VS Code — setting breakpoints, stepping through COBOL statements, and inspecting variables in a live CICS task.</li>
+<li><strong>Abend analysis</strong> of the <code>OMEN</code> transaction (program <code>BNKMENU</code>), which failed with abend code <code>4038</code> (<code>IOERR</code>) due to a closed Transient Data Queue (<code>CINO</code>).</li>
+</ol>
 <div class="mermaid">
-sequenceDiagram
-    participant Dev as Developer (VS Code)
-    participant DPS as Debug Profile Service (DPS :8192)
-    participant RDS as Remote Debug Service (RDS :8194)
-    participant CICS as CICS Region
-    participant App as INQCUST Program
-
-    Dev->>DPS: Create & Activate Debug Profile (INQCUST / CICSUSER)
-    Dev->>App: Trigger transaction via Bank of Z Web UI
-    CICS->>DPS: Transaction intercepted — park session
-    DPS-->>CICS: Session parked, waiting for debugger
-    Dev->>RDS: Press F5 — Connect to parked session
-    RDS->>DPS: Retrieve parked session
-    DPS-->>RDS: Session details returned
-    RDS-->>Dev: DAP session established, source loaded
-    Dev->>CICS: Step Over / Step Into / Inspect Variables
-    CICS-->>Dev: Variable values, program counter updates
-    Dev->>RDS: Disconnect (let task complete normally)
-    RDS-->>CICS: Task resumes and completes
+flowchart TD
+    A([Start]) --> B{Scenario}
+    B -->|Interactive Debug| C[Configure Zowe zOpenDebug Profile]
+    B -->|Abend Investigation| D[Read MSGUSR Logs\nDFHAC2236 / DFHAP1900]
+    C --> E[Create DPS Profile for INQCUST]
+    E --> F[Activate Profile in VS Code]
+    F --> G[Trigger Transaction via Web UI]
+    G --> H[Attach Debug Session in VS Code]
+    H --> I[Step Through COBOL / Inspect Variables]
+    D --> J[Identify Root Cause:\nTDQUEUE CINO Closed]
+    J --> K[Run CEMT S TDQUEUE CINO OPEN]
+    K --> L[Verify with CEMT I TDQUEUE CINO]
+    L --> M([Resolved])
+    I --> M
 </div>
 <hr>
-<h2 id="5-step-1--configure-the-zowe-zopendebug-profile" tabindex="-1">5. Step 1 — Configure the Zowe zOpenDebug Profile</h2>
-<p>The Bank of Z repository ships a pre-configured <code>zOpenDebug</code> profile block in <code>zowe.config.json</code> with DPS port <code>8192</code> and RDS port <code>8194</code>. You need to supply your host name and credentials in <code>zowe.config.user.json</code>.</p>
-<h3 id="51-set-the-host-in-zoweconfiguserjson" tabindex="-1">5.1 Set the Host in zowe.config.user.json</h3>
-<p>Copy <code>zowe.config.user.json.template</code> to <code>zowe.config.user.json</code> (if not already done), then open it and set the host and credentials for the <code>bank-of-z</code> profile:</p>
+<h2 id="3-prerequisites" tabindex="-1">3. Prerequisites</h2>
+<p>Before starting this tutorial, ensure that you have:</p>
+<ul>
+<li>Completed the Quick Start guide and successfully built and deployed Bank of Z.</li>
+<li>VS Code with the <strong>IBM Developer for z/OS Enterprise Edition (IDzEE)</strong> extension pack installed (includes IBM Z Open Debug).</li>
+<li>The Bank of Z CICS region is running and you can reach the <code>OMEN</code> transaction.</li>
+<li>The <code>INQCUST</code> load module was compiled with the <code>TEST</code> or <code>TEST(SOURCE)</code> compiler option so that a side-file listing (<code>.dbg</code>) exists.</li>
+</ul>
+<hr>
+<h2 id="4-interactive-debugging-inqcust" tabindex="-1">4. Interactive Debugging: <code>INQCUST</code></h2>
+<h3 id="41-configure-the-zowe-zopendebug-profile" tabindex="-1">4.1. Configure the Zowe zOpenDebug Profile</h3>
+<p>The Bank of Z repository ships a pre-configured <code>zOpenDebug</code> profile block in <code>zowe.config.json</code> with DPS port <code>8192</code> and RDS port <code>8194</code>. You need to supply the host name in <code>zowe.config.user.json</code> (copied from <code>zowe.config.user.json.template</code>).</p>
+<p><strong>Step 4.1.1 — Set the host and credentials:</strong></p>
+<p>Open <code>zowe.config.user.json</code> and populate the <code>bank-of-z</code> profile:</p>
 <div class="code-block">
   <div class="code-block-header">
     <span class="code-block-lang">JSON</span>
@@ -364,8 +357,7 @@ sequenceDiagram
   }
 }</code></pre>
 </div>
-<p>Replace <code>192.168.1.10</code> with the IP address or hostname of your z/OS system.</p>
-<h3 id="52-store-credentials-in-the-secure-credential-store" tabindex="-1">5.2 Store Credentials in the Secure Credential Store</h3>
+<p><strong>Step 4.1.2 — Store credentials in the Zowe secure credential store:</strong></p>
 <div class="code-block">
   <div class="code-block-header">
     <span class="code-block-lang">BASH</span>
@@ -373,8 +365,8 @@ sequenceDiagram
   </div>
   <pre><code class="language-bash">zowe config secure</code></pre>
 </div>
-<p>Enter your TSO user ID and password when prompted. Zowe stores these securely so they are never written in plaintext to the config file.</p>
-<h3 id="53-verify-the-debug-profile-resolves-correctly" tabindex="-1">5.3 Verify the Debug Profile Resolves Correctly</h3>
+<p>Enter your TSO user ID and password when prompted.</p>
+<p><strong>Step 4.1.3 — Verify the debug profile resolves correctly:</strong></p>
 <div class="code-block">
   <div class="code-block-header">
     <span class="code-block-lang">BASH</span>
@@ -382,14 +374,10 @@ sequenceDiagram
   </div>
   <pre><code class="language-bash">zowe config list --root</code></pre>
 </div>
-<p>Confirm that <code>bank-of-z.zOpenDebug</code> appears under <code>defaults</code> with:</p>
-<ul>
-<li><code>dpsPort: 8192</code></li>
-<li><code>rdsPort: 8194</code></li>
-</ul>
+<p>Confirm that <code>bank-of-z.zOpenDebug</code> appears under <code>defaults</code> with <code>dpsPort: 8192</code> and <code>rdsPort: 8194</code>.</p>
 <hr>
-<h2 id="6-step-2--verify-the-launch-configuration" tabindex="-1">6. Step 2 — Verify the Launch Configuration</h2>
-<p>The repository includes a ready-to-use debug launch configuration in <code>.vscode/launch.json</code>. Open it and confirm it contains the following entry:</p>
+<h3 id="42-verify-the-launch-configuration" tabindex="-1">4.2. Verify the Launch Configuration</h3>
+<p>The repository ships a ready-to-use debug launch configuration in <code>.vscode/launch.json</code>:</p>
 <div class="code-block">
   <div class="code-block-header">
     <span class="code-block-lang">JSON</span>
@@ -410,22 +398,13 @@ sequenceDiagram
   ]
 }</code></pre>
 </div>
-<blockquote>
-<p><strong>Key points:</strong></p>
-<ul>
-<li><code>type: &quot;zOpenDebug&quot;</code> activates the IBM Z Open Debug adapter.</li>
-<li><code>request: &quot;launch&quot;</code> instructs Z Open Debug to connect to a session that is <strong>already parked</strong> on the DPS — i.e., a CICS task that has been intercepted and is waiting for a debugger to attach.</li>
-<li>The <code>connection.name</code> references the Zowe profile (<code>bank-of-z.zOpenDebug</code>), which supplies the DPS/RDS host and port details automatically. No extra configuration is required.</li>
-</ul>
-</blockquote>
+<p>The <code>type: &quot;zOpenDebug&quot;</code> and <code>request: &quot;launch&quot;</code> combination tells Z Open Debug to connect to a session already <strong>parked</strong> on the DPS — that is, a CICS task that has been intercepted and is waiting for a debugger to attach. The Zowe profile supplies all connection details automatically.</p>
 <hr>
-<h2 id="7-step-3--create-a-debug-profile-service-profile" tabindex="-1">7. Step 3 — Create a Debug Profile Service Profile</h2>
-<p>The DPS profile tells CICS <strong>which programs to intercept</strong> and <strong>for which user ID</strong>. This ensures only your transactions are affected — other users on the same CICS region continue uninterrupted.</p>
-<h3 id="71-open-the-zos-debugger-profiles-view" tabindex="-1">7.1 Open the Z/OS Debugger Profiles View</h3>
-<p>In the VS Code Activity Bar, open the <strong>Zowe Explorer</strong> panel.</p>
-<h3 id="72-create-a-new-cics-debug-profile" tabindex="-1">7.2 Create a New CICS Debug Profile</h3>
-<p>In the <strong>Z/OS DEBUGGER PROFILES</strong> section, expand the <strong>Debug Profiles</strong> tree node. Right-click on <strong>CICS</strong> and select <strong>Create</strong>.</p>
-<h3 id="73-fill-in-the-profile-details" tabindex="-1">7.3 Fill In the Profile Details</h3>
+<h3 id="43-create-a-debug-profile-service-dps-profile" tabindex="-1">4.3. Create a Debug Profile Service (DPS) Profile</h3>
+<p>The DPS profile tells CICS which programs to intercept and for whom. You create it through the IBM Z Open Debug view in VS Code.</p>
+<p><strong>Step 4.3.1:</strong> In the VS Code Activity Bar, open the <strong>Zowe Explorer</strong> panel.</p>
+<p><strong>Step 4.3.2:</strong> In the <strong>Z/OS DEBUGGER PROFILES</strong> section, expand the <strong>Debug Profiles</strong> tree node. Right-click on <strong>CICS</strong> and select <strong>Create</strong>.</p>
+<p><strong>Step 4.3.3:</strong> Fill in the profile details:</p>
 <table>
 <thead>
 <tr>
@@ -440,7 +419,7 @@ sequenceDiagram
 </tr>
 <tr>
 <td>CICS system</td>
-<td>Your CICS region name, e.g. <code>CICSBOZ</code></td>
+<td>Your CICS region name, e.g., <code>CICSBOZ</code></td>
 </tr>
 <tr>
 <td>Load module / program</td>
@@ -448,55 +427,54 @@ sequenceDiagram
 </tr>
 <tr>
 <td>Qualified user ID</td>
-<td>Your TSO user ID, e.g. <code>CICSUSER</code></td>
+<td>Your TSO user ID, e.g., <code>CICSUSER</code></td>
 </tr>
 </tbody>
 </table>
 <p>Select <strong>Save</strong>. The profile is registered with the DPS on z/OS.</p>
-<h3 id="74-activate-the-profile" tabindex="-1">7.4 Activate the Profile</h3>
-<p>Right-click the newly created profile and select <strong>Activate for Debug</strong>. A bug icon with a green dot appears next to the profile to confirm it is active.</p>
+<p><strong>Step 4.3.4:</strong> Activate the profile by right-clicking it and selecting <strong>Activate for Debug</strong>. A bug icon with a green dot confirms the profile is active.</p>
 <blockquote>
-<p>With the profile active, any invocation of <code>INQCUST</code> under the specified TSO user ID (<code>CICSUSER</code>) is intercepted by CICS and parked until VS Code attaches. Transactions belonging to other user IDs are unaffected.</p>
+<p><strong>Important:</strong> With the profile active, any invocation of <code>INQCUST</code> under the specified TSO user ID is intercepted by CICS and parked until VS Code attaches. All other users are unaffected.</p>
 </blockquote>
 <hr>
-<h2 id="8-step-4--trigger-the-cics-transaction" tabindex="-1">8. Step 4 — Trigger the CICS Transaction</h2>
-<p>Open the Bank of Z web application and look up a customer whose ID starts with <code>C</code> (for example, <code>C0001</code>). The UI sends the request through the following path:</p>
-<div class="mermaid">
-graph LR
-    A[Bank of Z Web UI] -->|REST API Call| B[z/OS Connect]
-    B -->|IPIC| C[CICS Transaction]
-    C -->|Intercept by DPS| D[Session Parked]
-    D -->|Waiting for Debugger| E[VS Code Attach]
-</div>
-<blockquote>
-<p><strong>⚠️ Note on Timeout:</strong> For transactions coming from the web interface, a timeout is configured in the <code>cics.xml</code> file for z/OS Connect. In this project it is set to <strong>5 minutes</strong>. If you need longer debug sessions, edit the <code>requestTimeout</code> attribute of the <code>zosconnect_cicsIpicConnection</code> tag in <code>cics.xml</code>.</p>
-<p>The <code>cics.xml</code> file is generated by <code>.setup/setup/setup-zosconnect-server.sh</code>.</p>
-</blockquote>
-<hr>
-<h2 id="9-step-5--attach-the-debug-session-in-vs-code" tabindex="-1">9. Step 5 — Attach the Debug Session in VS Code</h2>
-<h3 id="91-open-the-run-and-debug-view" tabindex="-1">9.1 Open the Run and Debug View</h3>
-<p>In VS Code, open the <strong>Run and Debug</strong> view using:</p>
-<ul>
-<li><strong>Windows/Linux:</strong> <code>Ctrl+Shift+D</code></li>
-<li><strong>macOS:</strong> <code>⇧⌘D</code></li>
-</ul>
-<h3 id="92-select-the-launch-configuration" tabindex="-1">9.2 Select the Launch Configuration</h3>
-<p>From the configuration dropdown at the top of the panel, select:</p>
+<h3 id="44-trigger-the-cics-transaction" tabindex="-1">4.4. Trigger the CICS Transaction</h3>
+<p>Open the Bank of Z web application and look up a customer whose ID starts with <code>C</code> (for example, <code>C0001</code>). The UI sends the request along the following path:</p>
 <div class="code-block">
   <div class="code-block-header">
     <span class="code-block-lang">CODE</span>
     <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
   </div>
-  <pre><code>Z Open Debug: Connect to a parked debug session</code></pre>
+  <pre><code>Browser → z/OS Connect → CICS → INQCUST (parked, waiting for debugger)</code></pre>
 </div>
-<p>This corresponds to the entry defined in <code>.vscode/launch.json</code>.</p>
-<h3 id="93-start-the-debug-session" tabindex="-1">9.3 Start the Debug Session</h3>
-<p>Press <code>F5</code> or click the green <strong>Start Debugging</strong> arrow.</p>
-<p>Z Open Debug contacts the RDS at port <code>8194</code>, which retrieves the parked session from the DPS at port <code>8192</code>. VS Code opens the <code>INQCUST</code> COBOL source file and the program counter stops at the first intercepted statement — ready for inspection.</p>
+<blockquote>
+<p><strong>Note:</strong> A timeout is configured in the <code>cics.xml</code> file for z/OS Connect. The default for Bank of Z is <strong>5 minutes</strong>. If you need longer debug sessions, edit the <code>requestTimeout</code> attribute of the <code>zosconnect_cicsIpicConnection</code> tag in <code>cics.xml</code>. This file is generated by <code>.setup/setup/setup-zosconnect-server.sh</code>.</p>
+</blockquote>
 <hr>
-<h2 id="10-step-6--inspect-variables-and-step-through-code" tabindex="-1">10. Step 6 — Inspect Variables and Step Through Code</h2>
-<p>Once attached, use the standard VS Code debug toolbar and panels to navigate through the COBOL program.</p>
-<h3 id="101-debug-toolbar-actions" tabindex="-1">10.1 Debug Toolbar Actions</h3>
+<h3 id="45-attach-the-debug-session-in-vs-code" tabindex="-1">4.5. Attach the Debug Session in VS Code</h3>
+<div class="mermaid">
+sequenceDiagram
+    participant Dev as Developer (VS Code)
+    participant RDS as Remote Debug Service (8194)
+    participant DPS as Debug Profile Service (8192)
+    participant CICS as CICS Region
+    participant PGM as INQCUST Program
+
+    Dev->>RDS: F5 — Connect to parked session
+    RDS->>DPS: Retrieve parked session for INQCUST
+    DPS-->>RDS: Session token + program details
+    RDS-->>Dev: DAP session established
+    CICS->>PGM: Resume execution (at first intercepted line)
+    Dev->>PGM: Set breakpoints
+    Dev->>PGM: Step Over / Step Into
+    PGM-->>Dev: Variable values / program state
+</div>
+<p><strong>Step 4.5.1:</strong> Open the <strong>Run and Debug</strong> view in VS Code (<code>Ctrl+Shift+D</code> / <code>⇧⌘D</code>).</p>
+<p><strong>Step 4.5.2:</strong> From the configuration dropdown, select <strong>Z Open Debug: Connect to a parked debug session</strong>.</p>
+<p><strong>Step 4.5.3:</strong> Press <code>F5</code> or click the green <strong>Start Debugging</strong> arrow.</p>
+<p>Z Open Debug contacts the RDS at port <code>8194</code>, which retrieves the parked session from the DPS at port <code>8192</code>. VS Code opens the <code>INQCUST</code> source file and the program counter stops at the first intercepted line.</p>
+<hr>
+<h3 id="46-inspect-variables-and-step-through-code" tabindex="-1">4.6. Inspect Variables and Step Through Code</h3>
+<p>Use the standard VS Code debug toolbar and panels once attached:</p>
 <table>
 <thead>
 <tr>
@@ -509,22 +487,22 @@ graph LR
 <tr>
 <td>Continue</td>
 <td><code>F5</code></td>
-<td>Run to next breakpoint or program end</td>
+<td>Run to the next breakpoint or program end</td>
 </tr>
 <tr>
 <td>Step Over</td>
 <td><code>F10</code></td>
-<td>Execute current statement; stay at the same call level</td>
+<td>Execute current statement; stay at the same level</td>
 </tr>
 <tr>
 <td>Step Into</td>
 <td><code>F11</code></td>
-<td>Step into a called sub-program or paragraph</td>
+<td>Step into a called sub-program</td>
 </tr>
 <tr>
 <td>Step Out</td>
 <td><code>⇧F11</code></td>
-<td>Run to end of current program or paragraph</td>
+<td>Run to the end of the current program or paragraph</td>
 </tr>
 <tr>
 <td>Stop</td>
@@ -533,17 +511,164 @@ graph LR
 </tr>
 </tbody>
 </table>
-<h3 id="102-inspecting-variables" tabindex="-1">10.2 Inspecting Variables</h3>
-<ul>
-<li>Open the <strong>Variables</strong> panel on the left side of the debug view to inspect Working Storage and Linkage Section fields.</li>
-<li>Hover over a variable name in the source editor to see its current value inline.</li>
-<li>Use the <strong>Watch</strong> panel to track specific fields as you step through the program.</li>
-</ul>
-<h3 id="103-setting-breakpoints" tabindex="-1">10.3 Setting Breakpoints</h3>
-<p>Click in the <strong>gutter</strong> (left margin) next to any source line in the <code>INQCUST</code> COBOL file to set a breakpoint. A solid red circle confirms the breakpoint is verified against the loaded listing. A hollow circle indicates an unverified breakpoint — see the Troubleshooting section for resolution steps.</p>
+<blockquote>
+<p><strong>Tip:</strong> Use <strong>Disconnect</strong> (not <strong>Stop</strong>) to let the CICS task complete normally after you are done inspecting. Stopping the session issues an <code>ADBS</code> abend to the intercepted task.</p>
+</blockquote>
 <hr>
-<h2 id="11-troubleshooting" tabindex="-1">11. Troubleshooting</h2>
-<p>The table below covers the most common issues encountered during CICS debug sessions with IBM Z Open Debug.</p>
+<h2 id="5-abend-analysis-omen-transaction--bnkmenu-program" tabindex="-1">5. Abend Analysis: <code>OMEN</code> Transaction / <code>BNKMENU</code> Program</h2>
+<p>This section documents a real abend encountered in the Bank of Z CICS region <code>CICSAOR1</code>, demonstrating how to interpret CICS messages and restore service.</p>
+<h3 id="51-abend-summary" tabindex="-1">5.1. Abend Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Job ID</strong></td>
+<td>STC02872</td>
+</tr>
+<tr>
+<td><strong>CICS Region</strong></td>
+<td>CICSAOR1</td>
+</tr>
+<tr>
+<td><strong>Transaction</strong></td>
+<td>OMEN</td>
+</tr>
+<tr>
+<td><strong>Program</strong></td>
+<td>BNKMENU</td>
+</tr>
+<tr>
+<td><strong>Abend Code</strong></td>
+<td><code>4038</code> (<code>IOERR</code>)</td>
+</tr>
+<tr>
+<td><strong>Date/Time</strong></td>
+<td>24/10/2026 17:14:56 and 17:15:33</td>
+</tr>
+<tr>
+<td><strong>User</strong></td>
+<td>RAFAELT (terminals 0189 / 0190)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="52-root-cause-analysis" tabindex="-1">5.2. Root Cause Analysis</h3>
+<p>The Transient Data Queue (TDQUEUE) <code>CINO</code> — an <strong>intrapartition output queue</strong> used by <code>BNKMENU</code> — was <strong>closed</strong> in region <code>CICSAOR1</code>. The program attempted to open it dynamically:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">CODE</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code>SET TDQUEUE(CINO) OPENSTATUS(OPEN)</code></pre>
+</div>
+<p>CICS responded with:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">CODE</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code>RESP(IOERR) RESP2(14)</code></pre>
+</div>
+<p><code>RESP2(14)</code> maps to <code>SYSIDERR</code>, meaning the VSAM dataset associated with the TDQUEUE was not found in the catalog. This caused CICS to issue abend code <code>4038</code> (<code>IOERR</code>), logged by message <code>DFHAC2236</code>.</p>
+<hr>
+<h3 id="53-evidence-from-cics-logs-msgusr--dd-106" tabindex="-1">5.3. Evidence from CICS Logs (MSGUSR — DD 106)</h3>
+<p>The following messages were captured from the <code>MSGUSR</code> sysout:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">CODE</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code>DFHAP1900 10/24/2026 17:14:56 CICSAOR1 MVS10189 RAFAELT OMEN
+          SET TDQUEUE(CINO) OPENSTATUS(OPEN) RESP(IOERR) RESP2(14).
+
+DFHAC2236 10/24/2026 17:14:56 CICSAOR1
+          Transaction OMEN transaction number 69904 abend 4038
+          in program BNKMENU term 0189.</code></pre>
+</div>
+<p>The sequence of events was:</p>
+<div class="mermaid">
+sequenceDiagram
+    participant U as User RAFAELT (term 0189)
+    participant CICS as CICS Region CICSAOR1
+    participant BNKMENU as Program BNKMENU
+    participant TD as TDQUEUE CINO
+
+    U->>CICS: Invoke OMEN transaction
+    CICS->>BNKMENU: Dispatch BNKMENU
+    BNKMENU->>TD: SET TDQUEUE(CINO) OPENSTATUS(OPEN)
+    TD-->>BNKMENU: RESP(IOERR) RESP2(14) — VSAM dataset not in catalog
+    BNKMENU-->>CICS: Abend 4038 (IOERR)
+    CICS-->>U: DFHAC2236 — Transaction abended
+</div>
+<hr>
+<h3 id="54-resolution-steps" tabindex="-1">5.4. Resolution Steps</h3>
+<h4 id="541-close-active-debug-sessions" tabindex="-1">5.4.1. Close Active Debug Sessions</h4>
+<p>The terminals <code>0189</code> and <code>0190</code> for user <code>RAFAELT</code> were terminated by the system (messages <code>DFHZC3462</code> / <code>DFHZC6966</code>). The <code>EQADPFMB</code> file confirmed only one active DPS profile (<code>JCMARCA</code>) — no pending profiles for <code>RAFAELT</code>.</p>
+<h4 id="542-open-the-tdqueue-cino" tabindex="-1">5.4.2. Open the TDQUEUE CINO</h4>
+<blockquote>
+<p><strong>Note:</strong> The user <code>RAFAELT</code> did <strong>not</strong> have RACF <code>UPDATE</code> authority on the <code>MVS.MODIFY.STC.CICSAOR1.CICSAOR1 CL(OPERCMDS)</code> resource (only <code>READ</code> was allowed). A CICS administrator must execute the following command.</p>
+</blockquote>
+<p><strong>Option A — CEMT command on the MVS console:</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">CODE</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code>F CICSAOR1,CEMT S TDQUEUE(CINO) OPEN</code></pre>
+</div>
+<p><strong>Option B — Submit the corrective JCL with an authorized user ID:</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">JCL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-jcl">//FIXCINO  JOB (ACCT),&#039;FIX CINO TDQUEUE&#039;,CLASS=A,MSGCLASS=H,
+//         MSGLEVEL=(1,1),NOTIFY=&amp;SYSUID
+//*---------------------------------------------------------*
+//* CORRECTION: OPEN TDQUEUE CINO IN REGION CICSAOR1        *
+//* ABEND 4038  TRANSACTION OMEN / PROGRAM BNKMENU          *
+//*---------------------------------------------------------*
+//STEP1    EXEC PGM=IKJEFT01,REGION=0M
+//SYSTSPRT DD SYSOUT=*
+//SYSTSIN  DD *
+  CONSOLE
+  F CICSAOR1,CEMT S TDQUEUE(CINO) OPEN
+  F CICSAOR1,CEMT I TDQUEUE(CINO)
+  END
+/*</code></pre>
+</div>
+<h4 id="543-verify-post-correction-status" tabindex="-1">5.4.3. Verify Post-Correction Status</h4>
+<p>After executing the command, confirm the queue is open:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">CODE</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code>F CICSAOR1,CEMT I TDQUEUE(CINO)</code></pre>
+</div>
+<p>Expected output:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">CODE</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code>STATUS(  OPEN ) ...</code></pre>
+</div>
+<p>Then ask the user to re-execute the <code>OMEN</code> transaction and confirm that no further <code>DFHAC2236</code> messages with abend <code>4038</code> appear in <code>MSGUSR</code>.</p>
+<hr>
+<h3 id="55-prevention-recommendations" tabindex="-1">5.5. Prevention Recommendations</h3>
+<ol>
+<li><strong>Investigate why <code>CINO</code> was closed</strong> — determine whether the associated VSAM dataset failed or was explicitly closed via <code>CEMT S TDQUEUE(CINO) CLOSE</code>.</li>
+<li><strong>Review <code>DEBUGTOOL=NO</code> in the SIT</strong> — with this parameter active in <code>CICSAOR1</code>, z/OS Debugger sessions that terminate abruptly can leave enclaves in an inconsistent state (<code>CEE2529S</code>), causing cascading failures.</li>
+<li><strong>Define the CINO VSAM dataset as <code>RECOVERABLE</code> in the CSD</strong> — this ensures the queue is automatically reopened after a failure, without manual operator intervention.</li>
+</ol>
+<hr>
+<h2 id="6-troubleshooting-reference" tabindex="-1">6. Troubleshooting Reference</h2>
 <table>
 <thead>
 <tr>
@@ -555,33 +680,38 @@ graph LR
 <tbody>
 <tr>
 <td>VS Code cannot connect to a parked session</td>
-<td>Transaction ran and completed before <code>F5</code> was pressed; profile was not active</td>
-<td>Ensure the DPS profile is <strong>activated</strong> before triggering the transaction, then trigger it again</td>
+<td>Transaction completed before <code>F5</code> was pressed; DPS profile was not active</td>
+<td>Activate the DPS profile <strong>before</strong> triggering the transaction, then trigger again</td>
 </tr>
 <tr>
 <td>Source not shown — only assembler disassembly</td>
-<td>Listing file not found or <code>.zdx.json</code> path is incorrect</td>
+<td>Listing file not found or <code>.zdx.json</code> path is wrong</td>
 <td>Verify the USS listing path in <code>.zdx.json</code>; confirm the build produced a <code>.dbg</code> side file</td>
 </tr>
 <tr>
 <td>CICS transaction abends with <code>ADBS</code></td>
-<td>Debug session was <strong>stopped</strong> (terminated) rather than disconnected</td>
-<td>Use <strong>Disconnect</strong> instead of <strong>Stop</strong> to let the CICS task complete normally</td>
+<td>Debug session was terminated (Stop) rather than disconnected</td>
+<td>Use <strong>Disconnect</strong> instead of <strong>Stop</strong> to let the task complete normally</td>
 </tr>
 <tr>
 <td>Other users’ transactions are being intercepted</td>
-<td>DPS profile <code>userId</code> field was left blank or wildcarded</td>
+<td>DPS profile <code>userId</code> field left blank or wildcarded</td>
 <td>Edit the profile and set <code>userId</code> to your specific TSO user ID</td>
 </tr>
 <tr>
 <td>RDS connection refused</td>
-<td>Port <code>8194</code> is blocked or the RDS started task is not running</td>
-<td>Check network access to the z/OS host on port <code>8194</code>; verify the RDS started task is active</td>
+<td>Port <code>8194</code> blocked or RDS started task is not running</td>
+<td>Check network access to z/OS host on port <code>8194</code>; verify the RDS started task</td>
 </tr>
 <tr>
 <td>Breakpoints shown as unverified (hollow circles)</td>
 <td>Source file in VS Code does not match the listing file on z/OS</td>
-<td>Ensure you are viewing the same source version that was compiled; rebuild and redeploy if necessary</td>
+<td>Ensure you are viewing the same source version that was compiled; rebuild if necessary</td>
+</tr>
+<tr>
+<td>Abend <code>4038</code> (<code>IOERR</code>) on TDQUEUE operation</td>
+<td>TDQUEUE closed; associated VSAM dataset missing from catalog</td>
+<td>Run <code>CEMT S TDQUEUE(&lt;name&gt;) OPEN</code> with an authorized ID; verify VSAM dataset in catalog</td>
 </tr>
 </tbody>
 </table>
@@ -590,17 +720,17 @@ graph LR
                             <p class="related-pages-title">Related Pages</p>
                             <div class="card-grid">
                                 
-            <a href="cics-enhancement.html" class="card">
+            <a href="cics-cobol-programs.html" class="card">
+                <span class="card-title">CICS COBOL Programs</span>
+                <span class="card-description">Reference documentation for the core CICS COBOL programs in Bank of Z, including BNKMENU (main menu), DELACC (account deletion), and CRDTAGY2 (credit agency simulation).</span>
+            </a>
+            <a href="cics-enhancement-scenario.html" class="card">
                 <span class="card-title">Tutorial: CICS Enhancement Scenario</span>
-                <span class="card-description">Tutorial demonstrating how to extend and enhance a CICS transaction in Bank of Z, illustrating a realistic application modernization or feature-addition scenario.</span>
+                <span class="card-description">Step-by-step scenario demonstrating how to extend a CICS COBOL program in Bank of Z, from code change to deployment.</span>
             </a>
-            <a href="troubleshooting-overview.html" class="card">
-                <span class="card-title">Troubleshooting Overview</span>
-                <span class="card-description">General troubleshooting guidance for Bank of Z, covering common installation, deployment, and runtime issues with diagnostic steps and resolution strategies.</span>
-            </a>
-            <a href="fix-abend-cino.html" class="card">
-                <span class="card-title">Fix: OMEN ABEND CINO</span>
-                <span class="card-description">Targeted fix guide for resolving the OMEN ABEND CINO error in Bank of Z CICS transactions, including root cause analysis, corrective steps, and verification.</span>
+            <a href="verification.html" class="card">
+                <span class="card-title">Installation Verification</span>
+                <span class="card-description">Steps and checks to verify that the Bank of Z environment has been correctly deployed and all components are operational.</span>
             </a>
                             </div>
                         </div>
@@ -608,46 +738,35 @@ graph LR
                     <nav class="toc-panel" aria-label="On this page">
   <span class="toc-panel-label">On this page</span>
   <ul class="toc-list">
-<li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
-<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
-<ul>
-<li class="toc-level-3"><a href="#21-component-reference-table">2.1 Component Reference Table</a></li>
-</ul>
-</li>
+<li class="toc-level-2"><a href="#1-system-architecture">1. System Architecture</a></li>
+<li class="toc-level-2"><a href="#2-overview">2. Overview</a></li>
 <li class="toc-level-2"><a href="#3-prerequisites">3. Prerequisites</a></li>
-<li class="toc-level-2"><a href="#4-how-the-debug-flow-works">4. How the Debug Flow Works</a></li>
-<li class="toc-level-2"><a href="#5-step-1--configure-the-zowe-zopendebug-profile">5. Step 1 — Configure the Zowe zOpenDebug Profile</a>
+<li class="toc-level-2"><a href="#4-interactive-debugging-inqcust">4. Interactive Debugging: INQCUST</a>
 <ul>
-<li class="toc-level-3"><a href="#51-set-the-host-in-zoweconfiguserjson">5.1 Set the Host in zowe.config.user.json</a></li>
-<li class="toc-level-3"><a href="#52-store-credentials-in-the-secure-credential-store">5.2 Store Credentials in the Secure Credential Store</a></li>
-<li class="toc-level-3"><a href="#53-verify-the-debug-profile-resolves-correctly">5.3 Verify the Debug Profile Resolves Correctly</a></li>
+<li class="toc-level-3"><a href="#41-configure-the-zowe-zopendebug-profile">4.1. Configure the Zowe zOpenDebug Profile</a></li>
+<li class="toc-level-3"><a href="#42-verify-the-launch-configuration">4.2. Verify the Launch Configuration</a></li>
+<li class="toc-level-3"><a href="#43-create-a-debug-profile-service-dps-profile">4.3. Create a Debug Profile Service (DPS) Profile</a></li>
+<li class="toc-level-3"><a href="#44-trigger-the-cics-transaction">4.4. Trigger the CICS Transaction</a></li>
+<li class="toc-level-3"><a href="#45-attach-the-debug-session-in-vs-code">4.5. Attach the Debug Session in VS Code</a></li>
+<li class="toc-level-3"><a href="#46-inspect-variables-and-step-through-code">4.6. Inspect Variables and Step Through Code</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#6-step-2--verify-the-launch-configuration">6. Step 2 — Verify the Launch Configuration</a></li>
-<li class="toc-level-2"><a href="#7-step-3--create-a-debug-profile-service-profile">7. Step 3 — Create a Debug Profile Service Profile</a>
+<li class="toc-level-2"><a href="#5-abend-analysis-omen-transaction--bnkmenu-program">5. Abend Analysis: OMEN Transaction / BNKMENU Program</a>
 <ul>
-<li class="toc-level-3"><a href="#71-open-the-zos-debugger-profiles-view">7.1 Open the Z/OS Debugger Profiles View</a></li>
-<li class="toc-level-3"><a href="#72-create-a-new-cics-debug-profile">7.2 Create a New CICS Debug Profile</a></li>
-<li class="toc-level-3"><a href="#73-fill-in-the-profile-details">7.3 Fill In the Profile Details</a></li>
-<li class="toc-level-3"><a href="#74-activate-the-profile">7.4 Activate the Profile</a></li>
+<li class="toc-level-3"><a href="#51-abend-summary">5.1. Abend Summary</a></li>
+<li class="toc-level-3"><a href="#52-root-cause-analysis">5.2. Root Cause Analysis</a></li>
+<li class="toc-level-3"><a href="#53-evidence-from-cics-logs-msgusr--dd-106">5.3. Evidence from CICS Logs (MSGUSR — DD 106)</a></li>
+<li class="toc-level-3"><a href="#54-resolution-steps">5.4. Resolution Steps</a>
+<ul>
+<li class="toc-level-4"><a href="#541-close-active-debug-sessions">5.4.1. Close Active Debug Sessions</a></li>
+<li class="toc-level-4"><a href="#542-open-the-tdqueue-cino">5.4.2. Open the TDQUEUE CINO</a></li>
+<li class="toc-level-4"><a href="#543-verify-post-correction-status">5.4.3. Verify Post-Correction Status</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#8-step-4--trigger-the-cics-transaction">8. Step 4 — Trigger the CICS Transaction</a></li>
-<li class="toc-level-2"><a href="#9-step-5--attach-the-debug-session-in-vs-code">9. Step 5 — Attach the Debug Session in VS Code</a>
-<ul>
-<li class="toc-level-3"><a href="#91-open-the-run-and-debug-view">9.1 Open the Run and Debug View</a></li>
-<li class="toc-level-3"><a href="#92-select-the-launch-configuration">9.2 Select the Launch Configuration</a></li>
-<li class="toc-level-3"><a href="#93-start-the-debug-session">9.3 Start the Debug Session</a></li>
+<li class="toc-level-3"><a href="#55-prevention-recommendations">5.5. Prevention Recommendations</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#10-step-6--inspect-variables-and-step-through-code">10. Step 6 — Inspect Variables and Step Through Code</a>
-<ul>
-<li class="toc-level-3"><a href="#101-debug-toolbar-actions">10.1 Debug Toolbar Actions</a></li>
-<li class="toc-level-3"><a href="#102-inspecting-variables">10.2 Inspecting Variables</a></li>
-<li class="toc-level-3"><a href="#103-setting-breakpoints">10.3 Setting Breakpoints</a></li>
-</ul>
-</li>
-<li class="toc-level-2"><a href="#11-troubleshooting">11. Troubleshooting</a></li>
+<li class="toc-level-2"><a href="#6-troubleshooting-reference">6. Troubleshooting Reference</a></li>
 </ul>
 
 </nav>

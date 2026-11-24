@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prerequisites - Bank of Z – IBM Z Banking Application</title>
+    <title>Prerequisites - Bank of Z — IBM Z Modern Development Demo</title>
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/mermaid.js"></script>
     <script>
@@ -23,7 +23,7 @@
 <body>
     <header class="header">
         <div class="header-left">
-            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z – IBM Z Banking Application</a></span>
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Modern Development Demo</a></span>
         </div>
         <div class="header-right">
         </div>
@@ -45,7 +45,7 @@
         <div class="nav-group-label">Application Documentation</div>
         <div class="nav-section">
             <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">About Bank of Z</span>
+                <span class="nav-toggle-text">Overview</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -53,25 +53,9 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="about-overview.html" class="nav-link" data-page-id="about-overview">Project Overview</a>
-                <a href="about-capabilities.html" class="nav-link" data-page-id="about-capabilities">Key Capabilities</a>
-                <a href="about-architecture-overview.html" class="nav-link" data-page-id="about-architecture-overview">Architecture Overview</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle open" type="button">
-                <span class="nav-toggle-text">Getting Started</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items open">
-                <a href="prerequisites.html" class="nav-link active" data-page-id="prerequisites">Prerequisites</a>
-                <a href="installation-setup.html" class="nav-link" data-page-id="installation-setup">Installation &amp; Setup</a>
-                <a href="environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
-                <a href="verification.html" class="nav-link" data-page-id="verification">Verification &amp; Smoke Testing</a>
+                <a href="about-bank-of-z.html" class="nav-link" data-page-id="about-bank-of-z">About Bank of Z</a>
+                <a href="key-capabilities.html" class="nav-link" data-page-id="key-capabilities">Key Capabilities</a>
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
             </div>
         </div>
         <div class="nav-section">
@@ -84,24 +68,26 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="architecture-components.html" class="nav-link" data-page-id="architecture-components">Application Components</a>
-                <a href="architecture-flow.html" class="nav-link" data-page-id="architecture-flow">Application Flow</a>
-                <a href="architecture-build-deployment.html" class="nav-link" data-page-id="architecture-build-deployment">Build &amp; Deployment Architecture</a>
+                <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
+                <a href="build-and-deployment.html" class="nav-link" data-page-id="build-and-deployment">Build &amp; Deployment Architecture</a>
             </div>
         </div>
         <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Program Reference</span>
+            <button class="nav-section-toggle open" type="button">
+                <span class="nav-toggle-text">Installation &amp; Setup</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </span>
             </button>
-            <div class="nav-section-items">
-                <a href="program-bnkmenu.html" class="nav-link" data-page-id="program-bnkmenu">BNKMENU – Main Menu Program</a>
-                <a href="program-crdtagy2.html" class="nav-link" data-page-id="program-crdtagy2">CRDTAGY2 – Credit Agency Simulator</a>
-                <a href="program-delacc.html" class="nav-link" data-page-id="program-delacc">DELACC – Delete Account Program</a>
+            <div class="nav-section-items open">
+                <a href="prerequisites.html" class="nav-link active" data-page-id="prerequisites">Prerequisites</a>
+                <a href="local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Tools Setup</a>
+                <a href="deploying.html" class="nav-link" data-page-id="deploying">Deploying Bank of Z</a>
+                <a href="environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Installation Verification</a>
             </div>
         </div>
         <div class="nav-section">
@@ -115,9 +101,9 @@
             </button>
             <div class="nav-section-items">
                 <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflows Overview</a>
-                <a href="workflow-zowe-cli.html" class="nav-link" data-page-id="workflow-zowe-cli">Zowe CLI Workflow</a>
-                <a href="workflow-grub.html" class="nav-link" data-page-id="workflow-grub">GRUB Workflow</a>
-                <a href="workflow-best-practices.html" class="nav-link" data-page-id="workflow-best-practices">Development Best Practices</a>
+                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
+                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
+                <a href="development-best-practices.html" class="nav-link" data-page-id="development-best-practices">Development Best Practices</a>
             </div>
         </div>
         <div class="nav-section">
@@ -130,10 +116,24 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="tutorial-deploy.html" class="nav-link" data-page-id="tutorial-deploy">Tutorial: Deploy Bank of Z</a>
-                <a href="tutorial-cics-enhancement.html" class="nav-link" data-page-id="tutorial-cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
-                <a href="tutorial-incremental-build.html" class="nav-link" data-page-id="tutorial-incremental-build">Tutorial: Incremental Build</a>
-                <a href="tutorial-debug-cics.html" class="nav-link" data-page-id="tutorial-debug-cics">Tutorial: Debug a CICS Transaction</a>
+                <a href="deploy-bank-of-z.html" class="nav-link" data-page-id="deploy-bank-of-z">Tutorial: Deploy Bank of Z</a>
+                <a href="cics-enhancement-scenario.html" class="nav-link" data-page-id="cics-enhancement-scenario">Tutorial: CICS Enhancement Scenario</a>
+                <a href="incremental-build.html" class="nav-link" data-page-id="incremental-build">Tutorial: Incremental Build</a>
+                <a href="debug-cics-transaction.html" class="nav-link" data-page-id="debug-cics-transaction">Tutorial: Debug a CICS Transaction</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Program Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="cics-cobol-programs.html" class="nav-link" data-page-id="cics-cobol-programs">CICS COBOL Programs</a>
+                <a href="devops-pipeline.html" class="nav-link" data-page-id="devops-pipeline">DevOps Pipeline</a>
             </div>
         </div>
         <div class="nav-section">
@@ -146,14 +146,39 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="ref-configuration.html" class="nav-link" data-page-id="ref-configuration">Configuration Reference</a>
-                <a href="ref-commands.html" class="nav-link" data-page-id="ref-commands">Commands Reference</a>
-                <a href="ref-repository-structure.html" class="nav-link" data-page-id="ref-repository-structure">Repository Structure</a>
-                <a href="ref-glossary.html" class="nav-link" data-page-id="ref-glossary">Glossary</a>
+                <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
+                <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
+                <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
             </div>
         </div>
         <div class="nav-divider"></div>
         <div class="nav-group-label">Program Documentation</div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
+            </div>
+        </div>
+        </div>
+    </div>
     <div class="nav-section">
         <button class="nav-section-toggle" type="button">
             <span class="nav-toggle-text">program</span>
@@ -204,9 +229,9 @@
                             </span>
                         </button>
                         <div class="nav-section-items">
-                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
-                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
                             <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
                         </div>
                     </div>
                     </div>
@@ -217,89 +242,109 @@
         </div>
         </div>
     </div>
-    <div class="nav-section">
-        <button class="nav-section-toggle" type="button">
-            <span class="nav-toggle-text">docs</span>
-            <span class="nav-section-chevron">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </span>
-        </button>
-        <div class="nav-section-items">
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">about-bank-of-z</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
-            </div>
-        </div>
-        </div>
-    </div>
             </nav>
         </aside>
         <main class="main">
             <div class="page-container">
                 <div class="content-layout">
                     <div class="prose">
-                        
+                        <details class="source-files-disclosure">
+            <summary>
+                <svg class="sf-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Source Files
+                <span style="margin-left:4px;font-size:11px;color:var(--fg-subtle)">(1)</span>
+            </summary>
+            <div class="source-files-body">
+                <ul class="source-files-list">
+            <li><a href="../sources/docs/about-bank-of-z/index.html">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+                    <path d="M4 2h6l4 4v8a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M10 2v4h4" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                index
+            </a></li>
+                </ul>
+            </div>
+        </details>
                         <h1 id="prerequisites" tabindex="-1">Prerequisites</h1>
-<p>Before deploying Bank of Z, ensure that your z/OS environment meets all the requirements described on this page. These cover platform components, tooling, access permissions, and external dependencies that must be in place before installation and runtime configuration can begin. Prerequisites are typically provisioned by a system administrator; if any requirement is not yet available in your environment, contact your administrator before proceeding.</p>
-<p>For local workstation requirements — IDE, Zowe CLI, and GRUB — see <a href="local-tools/index.html">Local Tools Setup</a>. The tools you need depend on your chosen deployment workflow.</p>
+<p>Before deploying Bank of Z, ensure that your z/OS environment meets all the requirements described on this page. These cover platform components, build and deploy tooling, access permissions, and external dependencies that must be in place before installation begins — typically provisioned by a system administrator.</p>
+<p>For local workstation requirements such as IDE, Zowe CLI, and GRUB, see <a href="local-tools/index.html">Local Tools Setup</a>. The tools you need depend on your chosen deployment workflow.</p>
 <hr>
-<h2 id="1-system-architecture-overview" tabindex="-1">1. System Architecture Overview</h2>
-<p>Bank of Z runs on IBM Z infrastructure and spans multiple middleware layers. The diagram below illustrates how the key platform components relate to one another and to the development workstation.</p>
+<h2 id="1-overview" tabindex="-1">1. Overview</h2>
+<p>Bank of Z is a self-contained sample hybrid banking application that demonstrates modern IBM Z development, deployment, and DevSecOps practices. It integrates a broad set of z/OS middleware technologies — including CICS, IMS Transaction Manager (IMS TM), IMS DB, Db2 for z/OS, z/OS Connect, and IBM MQ — to provide a realistic and production-representative environment for learning, testing, and workflow validation.</p>
+<p>Before any installation step can proceed, the following prerequisite categories must be satisfied:</p>
+<ul>
+<li>A supported <strong>desktop platform</strong> for development</li>
+<li>A fully configured <strong>z/OS target environment</strong> with the required middleware</li>
+<li><strong>Build and deploy tooling</strong> installed on z/OS USS</li>
+<li>Appropriate <strong>access and security permissions</strong></li>
+<li><strong>External tools and libraries</strong> required for build execution</li>
+</ul>
+<p>The installation process follows a structured sequence of stages:</p>
+<ol>
+<li>Verify software and system prerequisites <em>(this page)</em></li>
+<li>Configure the target environment</li>
+<li>Install and configure the required development tools</li>
+<li>Build the application</li>
+<li>Deploy application resources and services</li>
+<li>Verify the installation</li>
+</ol>
+<hr>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<p>Bank of Z operates as a hybrid application spanning a developer workstation and a z/OS target system. The diagram below illustrates the high-level architecture and the relationships between its major components.</p>
 <div class="mermaid">
 graph TD
-    WS["💻 Developer Workstation\n(Windows 11 / macOS 26 /\nCodespaces / Dev Spaces)"]
-    USS["z/OS UNIX System Services (USS)\nBuild & Deploy Tooling"]
-    CICS["CICS TS 6.3\nTransaction Server"]
-    IMS["IMS TM + DB V15\nTransaction Manager & Database"]
-    DB2["Db2 for z/OS V13\nSubsystem: DBD1"]
-    MQ["IBM MQ\nMessaging"]
-    ZC["z/OS Connect EE 3.0.101\nAPI Gateway"]
-    ZOS["z/OS 3.1 Operating System"]
+    subgraph Workstation["Developer Workstation"]
+        IDE["IDE / Bob for Z"]
+        ZoweCLI["Zowe CLI"]
+        Git["Git Client"]
+    end
 
-    WS -->|"SSH / Zowe CLI / IDE"| USS
-    USS -->|"DBB Build + Wazi Deploy"| ZOS
-    ZOS --> CICS
-    ZOS --> IMS
-    ZOS --> DB2
-    ZOS --> MQ
-    ZOS --> ZC
-    ZC --> CICS
-    ZC --> IMS
-</div>
-<p>The developer workstation communicates with z/OS USS via SSH or Zowe CLI. Build artefacts are compiled using IBM Dependency Based Build (DBB) and deployed via Wazi Deploy. At runtime, transactions flow through CICS and IMS, data is persisted in Db2, messages are exchanged over IBM MQ, and external API access is provided by z/OS Connect Enterprise Edition.</p>
-<hr>
-<h2 id="2-system-architecture-detail" tabindex="-1">2. System Architecture Detail</h2>
-<p>The sequence below shows the end-to-end flow from a developer triggering a build on their workstation through to a running application on z/OS.</p>
-<div class="mermaid">
-sequenceDiagram
-    participant Dev as Developer Workstation
-    participant USS as z/OS USS
-    participant DBB as IBM DBB
-    participant WD as Wazi Deploy
-    participant MW as Middleware (CICS/IMS/Db2/MQ)
+    subgraph USS["z/OS UNIX System Services (USS)"]
+        DBB["IBM Dependency Based Build (DBB)"]
+        WaziDeploy["Wazi Deploy"]
+        zconfig["zconfig (Middleware Config Tool)"]
+        ZOAU["Z Open Automation Utilities (ZOAU)"]
+        Java["IBM Java 21"]
+        Python["IBM Python SDK 3.14"]
+        Gradle["Gradle"]
+        ZCodeScan["ZCodeScan"]
+    end
 
-    Dev->>USS: Push source code via Git / SSH
-    USS->>DBB: Trigger build (setup-common.sh)
-    DBB-->>USS: Compiled load modules & artefacts
-    USS->>WD: Trigger deployment
-    WD->>MW: Deploy resources (CICS, IMS, Db2 objects)
-    MW-->>WD: Deployment confirmation
-    WD-->>USS: Deploy complete
-    USS-->>Dev: Build & deploy success report
+    subgraph zOS["z/OS Target System"]
+        CICS["CICS TS 6.3"]
+        IMS_TM["IMS TM V15"]
+        IMS_DB["IMS DB V15"]
+        Db2["Db2 for z/OS V13"]
+        MQ["IBM MQ"]
+        zOSConnect["z/OS Connect EE 3.0"]
+    end
+
+    subgraph Security["Security Manager"]
+        RACF["RACF / Equivalent"]
+    end
+
+    IDE --> ZoweCLI
+    ZoweCLI --> USS
+    Git --> USS
+    DBB --> CICS
+    DBB --> IMS_TM
+    DBB --> IMS_DB
+    DBB --> Db2
+    WaziDeploy --> CICS
+    WaziDeploy --> zOSConnect
+    zconfig --> CICS
+    zconfig --> IMS_TM
+    zconfig --> zOSConnect
+    RACF --> zOS
+    RACF --> USS
 </div>
+<p>This architecture shows how the developer workstation interacts with USS tooling, which in turn provisions and deploys resources to the z/OS middleware layer. Security definitions in RACF (or an equivalent security manager) govern access across all layers.</p>
 <hr>
 <h2 id="3-supported-desktop-platforms" tabindex="-1">3. Supported Desktop Platforms</h2>
-<p>Bank of Z supports development from the following desktop environments. Ensure your workstation meets the minimum version before installing any local tooling.</p>
+<p>Bank of Z supports development from the following desktop environments:</p>
 <table>
 <thead>
 <tr>
@@ -326,12 +371,10 @@ sequenceDiagram
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>If you are using <strong>IBM Premium Bob for Z (Bob IDE)</strong>, ensure your workstation meets the supported operating system and system requirements documented in the <a href="https://bob.ibm.com/docs/ide">IBM Premium Bob for Z</a> documentation.</p>
-</blockquote>
+<p>If you are using <strong>IBM Premium Bob for Z</strong> (Bob IDE), ensure that your workstation meets the supported operating system and system requirements documented in the <a href="https://bob.ibm.com/docs/ide">IBM Premium Bob for Z</a> documentation.</p>
 <hr>
 <h2 id="4-zos-platform-requirements" tabindex="-1">4. z/OS Platform Requirements</h2>
-<p>The target z/OS environment must include the following platform components. Contact your system administrator if any of these are not yet available.</p>
+<p>The target z/OS environment must include the following platform components. Contact your system administrator if any of these are not available.</p>
 <table>
 <thead>
 <tr>
@@ -371,36 +414,35 @@ sequenceDiagram
 </tbody>
 </table>
 <blockquote>
-<p><strong>Note:</strong> A pre-existing Db2 subsystem with subsystem ID <code>DBD1</code> is required. The setup scripts create the required Db2 database objects within this subsystem but do <strong>not</strong> create the subsystem itself. IMS, CICS, and z/OS Connect runtime instances are provisioned automatically during deployment.</p>
+<p><strong>Note:</strong> A pre-existing Db2 subsystem with subsystem ID <code>DBD1</code> is required. The setup scripts create the required Db2 database objects within this subsystem but do not create the subsystem itself. IMS, CICS, and z/OS Connect runtime instances are provisioned automatically during deployment.</p>
 </blockquote>
-<p>The diagram below illustrates the dependency relationships between the z/OS middleware components at runtime:</p>
+<p>The diagram below shows the middleware components and how Bank of Z interacts with each of them at runtime:</p>
 <div class="mermaid">
 graph LR
-    APP["Bank of Z Application"]
-    CICS["CICS TS 6.3"]
-    IMS["IMS TM + DB V15"]
-    DB2["Db2 V13\nSubsystem DBD1"]
-    MQ["IBM MQ"]
-    ZC["z/OS Connect EE 3.0.101"]
+    App["Bank of Z Application"]
 
-    APP --> CICS
-    APP --> IMS
-    CICS --> DB2
-    IMS --> DB2
-    CICS --> MQ
-    IMS --> MQ
-    ZC --> CICS
-    ZC --> IMS
+    App --> CICS["CICS TS 6.3\nTransaction Processing"]
+    App --> IMS_TM["IMS TM V15\nTransaction Manager"]
+    App --> IMS_DB["IMS DB V15\nHierarchical Database"]
+    App --> Db2["Db2 for z/OS V13\nRelational Database\nSubsystem: DBD1"]
+    App --> MQ["IBM MQ\nMessage Queuing"]
+    App --> zOSConnect["z/OS Connect EE 3.0\nRESTful API Gateway"]
+
+    CICS --> Db2
+    IMS_TM --> IMS_DB
+    zOSConnect --> CICS
+    zOSConnect --> IMS_TM
 </div>
+<p>Each middleware component plays a distinct role: CICS and IMS TM handle transaction management, Db2 and IMS DB provide persistent storage, IBM MQ enables asynchronous messaging, and z/OS Connect exposes back-end services as RESTful APIs.</p>
 <hr>
 <h2 id="5-zos-build-and-deploy-tooling" tabindex="-1">5. z/OS Build and Deploy Tooling</h2>
-<p>The following tools must be installed on z/OS USS before running any setup scripts. These are typically installed and maintained by a system administrator. After installation, the path to each tool is configured in <code>.setup/config/config.yaml</code>.</p>
+<p>The following tools must be installed on z/OS USS. These are typically installed and maintained by a system administrator. The paths to each tool are configured in <code>.setup/config/config.yaml</code>.</p>
 <table>
 <thead>
 <tr>
 <th>Tool</th>
 <th>Minimum Version</th>
-<th><code>config.yaml</code> Key</th>
+<th>Configured via</th>
 </tr>
 </thead>
 <tbody>
@@ -447,15 +489,14 @@ graph LR
 <tr>
 <td>Git</td>
 <td>Current supported version</td>
-<td>Must be available in <code>PATH</code> on USS</td>
+<td>Must be available in PATH on USS</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p><strong>Note:</strong> Bank of Z uses <strong>zconfig</strong> to provision and configure CICS resources, IMS resources, and the z/OS Connect runtime during the environment setup phase.</p>
+<p><strong>Note:</strong> Bank of Z uses <code>zconfig</code> to provision and configure CICS resources, IMS resources, and the z/OS Connect runtime during the environment setup phase.</p>
 </blockquote>
 <h3 id="51-uss-access-requirements" tabindex="-1">5.1 USS Access Requirements</h3>
-<p>In addition to the tools above, the following USS-level access conditions must be satisfied:</p>
 <table>
 <thead>
 <tr>
@@ -470,7 +511,7 @@ graph LR
 </tr>
 <tr>
 <td>Git available in PATH</td>
-<td>Required for setup scripts to clone the DBB accelerators repository from GitHub</td>
+<td>Required for the setup scripts to clone the DBB accelerators repository from GitHub</td>
 </tr>
 <tr>
 <td>Network connectivity to <a href="http://github.com">github.com</a></td>
@@ -478,9 +519,30 @@ graph LR
 </tr>
 </tbody>
 </table>
+<p>The sequence below illustrates how the USS toolchain operates during a typical build and deploy cycle:</p>
+<div class="mermaid">
+sequenceDiagram
+    participant Dev as Developer Workstation
+    participant USS as z/OS USS
+    participant GitHub as GitHub (github.com)
+    participant MW as z/OS Middleware
+
+    Dev->>USS: Trigger setup / build script
+    USS->>GitHub: Clone IBM/dbb accelerators repository
+    GitHub-->>USS: Repository contents
+    USS->>USS: Run DBB build (Java + Groovy scripts)
+    USS->>USS: Run ZCodeScan static analysis
+    USS->>USS: Run Wazi Deploy packaging
+    USS->>MW: Deploy CICS resources via zconfig
+    USS->>MW: Deploy IMS resources via zconfig
+    USS->>MW: Deploy z/OS Connect runtime via zconfig
+    USS->>MW: Deploy Db2 database objects
+    MW-->>USS: Deployment confirmation
+    USS-->>Dev: Build & deploy complete
+</div>
 <hr>
 <h2 id="6-access-and-security-requirements" tabindex="-1">6. Access and Security Requirements</h2>
-<p>Ensure that you hold the following access entitlements before proceeding with installation:</p>
+<p>Ensure that you have the following access before proceeding:</p>
 <table>
 <thead>
 <tr>
@@ -511,15 +573,15 @@ graph LR
 </tr>
 </tbody>
 </table>
-<p>Appropriate security definitions must also be configured in <strong>RACF</strong> (or an equivalent security manager) before deployment. The exact definitions required depend on your target environment.</p>
+<p>Appropriate security definitions must also be configured in RACF or an equivalent security manager before deployment. The required definitions depend on your target environment. Contact your system administrator if you are unsure what is required.</p>
 <blockquote>
 <p><strong>Note:</strong> Access to z/OS environments, middleware, USS directories, and dataset resources is typically provisioned by your system administrator. If you do not have the required access, contact your administrator before proceeding.</p>
 </blockquote>
 <hr>
 <h2 id="7-external-tools-requirements" tabindex="-1">7. External Tools Requirements</h2>
-<p>The following external tools and libraries are required to build and deploy Bank of Z. These are installed separately from the z/OS USS tooling described above.</p>
+<p>The following external tools and libraries are required to build and deploy Bank of Z.</p>
 <h3 id="71-python-libraries" tabindex="-1">7.1 Python Libraries</h3>
-<p>Install the required Python libraries on the USS environment by running:</p>
+<p>Install the required Python libraries by running the following commands on USS:</p>
 <div class="code-block">
   <div class="code-block-header">
     <span class="code-block-lang">BASH</span>
@@ -528,7 +590,7 @@ graph LR
   <pre><code class="language-bash">pip install pyyaml
 pip install jinja2</code></pre>
 </div>
-<p>These libraries are used by the setup and configuration scripts to parse YAML configuration files and render Jinja2 templates during the environment setup phase.</p>
+<p>These libraries are used by the Bank of Z setup and configuration scripts to process YAML configuration files and render Jinja2 templates during environment provisioning.</p>
 <h3 id="72-gradle" tabindex="-1">7.2 Gradle</h3>
 <p>Download the latest supported Gradle binary distribution from the <a href="https://gradle.org/releases/">Gradle releases</a> page.</p>
 <p>After downloading the archive, install Gradle on z/OS USS by running the following commands:</p>
@@ -542,11 +604,11 @@ chmod +x gradle-9.5.1/bin/gradle
 chtag -tc UTF-8 gradle-9.5.1/bin/gradle</code></pre>
 </div>
 <blockquote>
-<p><strong>Note:</strong> Update the version number in the commands above if you download a different Gradle release.</p>
+<p><strong>Note:</strong> Update the version number in the commands if you download a different Gradle release.</p>
 </blockquote>
 <hr>
 <h2 id="8-verify-prerequisites" tabindex="-1">8. Verify Prerequisites</h2>
-<p>After your system administrator has confirmed all the above are in place, run the prerequisite validation script from USS to confirm that the build and deploy tooling is correctly installed and reachable:</p>
+<p>After your system administrator has confirmed the above are in place, run the prerequisite validation script from USS to confirm the build and deploy tooling is correctly installed:</p>
 <div class="code-block">
   <div class="code-block-header">
     <span class="code-block-lang">BASH</span>
@@ -554,45 +616,40 @@ chtag -tc UTF-8 gradle-9.5.1/bin/gradle</code></pre>
   </div>
   <pre><code class="language-bash">.setup/setup-common.sh validate-prereqs</code></pre>
 </div>
-<p>This script performs the following checks:</p>
+<p>This script checks the installed versions of DBB, ZOAU, zconfig, and Wazi Deploy, and verifies Git availability and network connectivity to GitHub. For a full description of each check, see <a href="deploy-direct.html">Deploy Using Direct USS Access</a>.</p>
+<p>The validation flow is summarised below:</p>
 <div class="mermaid">
 graph TD
-    A["Run validate-prereqs"] --> B{"DBB version check"}
-    B --> C{"ZOAU version check"}
-    C --> D{"zconfig version check"}
-    D --> E{"Wazi Deploy version check"}
-    E --> F{"Git availability check"}
-    F --> G{"Network connectivity\nto github.com"}
-    G --> H["✅ All checks passed —\nReady to proceed"]
-    B -- Fail --> X["❌ Prerequisite missing —\nContact system administrator"]
-    C -- Fail --> X
-    D -- Fail --> X
-    E -- Fail --> X
-    F -- Fail --> X
-    G -- Fail --> X
+    A[Run validate-prereqs] --> B{DBB version OK?}
+    B -- Yes --> C{ZOAU version OK?}
+    B -- No --> FAIL1[❌ Fail: DBB version mismatch]
+    C -- Yes --> D{zconfig version OK?}
+    C -- No --> FAIL2[❌ Fail: ZOAU version mismatch]
+    D -- Yes --> E{Wazi Deploy version OK?}
+    D -- No --> FAIL3[❌ Fail: zconfig version mismatch]
+    E -- Yes --> F{Git in PATH?}
+    E -- No --> FAIL4[❌ Fail: Wazi Deploy version mismatch]
+    F -- Yes --> G{Network access to github.com?}
+    F -- No --> FAIL5[❌ Fail: Git not found in PATH]
+    G -- Yes --> PASS[✅ All prerequisites satisfied]
+    G -- No --> FAIL6[❌ Fail: No connectivity to github.com]
 </div>
-<p>Specifically, the script checks:</p>
-<ul>
-<li>Version compliance for <strong>DBB</strong>, <strong>ZOAU</strong>, <strong>zconfig</strong>, and <strong>Wazi Deploy</strong></li>
-<li>Availability of <strong>Git</strong> in the USS <code>PATH</code></li>
-<li>Network connectivity to <strong><a href="http://github.com">github.com</a></strong></li>
-</ul>
-<p>For a full description of each individual check, see <a href="deploy-direct.html">Deploy Using Direct USS Access</a>.</p>
+<p>If any check fails, resolve the reported issue with your system administrator before proceeding to the next installation stage.</p>
 <hr>
 <h2 id="9-next-steps" tabindex="-1">9. Next Steps</h2>
-<p>Once all prerequisites have been validated, continue to <a href="environment-configuration.md">Environment Configuration</a> to configure the application settings before deployment.</p>
+<p>Once all prerequisites have been verified, continue to <a href="environment-configuration.md">Environment Configuration</a> to configure the application settings before deployment.</p>
 
                         <div class="related-pages">
                             <p class="related-pages-title">Related Pages</p>
                             <div class="card-grid">
                                 
-            <a href="installation-setup.html" class="card">
-                <span class="card-title">Installation &amp; Setup</span>
-                <span class="card-description">Step-by-step guide to installing Bank of Z, covering all deployment paths (direct, Zowe CLI, GRUB) and local tool setup including IDE and Zowe profiles.</span>
+            <a href="local-tools-setup.html" class="card">
+                <span class="card-title">Local Tools Setup</span>
+                <span class="card-description">Step-by-step instructions for installing and configuring local developer tools, including the IDE, Zowe CLI, Zowe profiles, and GRUB.</span>
             </a>
-            <a href="environment-configuration.html" class="card">
-                <span class="card-title">Environment Configuration</span>
-                <span class="card-description">Details on configuring the Bank of Z environment, including system variables, dataset names, CICS region settings, and backup configuration.</span>
+            <a href="deploying.html" class="card">
+                <span class="card-title">Deploying Bank of Z</span>
+                <span class="card-description">All available deployment methods — direct deployment, Zowe CLI-based deployment, and GRUB-based deployment — with guidance on choosing the right approach.</span>
             </a>
                             </div>
                         </div>
@@ -600,8 +657,8 @@ graph TD
                     <nav class="toc-panel" aria-label="On this page">
   <span class="toc-panel-label">On this page</span>
   <ul class="toc-list">
-<li class="toc-level-2"><a href="#1-system-architecture-overview">1. System Architecture Overview</a></li>
-<li class="toc-level-2"><a href="#2-system-architecture-detail">2. System Architecture Detail</a></li>
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a></li>
 <li class="toc-level-2"><a href="#3-supported-desktop-platforms">3. Supported Desktop Platforms</a></li>
 <li class="toc-level-2"><a href="#4-zos-platform-requirements">4. z/OS Platform Requirements</a></li>
 <li class="toc-level-2"><a href="#5-zos-build-and-deploy-tooling">5. z/OS Build and Deploy Tooling</a>
