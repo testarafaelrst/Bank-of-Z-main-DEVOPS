@@ -20,12 +20,10 @@
                         "dpsContextRoot": "api/v1",
                         "dpsSecured": true,
                         "rejectUnauthorized": false,
+                        "authenticationType": "basic",
                         "uuid": "a1b79adf-c291-45a0-a1fe-ee25ca2d0c1d"
                     },
-                    "secure": [
-                        "user",
-                        "password"
-                    ]
+                    "secure": []
                 }
             }
         },
@@ -65,16 +63,22 @@
             "type": "ssh",
             "properties": {
                 "port": 22,
-                "host": "ESYSMVS.wsclab.washington.ibm.com",
-                "user": "rafaelt"
+                "host": "ESYSMVS.wsclab.washington.ibm.com"
             },
             "secure": [
-                "password"
+                "password",
+                "user"
             ]
         },
         "cics": {
             "type": "cics",
-            "properties": {},
+            "properties": {
+                "host": "ESYSMVS.wsclab.washington.ibm.com",
+                "port": 3041,
+                "protocol": "http",
+                "cicsPlex": "DEMOPLEX",
+                "rejectUnauthorized": false
+            },
             "secure": []
         },
         "apa": {
