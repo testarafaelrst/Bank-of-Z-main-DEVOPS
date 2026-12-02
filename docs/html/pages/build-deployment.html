@@ -1,0 +1,859 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build & Deployment Pipeline - Bank of Z — IBM Z Banking Application</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <script src="../assets/mermaid.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            flowchart: { useMaxWidth: true }
+        });
+    </script>
+
+    <!-- Prism.js for syntax highlighting (bundled — no CDN required) -->
+    <link rel="stylesheet" href="../assets/prism-tomorrow.css">
+    <script src="../assets/prism-core.js"></script>
+    <script src="../assets/prism-languages.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Banking Application</a></span>
+        </div>
+        <div class="header-right">
+        </div>
+    </header>
+    <div class="shell">
+        <aside class="sidebar" id="wiki-sidebar">
+            <nav>
+                
+        <div class="nav-home-wrap">
+            <a href="../../index.html" class="nav-home">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6.5L8 2l6 4.5V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6.5z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M6 15V9h4v6" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Application Documentation</div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">About Bank of Z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="about-overview.html" class="nav-link" data-page-id="about-overview">What is Bank of Z?</a>
+                <a href="about-purpose.html" class="nav-link" data-page-id="about-purpose">Purpose &amp; Use Cases</a>
+                <a href="about-capabilities.html" class="nav-link" data-page-id="about-capabilities">Key Capabilities</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Getting Started</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
+                <a href="installation-setup.html" class="nav-link" data-page-id="installation-setup">Installation &amp; Deployment</a>
+                <a href="local-tools.html" class="nav-link" data-page-id="local-tools">Local Tools Setup</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verification &amp; Smoke Testing</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle open" type="button">
+                <span class="nav-toggle-text">Architecture</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items open">
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
+                <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
+                <a href="build-deployment.html" class="nav-link active" data-page-id="build-deployment">Build &amp; Deployment Pipeline</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Program Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="cics-ui-programs.html" class="nav-link" data-page-id="cics-ui-programs">CICS Online (UI) Programs</a>
+                <a href="cics-service-programs.html" class="nav-link" data-page-id="cics-service-programs">CICS Service &amp; Backend Programs</a>
+                <a href="cics-credit-agency.html" class="nav-link" data-page-id="cics-credit-agency">Credit Agency Integration</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Development Workflows</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflow Overview</a>
+                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
+                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
+                <a href="best-practices.html" class="nav-link" data-page-id="best-practices">Development Best Practices</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Tutorials</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="tutorial-deploy.html" class="nav-link" data-page-id="tutorial-deploy">Tutorial: Deploy Bank of Z</a>
+                <a href="tutorial-cics-enhancement.html" class="nav-link" data-page-id="tutorial-cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
+                <a href="tutorial-incremental-build.html" class="nav-link" data-page-id="tutorial-incremental-build">Tutorial: Incremental Build</a>
+                <a href="tutorial-debug.html" class="nav-link" data-page-id="tutorial-debug">Tutorial: Debug a CICS Transaction</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
+                <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
+            </div>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Program Documentation</div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">program</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">src</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+            <div class="nav-section">
+                <button class="nav-section-toggle" type="button">
+                    <span class="nav-toggle-text">base</span>
+                    <span class="nav-section-chevron">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+                <div class="nav-section-items">
+                <div class="nav-section">
+                    <button class="nav-section-toggle" type="button">
+                        <span class="nav-toggle-text">cics</span>
+                        <span class="nav-section-chevron">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="nav-section-items">
+                    <div class="nav-section">
+                        <button class="nav-section-toggle" type="button">
+                            <span class="nav-toggle-text">cobol</span>
+                            <span class="nav-section-chevron">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="nav-section-items">
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
+            </div>
+        </div>
+        </div>
+    </div>
+            </nav>
+        </aside>
+        <main class="main">
+            <div class="page-container">
+                <div class="content-layout">
+                    <div class="prose">
+                        
+                        <h1 id="build--deployment-pipeline" tabindex="-1">Build &amp; Deployment Pipeline</h1>
+<h2 id="1-overview" tabindex="-1">1. Overview</h2>
+<p>This page describes how Bank of Z source code is turned into deployable artifacts. It also describes how those artifacts are provisioned across the CICS and IMS runtime environments. Four tools automate the process when you run the deployment stages:</p>
+<ul>
+<li><strong>IBM Dependency Based Build (DBB)</strong> compiles and packages the application source.</li>
+<li><strong>Wazi Deploy</strong> deploys the packaged build archive to the CICS and IMS runtimes.</li>
+<li><strong>zconfig</strong> provisions the CICS and IMS runtime environments.</li>
+<li><strong>z/OS Connect CLI</strong> configures and starts the z/OS Connect APIs.</li>
+</ul>
+<p>The pipeline supports two workflows:</p>
+<ul>
+<li><strong>Full build and deployment.</strong> Use it for initial installation and for infrastructure changes.</li>
+<li><strong>Incremental build and deployment.</strong> Use it for day-to-day development.</li>
+</ul>
+<h3 id="11-key-capabilities" tabindex="-1">1.1 Key Capabilities</h3>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source-to-artifact build</td>
+<td>DBB compiles COBOL, PL/I, Assembler, BMS, Db2, Java, and z/OS Connect API sources</td>
+</tr>
+<tr>
+<td>Single deployment archive</td>
+<td>All generated artifacts are packaged into one Wazi Deploy archive</td>
+</tr>
+<tr>
+<td>Runtime provisioning</td>
+<td>zconfig provisions the CICS and IMS runtimes</td>
+</tr>
+<tr>
+<td>Dual runtime targets</td>
+<td>Artifacts can be deployed to CICS or IMS TM</td>
+</tr>
+<tr>
+<td>API enablement</td>
+<td>The z/OS Connect CLI configures and starts the APIs that route to CICS or IMS</td>
+</tr>
+<tr>
+<td>Incremental delivery</td>
+<td>Only the components affected by source changes are rebuilt and redeployed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<p>The pipeline has three layers:</p>
+<ol>
+<li><strong>Source assets</strong> held in the repository.</li>
+<li><strong>Build and packaging</strong>, which DBB performs.</li>
+<li><strong>Deployment and runtime</strong>, which Wazi Deploy, zconfig, and the z/OS Connect CLI handle.</li>
+</ol>
+<div class="mermaid">
+graph TD
+    A[Source Repository] --> B[IBM DBB]
+    B --> C[Wazi Deploy Archive]
+    C --> D[Wazi Deploy]
+    E[zconfig] --> F[CICS Runtime]
+    E --> G[IMS Runtime]
+    D --> F
+    D --> G
+    H[z/OS Connect CLI] --> I[z/OS Connect APIs]
+    I --> F
+    I --> G
+    F --> J[Db2]
+    G --> J
+</div>
+<p><em>The diagram shows how the tools relate to each other. DBB produces the archive. zconfig provisions the runtimes. Wazi Deploy installs the artifacts into those runtimes. The z/OS Connect CLI exposes the APIs that route requests to CICS or IMS.</em></p>
+<h3 id="21-tooling-summary" tabindex="-1">2.1 Tooling Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IBM DBB</td>
+<td>Compiles and packages all application source</td>
+</tr>
+<tr>
+<td>Wazi Deploy</td>
+<td>Deploys the build archive to CICS and IMS</td>
+</tr>
+<tr>
+<td>zconfig</td>
+<td>Provisions the CICS and IMS runtime environments</td>
+</tr>
+<tr>
+<td>z/OS Connect CLI</td>
+<td>Configures and starts z/OS Connect APIs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-build-pipeline" tabindex="-1">3. Build Pipeline</h2>
+<p>The build process uses IBM Dependency Based Build (DBB) to compile and package all application source into deployable artifacts.</p>
+<p><em>Figure 1 in the original documentation (<code>images/build-boz-app.png</code>) shows the relationship between source assets and generated application components.</em></p>
+<h3 id="31-source-assets" tabindex="-1">3.1 Source Assets</h3>
+<p>The repository contains the following source assets:</p>
+<ul>
+<li>COBOL, PL/I, and Assembler application programs</li>
+<li>BMS map definitions</li>
+<li>Db2 source definitions</li>
+<li>Java application source</li>
+<li>z/OS Connect API definitions</li>
+</ul>
+<h3 id="32-build-outputs" tabindex="-1">3.2 Build Outputs</h3>
+<p>The build produces:</p>
+<ul>
+<li>Load modules (COBOL, PL/I, Assembler, and BMS)</li>
+<li>Db2 tables and plans</li>
+<li>Java archive (JAR) files</li>
+<li>z/OS Connect API artifacts</li>
+<li>A Wazi Deploy deployment archive that packages all generated artifacts</li>
+</ul>
+<h3 id="33-source-to-artifact-mapping" tabindex="-1">3.3 Source-to-Artifact Mapping</h3>
+<div class="mermaid">
+graph LR
+    S1[COBOL / PL/I / Assembler] --> B[IBM DBB]
+    S2[BMS Maps] --> B
+    S3[Db2 Source Definitions] --> B
+    S4[Java Source] --> B
+    S5[z/OS Connect API Definitions] --> B
+    B --> O1[Load Modules]
+    B --> O2[Db2 Tables and Plans]
+    B --> O3[JAR Files]
+    B --> O4[z/OS Connect API Artifacts]
+    O1 --> P[Wazi Deploy Archive]
+    O2 --> P
+    O3 --> P
+    O4 --> P
+</div>
+<p><em>Every source type goes through DBB. The outputs are then packaged into one Wazi Deploy archive, which is the unit of deployment.</em></p>
+<h2 id="4-full-and-incremental-builds" tabindex="-1">4. Full and Incremental Builds</h2>
+<p>Bank of Z supports both full and incremental build workflows for different stages of development.</p>
+<h3 id="41-full-build" tabindex="-1">4.1 Full Build</h3>
+<p>A full build:</p>
+<ul>
+<li>Compiles all application components.</li>
+<li>Packages the complete application.</li>
+<li>Prepares it for deployment.</li>
+</ul>
+<p>Use a full build in these cases:</p>
+<ul>
+<li>Initial installation.</li>
+<li>Changes to the runtime infrastructure.</li>
+<li>Changes to the environment configuration that require a complete redeployment.</li>
+</ul>
+<h3 id="42-incremental-build" tabindex="-1">4.2 Incremental Build</h3>
+<p>An incremental build rebuilds and deploys only the application components affected by source code changes. It is intended for day-to-day development, such as implementing enhancements or fixing defects. It avoids rebuilding the entire application and reprovisioning the existing runtime environment.</p>
+<p>After the initial deployment, run an incremental build and deploy with the <code>pipeline-remote.sh</code> script:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">pipeline-remote.sh</code></pre>
+</div>
+<p>The build process does the following:</p>
+<ol>
+<li>Identifies the modified source files.</li>
+<li>Rebuilds the impacted components.</li>
+<li>Packages the updated artifacts.</li>
+<li>Deploys them to the existing runtime environment.</li>
+</ol>
+<blockquote>
+<p><strong>Note:</strong> An incremental build requires an existing Bank of Z environment that has already been deployed successfully. Use a full build and deployment when you set up a new environment or when infrastructure changes require a complete redeployment.</p>
+</blockquote>
+<h3 id="43-choosing-a-workflow" tabindex="-1">4.3 Choosing a Workflow</h3>
+<div class="mermaid">
+flowchart TD
+    A[Source or environment change] --> B{Environment already deployed successfully?}
+    B -- No --> F[Full build and deployment]
+    B -- Yes --> C{Infrastructure change requiring redeployment?}
+    C -- Yes --> F
+    C -- No --> I[Incremental build and deploy<br/>pipeline-remote.sh]
+    F --> R[Runtime provisioned and application deployed]
+    I --> U[Impacted components updated]
+</div>
+<p><em>A full build is required for a new environment or an infrastructure change. Otherwise, an incremental build is enough.</em></p>
+<h3 id="44-comparison" tabindex="-1">4.4 Comparison</h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Full Build</th>
+<th>Incremental Build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope</td>
+<td>All application components</td>
+<td>Only components affected by source changes</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Initial install, infrastructure or environment changes</td>
+<td>Enhancements and defect fixes</td>
+</tr>
+<tr>
+<td>Runtime reprovisioning</td>
+<td>Yes, as required</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Prerequisite</td>
+<td>None</td>
+<td>Existing, successfully deployed environment</td>
+</tr>
+<tr>
+<td>Entry point</td>
+<td>Deployment stages</td>
+<td><code>pipeline-remote.sh</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-deployment" tabindex="-1">5. Deployment</h2>
+<p>After the build completes, Wazi Deploy installs the generated artifacts into the runtime that zconfig provisioned. The target is either CICS or IMS TM. In both cases the z/OS Connect APIs are configured to route requests to the chosen transaction-processing environment.</p>
+<h3 id="51-deployment-sequence" tabindex="-1">5.1 Deployment Sequence</h3>
+<div class="mermaid">
+sequenceDiagram
+    participant Dev as Developer / Pipeline
+    participant DBB as IBM DBB
+    participant ZC as zconfig
+    participant WD as Wazi Deploy
+    participant RT as CICS / IMS Runtime
+    participant ZCON as z/OS Connect CLI
+
+    Dev->>DBB: Run build
+    DBB-->>Dev: Wazi Deploy archive
+    Dev->>ZC: Provision runtime
+    ZC-->>RT: CICS / IMS environment ready
+    Dev->>WD: Deploy archive
+    WD->>RT: Install generated artifacts
+    Dev->>ZCON: Configure and start APIs
+    ZCON-->>RT: Route API requests to CICS or IMS
+</div>
+<p><em>The sequence shows build, then runtime provisioning, then artifact deployment, then API configuration.</em></p>
+<h3 id="52-cics-deployment" tabindex="-1">5.2 CICS Deployment</h3>
+<p>Wazi Deploy installs the generated artifacts into the CICS runtime that zconfig provisioned. The z/OS Connect APIs are configured to route requests to the CICS transaction-processing environment.</p>
+<p><em>Figure 2 in the original documentation (<code>images/cics-db2-zosconnect-deployment.png</code>) shows the CICS, Db2, and z/OS Connect deployment workflow.</em></p>
+<div class="mermaid">
+graph TD
+    A[Wazi Deploy Archive] --> B[Wazi Deploy]
+    B --> C[CICS Runtime provisioned by zconfig]
+    B --> D[Db2 Tables and Plans]
+    E[z/OS Connect CLI] --> F[z/OS Connect APIs]
+    F --> C
+    C --> D
+</div>
+<h3 id="53-ims-deployment" tabindex="-1">5.3 IMS Deployment</h3>
+<p>IMS application artifacts are deployed to the IMS region that zconfig provisioned. The z/OS Connect APIs are configured to route requests to the IMS Transaction Manager ™ environment.</p>
+<p><em>Figure 3 in the original documentation (<code>images/ims-db2-zosconnect-deployment.png</code>) shows the IMS TM/DB, Db2, and z/OS Connect deployment workflow.</em></p>
+<div class="mermaid">
+graph TD
+    A[Wazi Deploy Archive] --> B[Wazi Deploy]
+    B --> C[IMS Region provisioned by zconfig]
+    B --> D[Db2 Tables and Plans]
+    E[z/OS Connect CLI] --> F[z/OS Connect APIs]
+    F --> G[IMS TM]
+    C --- G
+    G --> D
+</div>
+<h3 id="54-cics-and-ims-compared" tabindex="-1">5.4 CICS and IMS Compared</h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>CICS Deployment</th>
+<th>IMS Deployment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runtime provisioned by</td>
+<td>zconfig</td>
+<td>zconfig</td>
+</tr>
+<tr>
+<td>Deployed by</td>
+<td>Wazi Deploy</td>
+<td>Wazi Deploy</td>
+</tr>
+<tr>
+<td>API routing target</td>
+<td>CICS transaction processing</td>
+<td>IMS Transaction Manager ™</td>
+</tr>
+<tr>
+<td>Data access</td>
+<td>Db2</td>
+<td>IMS TM/DB and Db2</td>
+</tr>
+<tr>
+<td>API layer</td>
+<td>z/OS Connect</td>
+<td>z/OS Connect</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-artifact-management" tabindex="-1">6. Artifact Management</h2>
+<p>The pipeline manages artifacts as follows:</p>
+<ul>
+<li>DBB generates all artifacts, which are load modules, Db2 tables and plans, JAR files, and z/OS Connect API artifacts.</li>
+<li>DBB packages these artifacts into a single Wazi Deploy deployment archive.</li>
+<li>Wazi Deploy consumes the archive and installs its contents into the target runtime.</li>
+<li>An incremental build packages only the updated artifacts. It then deploys them into the existing runtime.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Produced from</th>
+<th>Consumed by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load modules</td>
+<td>COBOL, PL/I, Assembler, BMS sources</td>
+<td>Wazi Deploy, which installs them into CICS or IMS</td>
+</tr>
+<tr>
+<td>Db2 tables and plans</td>
+<td>Db2 source definitions</td>
+<td>Wazi Deploy</td>
+</tr>
+<tr>
+<td>JAR files</td>
+<td>Java application source</td>
+<td>Wazi Deploy</td>
+</tr>
+<tr>
+<td>z/OS Connect API artifacts</td>
+<td>z/OS Connect API definitions</td>
+<td>z/OS Connect CLI and Wazi Deploy</td>
+</tr>
+<tr>
+<td>Deployment archive</td>
+<td>All of the above</td>
+<td>Wazi Deploy</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-related-documentation" tabindex="-1">7. Related Documentation</h2>
+<p>For a description of what each deployment stage does at runtime, see <em>Deploying Bank of Z</em> in the installation and setup documentation (<code>../installation-and-setup/deploying.html</code>).</p>
+
+                        <div class="related-pages">
+                            <p class="related-pages-title">Related Pages</p>
+                            <div class="card-grid">
+                                
+            <a href="architecture-overview.html" class="card">
+                <span class="card-title">Architecture Overview</span>
+                <span class="card-description">High-level architectural overview of Bank of Z, covering the CICS, COBOL, DB2, and MQ stack on IBM Z.</span>
+            </a>
+            <a href="tutorial-deploy.html" class="card">
+                <span class="card-title">Tutorial: Deploy Bank of Z</span>
+                <span class="card-description">Hands-on walkthrough for deploying the full Bank of Z application to an IBM Z environment.</span>
+            </a>
+            <a href="tutorial-incremental-build.html" class="card">
+                <span class="card-title">Tutorial: Incremental Build</span>
+                <span class="card-description">How to perform an incremental build after code changes, minimizing compile and link-edit time.</span>
+            </a>
+                            </div>
+                        </div>
+                    </div>
+                    <nav class="toc-panel" aria-label="On this page">
+  <span class="toc-panel-label">On this page</span>
+  <ul class="toc-list">
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a>
+<ul>
+<li class="toc-level-3"><a href="#11-key-capabilities">1.1 Key Capabilities</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
+<ul>
+<li class="toc-level-3"><a href="#21-tooling-summary">2.1 Tooling Summary</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#3-build-pipeline">3. Build Pipeline</a>
+<ul>
+<li class="toc-level-3"><a href="#31-source-assets">3.1 Source Assets</a></li>
+<li class="toc-level-3"><a href="#32-build-outputs">3.2 Build Outputs</a></li>
+<li class="toc-level-3"><a href="#33-source-to-artifact-mapping">3.3 Source-to-Artifact Mapping</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#4-full-and-incremental-builds">4. Full and Incremental Builds</a>
+<ul>
+<li class="toc-level-3"><a href="#41-full-build">4.1 Full Build</a></li>
+<li class="toc-level-3"><a href="#42-incremental-build">4.2 Incremental Build</a></li>
+<li class="toc-level-3"><a href="#43-choosing-a-workflow">4.3 Choosing a Workflow</a></li>
+<li class="toc-level-3"><a href="#44-comparison">4.4 Comparison</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#5-deployment">5. Deployment</a>
+<ul>
+<li class="toc-level-3"><a href="#51-deployment-sequence">5.1 Deployment Sequence</a></li>
+<li class="toc-level-3"><a href="#52-cics-deployment">5.2 CICS Deployment</a></li>
+<li class="toc-level-3"><a href="#53-ims-deployment">5.3 IMS Deployment</a></li>
+<li class="toc-level-3"><a href="#54-cics-and-ims-compared">5.4 CICS and IMS Compared</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#6-artifact-management">6. Artifact Management</a></li>
+<li class="toc-level-2"><a href="#7-related-documentation">7. Related Documentation</a></li>
+</ul>
+
+</nav>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+    /* toc-spy.js — highlights the active heading in the TOC panel on scroll */
+    (function () {
+      function init() {
+        var panel = document.querySelector('.toc-panel');
+        if (!panel) return;
+        var links = Array.prototype.slice.call(panel.querySelectorAll('a[href^="#"]'));
+        if (!links.length) return;
+
+        var headingIds = links.map(function (a) { return a.getAttribute('href').slice(1); });
+        var headings = headingIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+        function clearActive() {
+          panel.querySelectorAll('.toc-active').forEach(function (el) { el.classList.remove('toc-active'); });
+          panel.querySelectorAll('.toc-parent-active').forEach(function (el) { el.classList.remove('toc-parent-active'); });
+        }
+
+        function setActive(id) {
+          clearActive();
+          var link = panel.querySelector('a[href="#' + id + '"]');
+          if (!link) return;
+          link.classList.add('toc-active');
+          var li = link.closest('li');
+          if (li) {
+            var parentLi = li.parentElement && li.parentElement.closest('li');
+            if (parentLi) parentLi.classList.add('toc-parent-active');
+          }
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+            }
+          });
+        }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+    </script>
+    <script>
+    /* sidebar-toggle.js — persists open/closed state across navigation */
+    (function () {
+
+      var STORAGE_KEY = 'sb_open';
+
+      function getOpenSet() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function saveOpenSet(set) {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(set)); } catch (e) {}
+      }
+
+      function findItems(toggle) {
+        var node = toggle.nextSibling;
+        while (node) {
+          if (node.nodeType === 1 && node.classList.contains('nav-section-items'))
+            return node;
+          node = node.nextSibling;
+        }
+        return null;
+      }
+
+      function toggleKey(toggle, index) {
+        var label = (toggle.querySelector('.nav-toggle-text') || toggle).textContent.trim().replace(/\s+/g, ' ');
+        return index + ':' + label;
+      }
+
+      function openSection(toggle, items, key, set) {
+        toggle.classList.add('open');
+        items.classList.add('open');
+        if (set) set[key] = true;
+      }
+
+      function closeSection(toggle, items, key, set) {
+        toggle.classList.remove('open');
+        items.classList.remove('open');
+        if (set) set[key] = false;
+      }
+
+      function init() {
+        var sidebar = document.getElementById('wiki-sidebar');
+        var toggles = Array.prototype.slice.call(
+          document.querySelectorAll('.nav-section-toggle')
+        );
+
+        var activeIdx = -1;
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+          if (items.querySelector('.nav-link.active')) {
+            activeIdx = idx;
+          }
+        });
+
+        var savedSet = getOpenSet();
+        var openSet = savedSet || {};
+
+        if (activeIdx !== -1) {
+          openSet[toggleKey(toggles[activeIdx], activeIdx)] = true;
+        }
+
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+
+          var key = toggleKey(toggle, idx);
+          var shouldOpen = openSet[key] === true;
+
+          if (shouldOpen) {
+            toggle.classList.add('open');
+            items.classList.add('open');
+          }
+
+          toggle.addEventListener('click', function () {
+            var nowOpen = toggle.classList.contains('open');
+            if (nowOpen) {
+              closeSection(toggle, items, key, openSet);
+            } else {
+              openSection(toggle, items, key, openSet);
+            }
+            saveOpenSet(openSet);
+          });
+        });
+
+        saveOpenSet(openSet);
+
+        /* Restore sidebar scroll position after sections are expanded so the
+           scroll height is correct when we apply scrollTop. */
+        if (sidebar) {
+          try {
+            var savedScroll = sessionStorage.getItem('sb_scroll');
+            if (savedScroll !== null) { sidebar.scrollTop = parseInt(savedScroll, 10) || 0; }
+          } catch (_e) {}
+        }
+
+        window.addEventListener('pagehide', function () {
+          saveOpenSet(openSet);
+          if (sidebar) {
+            try { sessionStorage.setItem('sb_scroll', String(sidebar.scrollTop)); } catch (_e) {}
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+    </script>
+    <script>
+    /* nav-tracking.js — only stamps sessionStorage when clicking a source-file link
+       that lives inside the "Source Files" disclosure section, not from sidebar or cards. */
+    (function () {
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href.indexOf('sources/') === -1) return;
+        /* Only set referrer when the click originates from inside the Source Files
+           disclosure (.source-files-disclosure). Any other path — sidebar, cards,
+           direct navigation — must not set a referrer. */
+        if (!link.closest('.source-files-disclosure')) return;
+        try {
+          sessionStorage.setItem('wiki_referrer', JSON.stringify({
+            href: location.href,
+            title: document.title,
+            file: location.pathname.split('/').pop()
+          }));
+        } catch (_e) {}
+      });
+    })();
+    </script>
+    <footer class="wiki-footer">Made by IBM Bob Premium Package for Z</footer>
+</body>
+</html>

@@ -7,130 +7,82 @@ This file provides guidance to agents when working with code in this repository.
 **Application platform: IBM Z**
 **Detected Languages:** IBM Enterprise COBOL for z/OS, PL/I, HLASM (Assembler), REXX, JCL
 
----
-
-## Project Overview
-
-**Bank of Z** — a full-stack IBM Z banking sample application demonstrating modern z/OS development. The CICS/IMS COBOL programs form the core; a z/OS Connect API layer (Gradle) exposes them as REST, and a Liberty-hosted HTML/JS frontend consumes those APIs.
-
----
+Full-stack banking sample: CICS/IMS COBOL core → z/OS Connect API (Gradle, `api.war`) → Liberty-hosted plain HTML/JS frontend (no framework, no build step).
 
 ## Source Layout (non-obvious)
 
-| Path | Contents |
-|------|----------|
-| `src/base/cics/cobol/` | CICS COBOL programs (transaction processing) |
-| `src/base/cics/copy/` | COBOL copybooks for CICS path (`.cpy`) |
-| `src/base/cics/bms/` | BMS map source (`.bms`) |
-| `src/base/ims/cobol/` | IMS COBOL programs |
-| `src/base/ims/copy/` | COBOL copybooks for IMS path |
-| `src/base/ims/DBD/` | IMS Database Descriptor sources (`.asm`) |
-| `src/base/ims/PSB/` | IMS Program Specification Block sources (`.asm`) |
-| `src/base/batch/cobol/` | Batch COBOL programs |
-| `src/base/batch/jcl/` | JCL for batch jobs |
-| `src/base/batch/pli/` | PL/I batch programs |
-| `src/api/` | z/OS Connect API project — Gradle build, generates `api.war` |
-| `src/api/src/main/zosAssets/` | One subdirectory per CICS/IMS program; contains provider files and generated copybooks |
-| `src/frontend/` | Plain HTML/CSS/JS frontend (no framework, no build step) |
-| `multiroot/` | VS Code multi-root workspace example (SAM programs + separate copybooks) |
-| `preprocessor/` | COBOL and PL/I local/remote preprocessor examples |
-| `.setup/` | All z/OS provisioning, build, and deploy automation (shell scripts + Jinja2 YAML) |
-| `.setup/config/config.yaml` | **Single source of truth** for all environment values (ports, HLQs, tool paths). Edit this file before running any setup script. |
-| `dbb-app.yaml` | DBB application descriptor — maps source glob patterns to language tasks and compiler vars |
-| `zapp.yaml` | Z Open Editor ZAPP manifest — property groups, user-build profiles, preprocessor, EDT test profile |
-| `zcodeformat.yaml` | Z Open Editor formatter config (COBOL indentation = 1, copybook case = upper) |
-| `zcodescan/` | ZCodeScan configuration (`zcodescan-config.yml`, `zcodescan-rules.yaml`) |
-| `.bobz/specs/` | Technical specifications for individual programs (Markdown, in Portuguese) |
-| `docs/program/` | Auto-generated per-program documentation (Markdown mirroring source path, e.g. `docs/program/src/base/cics/cobol/BNKMENU.md`) |
+| Path | Purpose |
+|------|---------|
+| `src/base/{cics,ims}/{cobol,copy}/` | Online COBOL programs and their copybooks (`.cpy`) |
+| `src/base/cics/bms/` | BMS map sources |
+| `src/base/ims/{DBD,PSB}/` | IMS DBD/PSB sources written in HLASM (`.asm`) |
+| `src/base/batch/{cobol,jcl,pli}/` | Batch programs and JCL |
+| `src/api/src/main/zosAssets/<PROGNAME>/` | One folder per exposed CICS/IMS program; `providerFiles/gen/` is generated — **never edit manually** |
+| `multiroot/` | Multi-root example: programs in `sam`, copybooks in `copybooks`. Do **not** add a property group to the `sam` ZAPP |
+| `.setup/config/config.yaml` | **Single source of truth** for HLQs, ports, tool paths. Never hardcode these in scripts |
+| `dbb-app.yaml`, `zapp.yaml`, `zcodeformat.yaml`, `zcodescan/` | DBB tasks, Z Open Editor profiles, formatter, scanner config |
+| `docs/program/<relative-source-path>/<PROGNAME>.md` | Per-program docs mirroring the source path |
 
----
+## Build, Test & Deploy
 
-## Build & Deploy
+No local `npm`/`make`: compilation happens on z/OS via DBB or User Build.
 
-There is **no local `npm` or `make`** — all real compilation happens on z/OS via DBB or User Build.
+- Single program: right-click → **Run IBM User Build** (default profile `zowe-upload-userbuild2`, set in `zapp.yaml` / `.vscode/settings.json`).
+- Full pipeline: `.setup/pipeline-common.sh`; full setup on z/OS: `zowe/zowecli-cobol-upload-run-simple.sh` (run from workspace root; default Zowe RSE profile `bankz`).
+- API build: `./gradlew build` in `src/api/` (Gradle 9.5.1 on USS). API on 9080/9444; frontend Liberty on 9081/9445.
+- Integration tests need a live z/OS deployment:
+  - All: `BASE_URL=http://<host>:9080/api FRONTEND_URL=http://<host>:9081 tests/run-all.sh`
+  - Single: `BASE_URL=... FRONTEND_URL=... bash tests/test_get_customer_cics.sh`
+  - Skip IMS: `IMS_DISABLED=true`
+- Unit tests (batch only, IBM EDT profile `edt-batch` in `zapp.yaml`): cases live in `tests/unit/` (e.g. `DEVOPSPL-unit.test.cbl`).
+- Max compile return code: **4** (COBOL and PL/I). Compiler options in `build.properties`: `LIB,MAP,NODYN` (COBOL); `PP(INCLUDE('ID(++INCLUDE)'))` (PL/I). ZCodeScan uses encoding `IBM-1047`, `maxReturnCode: 4`.
+- **`dbb-app.yaml` task `Cobol`** covers only `**/cics/cobol/*.cbl` and `**/ims/cobol/*.cbl`; batch COBOL is **not** in DBB (EDT/User Build only).
 
-| Action | Command |
-|--------|---------|
-| User Build (single program) | Right-click program in VS Code → **Run IBM User Build** |
-| Default User Build profile | `zowe-upload-userbuild2` (defined in `zapp.yaml`, activated in `.vscode/settings.json`) |
-| Full pipeline (GRUB) | `.setup/pipeline-common.sh` (configured as `grub.buildCommand` in `.vscode/settings.json`) |
-| Full setup on z/OS | `zowe/zowecli-cobol-upload-run-simple.sh` (run from workspace root) |
-| z/OS Connect API build | `./gradlew build` in `src/api/` — requires Gradle 9.5.1 on USS |
-| Run all integration tests | `BASE_URL=http://<host>:9080/api FRONTEND_URL=http://<host>:9081 tests/run-all.sh` |
-| Run a single test | `BASE_URL=... FRONTEND_URL=... bash tests/test_get_customer_cics.sh` |
-| Skip IMS tests | Set `IMS_DISABLED=true` before running tests |
+## Git
 
-Tests are **integration tests** that hit a live z/OS Connect API and Liberty frontend — they cannot run without a deployed z/OS environment.
+- Every commit **must** be signed off: `git commit -s -m "..."` (DCO enforced on PRs; see `.bob/git-commit-guidelines.md`).
 
----
+## COBOL Conventions (discovered from source)
 
-## COBOL Coding Conventions (discovered from source)
+- CICS programs with BMS: line 1 `PROCESS CICS,NODYNAM,NSYMBOL(NATIONAL),TRUNC(STD)`, line 2 `CBL CICS('SP,EDF')`. Programs without BMS (subprograms/utilities): only `CBL CICS('SP,EDF')`.
+- CICS + DB2: add `CBL SQL` line. CICS + DLI (IMS): use `CBL CICS('SP,EDF,DLI')`.
+- Formatter: Data/Procedure Division indent = 1; copybook code always uppercase (`zcodeformat.yaml`).
+- Capture CICS RESP/RESP2 in `WS-CICS-WORK-AREA` (`PIC S9(8) COMP`) and check after **every** CICS command.
+- Boolean switches/flags use 88-level condition names inside `SWITCHES` / `FLAGS` groups.
+- Copybooks: CICS `src/base/cics/copy/*.cpy` (lib `syslib`, type `local`), IMS `src/base/ims/copy/*.cpy`.
 
-- **CICS programs with BMS interaction** use two header lines: `PROCESS CICS,NODYNAM,NSYMBOL(NATIONAL),TRUNC(STD)` on line 1, then `CBL CICS('SP,EDF')` on line 2. Programs without BMS (subprograms, utilities) use only `CBL CICS('SP,EDF')` on line 1.
-- Programs that use both CICS and DB2 add `CBL SQL` as an additional line (e.g., `CREACC`, `XFRFUN`, `UPDCUST`).
-- Programs that use DLI (IMS) add `CBL CICS('SP,EDF,DLI')` instead of `CBL CICS('SP,EDF')`.
-- Formatter enforces: Data Division indent = 1, Procedure Division indent = 1; copybook code always uppercase (`zcodeformat.yaml`).
-- CICS RESP/RESP2 always captured in `WS-CICS-WORK-AREA` (PIC S9(8) COMP), checked after every CICS command.
-- 88-level condition names are used for all boolean switches and flags (pattern: `SWITCHES`, `FLAGS` groups in WORKING-STORAGE).
-- Compiler options: `LIB,MAP,NODYN` for COBOL; `PP(INCLUDE('ID(++INCLUDE)'))` for PL/I (see `build.properties`).
-- Max acceptable return code from compilation: **4** (both COBOL and PL/I).
-- ZCodeScan scans COBOL and PL/I with encoding `IBM-1047`; `maxReturnCode: 4` (`zcodescan/zcodescan-config.yml`).
-- **`dbb-app.yaml` task `Cobol`** covers only `**/cics/cobol/*.cbl` and `**/ims/cobol/*.cbl`. Batch COBOL programs in `src/base/batch/cobol/` are **not** in a DBB task — they are built via EDT/User Build only.
+## Coding Standards
 
----
+Standards for COBOL, PL/I and JCL are enforced via the workspace skill `bank-of-z-coding-standards`. Use it when generating, reviewing or refactoring code.
 
-## Copybook Resolution
+## Technical Documentation
 
-- CICS copybooks: `src/base/cics/copy/*.cpy` (library name `syslib`, type `local` in `zapp.yaml`).
-- IMS copybooks: `src/base/ims/copy/*.cpy`.
-- Multi-root workspace: copybooks live in the `copybooks` workspace; programs in `sam` workspace. ZAPP in `copybooks` workspace resolves them transparently — **do not add a property group to the `sam` ZAPP**.
+**Locations:** `docs/docs/architecture/` (`application-components.md`, `application-flow.md`, `build-and-deployment.md`), `docs/program/`, and per-program technical specs (Markdown, in Portuguese) kept in `.bobz/specs/`.
 
----
+| Program | Documentation File(s) | Description/Purpose |
+|---------|----------------------|---------------------|
+| `src/base/batch/cobol/LSTCUST.cbl` | `.bobz/specs/LSTCUST-technical-spec.md` | Batch customer listing |
+| `src/base/batch/cobol/DEVOPSPL.cbl` | `.bobz/specs/DEVOPSPL-technical-spec.md` | Standalone batch, no file I/O (DevOps pipeline demo) |
+| `src/base/batch/cobol/BANKTRX.cbl` | `docs/docs/architecture/application-components.md` | Standalone batch, no file I/O |
+| `src/base/cics/cobol/BANKDATA.cbl` | `docs/docs/architecture/application-components.md` | Data load/initialization |
+| `src/base/cics/cobol/BNKMENU.cbl` | `docs/program/src/base/cics/cobol/BNKMENU.md` | Main menu |
+| `src/base/cics/cobol/CRDTAGY2.cbl` | `docs/program/src/base/cics/cobol/CRDTAGY2.md` | Credit agency interaction |
+| `src/base/cics/cobol/BNKSECCK.cbl` | `.bobz/specs/BNKSECCK-technical-spec.md`, `.bobz/specs/RACF-security-technical-index.md` | RACF security check |
+| `src/base/cics/cobol/CREACC.cbl` | `.bobz/specs/CREACC-technical-spec.md` | Create account |
+| `src/base/cics/cobol/CRECUST.cbl` | `.bobz/specs/CRECUST-technical-spec.md` | Create customer |
+| `src/base/cics/cobol/DBCRFUN.cbl` | `.bobz/specs/DBCRFUN-technical-spec.md` | Debit/credit function |
+| `src/base/cics/cobol/UPDACC.cbl` | `.bobz/specs/UPDACC-technical-spec.md` | Update account |
+| `src/base/cics/cobol/UPDCUST.cbl` | `.bobz/specs/UPDCUST-technical-spec.md` | Update customer |
+| `src/base/cics/cobol/XFRFUN.cbl` | `.bobz/specs/XFRFUN-technical-spec.md` | Funds transfer |
+| `src/base/cics/cobol/DELACC.cbl` | `.bobz/specs/DELACC-technical-spec.md`, `docs/program/src/base/cics/cobol/DELACC.md` | Delete account |
+| `src/base/cics/cobol/DELCUS.cbl` | `.bobz/specs/DELCUS-technical-spec.md` | Delete customer |
+| All CICS programs | `docs/docs/architecture/application-components.md`, `docs/docs/architecture/application-flow.md` | Architecture and flow |
+| All IMS programs | `docs/docs/architecture/application-components.md` | Architecture |
 
-## z/OS Connect API Assets
+RACF specs (`.bobz/specs/RACF-*.md`) are cross-cutting references for CICS programs doing security checks.
 
-- Each exposed CICS/IMS program has its own subdirectory under `src/api/src/main/zosAssets/<PROGNAME>/`.
-- Generated copybooks live in `providerFiles/gen/` — **do not edit these manually**; regenerate via z/OS Connect tooling.
-- The API runs on HTTP port **9080** and HTTPS port **9444**; the frontend Liberty server runs on **9081** / **9445**.
-
----
-
-## Technical Specifications
-
-- Per-program technical specs are stored as Markdown in `.bobz/specs/` (in Portuguese). Example: `.bobz/specs/LSTCUST-technical-spec.md`.
-- RACF security group specs (`RACF-*.md`) are also in `.bobz/specs/` and serve as cross-cutting references for CICS programs implementing security checks.
-- When modifying a COBOL program that has a spec file, update (or flag for update) the corresponding spec.
-- `DEVOPSPL.cbl` and `BANKTRX.cbl` are standalone batch programs with no file I/O; their specs live in `.bobz/specs/`.
-
----
-
-## COBOL Program → Technical Documentation Mapping
-
-| Program | Spec / Documentation |
-|---------|----------------------|
-| `src/base/batch/cobol/LSTCUST.cbl` | `.bobz/specs/LSTCUST-technical-spec.md` |
-| `src/base/cics/cobol/BANKDATA.cbl` | `docs/docs/architecture/application-components.md` |
-| `src/base/cics/cobol/BNKMENU.cbl` | `docs/program/src/base/cics/cobol/BNKMENU.md` |
-| `src/base/cics/cobol/CRDTAGY2.cbl` | `docs/program/src/base/cics/cobol/CRDTAGY2.md` |
-| `src/base/cics/cobol/DELACC.cbl` | `docs/program/src/base/cics/cobol/DELACC.md` |
-| `src/base/cics/cobol/BNKSECCK.cbl` | `.bobz/specs/BNKSECCK-technical-spec.md`, `.bobz/specs/RACF-security-technical-index.md` |
-| `src/base/cics/cobol/CREACC.cbl` | `.bobz/specs/CREACC-technical-spec.md` |
-| `src/base/cics/cobol/CRECUST.cbl` | `.bobz/specs/CRECUST-technical-spec.md` |
-| `src/base/cics/cobol/DBCRFUN.cbl` | `.bobz/specs/DBCRFUN-technical-spec.md` |
-| `src/base/cics/cobol/UPDACC.cbl` | `.bobz/specs/UPDACC-technical-spec.md` |
-| `src/base/cics/cobol/UPDCUST.cbl` | `.bobz/specs/UPDCUST-technical-spec.md` |
-| `src/base/cics/cobol/XFRFUN.cbl` | `.bobz/specs/XFRFUN-technical-spec.md` |
-| `src/base/cics/cobol/DELACC.cbl` | `.bobz/specs/DELACC-technical-spec.md`, `docs/program/src/base/cics/cobol/DELACC.md` |
-| `src/base/cics/cobol/DELCUS.cbl` | `.bobz/specs/DELCUS-technical-spec.md` |
-| All CICS programs | `docs/docs/architecture/application-components.md`, `docs/docs/architecture/application-flow.md` |
-| All IMS programs | `docs/docs/architecture/application-components.md` |
-
-**Auto-update rules:** When a COBOL program is modified, check whether a spec exists in `.bobz/specs/` and prompt to sync it. When new programs are added, create a spec in `.bobz/specs/<PROGNAME>-technical-spec.md` following the existing structure. The `docs/program/` tree mirrors the source path — when generating per-program docs, place them at `docs/program/<relative-source-path>/<PROGNAME>.md`.
-
----
-
-## Configuration Reference
-
-- All z/OS system values (HLQs, ports, tool paths, middleware versions) are in `.setup/config/config.yaml`. The Jinja2 `{{ }}` references resolve at script execution time.
-- **Do not hardcode HLQs or ports in scripts** — reference `config.yaml` values instead.
-- The default Zowe RSE profile name is `bankz` (set in `config.yaml` under `zowe.rse_profile`).
+**Auto-Update Rules:**
+1. When a COBOL program is modified, check the mapping table and prompt to sync its spec/doc.
+2. When analyzing a program, read its mapped documentation first for context.
+3. New programs: create `.bobz/specs/<PROGNAME>-technical-spec.md` following the existing structure; per-program docs go to `docs/program/<relative-source-path>/<PROGNAME>.md`.
+4. Update this mapping table whenever programs or documents are added.

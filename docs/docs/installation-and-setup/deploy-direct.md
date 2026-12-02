@@ -54,7 +54,7 @@ For information about each configuration field, see [Environment Configuration](
 .setup/setup-common.sh validate-prereqs
 ```
 
-Verifies that all required tools are installed at the required versions. Resolve any failures before continuing. For more information, see [Troubleshooting](../troubleshooting/index.html).
+Verifies that all required tools are installed at the required versions. Resolve any failures before continuing. For more information, see [Troubleshooting](../troubleshooting/).
 
 ---
 

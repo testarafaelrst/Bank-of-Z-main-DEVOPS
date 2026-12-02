@@ -1,0 +1,1022 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Tools Setup - Bank of Z — IBM Z Banking Application</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <script src="../assets/mermaid.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            flowchart: { useMaxWidth: true }
+        });
+    </script>
+
+    <!-- Prism.js for syntax highlighting (bundled — no CDN required) -->
+    <link rel="stylesheet" href="../assets/prism-tomorrow.css">
+    <script src="../assets/prism-core.js"></script>
+    <script src="../assets/prism-languages.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Banking Application</a></span>
+        </div>
+        <div class="header-right">
+        </div>
+    </header>
+    <div class="shell">
+        <aside class="sidebar" id="wiki-sidebar">
+            <nav>
+                
+        <div class="nav-home-wrap">
+            <a href="../../index.html" class="nav-home">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6.5L8 2l6 4.5V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6.5z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M6 15V9h4v6" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Application Documentation</div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">About Bank of Z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="about-overview.html" class="nav-link" data-page-id="about-overview">What is Bank of Z?</a>
+                <a href="about-purpose.html" class="nav-link" data-page-id="about-purpose">Purpose &amp; Use Cases</a>
+                <a href="about-capabilities.html" class="nav-link" data-page-id="about-capabilities">Key Capabilities</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle open" type="button">
+                <span class="nav-toggle-text">Getting Started</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items open">
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
+                <a href="installation-setup.html" class="nav-link" data-page-id="installation-setup">Installation &amp; Deployment</a>
+                <a href="local-tools.html" class="nav-link active" data-page-id="local-tools">Local Tools Setup</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verification &amp; Smoke Testing</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Architecture</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
+                <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
+                <a href="build-deployment.html" class="nav-link" data-page-id="build-deployment">Build &amp; Deployment Pipeline</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Program Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="cics-ui-programs.html" class="nav-link" data-page-id="cics-ui-programs">CICS Online (UI) Programs</a>
+                <a href="cics-service-programs.html" class="nav-link" data-page-id="cics-service-programs">CICS Service &amp; Backend Programs</a>
+                <a href="cics-credit-agency.html" class="nav-link" data-page-id="cics-credit-agency">Credit Agency Integration</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Development Workflows</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflow Overview</a>
+                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
+                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
+                <a href="best-practices.html" class="nav-link" data-page-id="best-practices">Development Best Practices</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Tutorials</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="tutorial-deploy.html" class="nav-link" data-page-id="tutorial-deploy">Tutorial: Deploy Bank of Z</a>
+                <a href="tutorial-cics-enhancement.html" class="nav-link" data-page-id="tutorial-cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
+                <a href="tutorial-incremental-build.html" class="nav-link" data-page-id="tutorial-incremental-build">Tutorial: Incremental Build</a>
+                <a href="tutorial-debug.html" class="nav-link" data-page-id="tutorial-debug">Tutorial: Debug a CICS Transaction</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
+                <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
+            </div>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Program Documentation</div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">program</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">src</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+            <div class="nav-section">
+                <button class="nav-section-toggle" type="button">
+                    <span class="nav-toggle-text">base</span>
+                    <span class="nav-section-chevron">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+                <div class="nav-section-items">
+                <div class="nav-section">
+                    <button class="nav-section-toggle" type="button">
+                        <span class="nav-toggle-text">cics</span>
+                        <span class="nav-section-chevron">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="nav-section-items">
+                    <div class="nav-section">
+                        <button class="nav-section-toggle" type="button">
+                            <span class="nav-toggle-text">cobol</span>
+                            <span class="nav-section-chevron">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="nav-section-items">
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
+            </div>
+        </div>
+        </div>
+    </div>
+            </nav>
+        </aside>
+        <main class="main">
+            <div class="page-container">
+                <div class="content-layout">
+                    <div class="prose">
+                        <details class="source-files-disclosure">
+            <summary>
+                <svg class="sf-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Source Files
+                <span style="margin-left:4px;font-size:11px;color:var(--fg-subtle)">(1)</span>
+            </summary>
+            <div class="source-files-body">
+                <ul class="source-files-list">
+            <li><a href="../sources/docs/about-bank-of-z/index.html">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+                    <path d="M4 2h6l4 4v8a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M10 2v4h4" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                index
+            </a></li>
+                </ul>
+            </div>
+        </details>
+                        <h1 id="local-tools-setup" tabindex="-1">Local Tools Setup</h1>
+<h2 id="1-overview" tabindex="-1">1. Overview</h2>
+<p>This page describes how to install and configure the local tools needed for Bank of Z development. Clone the Bank of Z repository to your local machine before you begin. Git is required for all workflows.</p>
+<p>The local toolchain has four parts:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Purpose</th>
+<th>Required for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDE (IBM Bob Premium Package for Z or Visual Studio Code)</td>
+<td>Browse, edit, and manage Bank of Z source code</td>
+<td>All workflows</td>
+</tr>
+<tr>
+<td>Zowe profile (<code>~/.zowe/zowe.config.json</code>)</td>
+<td>Stores the connection details for z/OS services</td>
+<td>The IDE and the Zowe CLI workflow</td>
+</tr>
+<tr>
+<td>Zowe CLI with the IBM RSE API plug-in</td>
+<td>Runs USS commands and manages files on z/OS</td>
+<td>The Zowe CLI deployment workflow</td>
+</tr>
+<tr>
+<td>GRUB (Git Remote User Build)</td>
+<td>Syncs local changes to USS and runs a post-sync hook</td>
+<td>The GRUB deployment workflow</td>
+</tr>
+</tbody>
+</table>
+<p>How your local changes reach z/OS depends on the deployment workflow you choose:</p>
+<ul>
+<li><strong>Zowe CLI workflow:</strong> Install Zowe CLI and the IBM RSE API plug-in.</li>
+<li><strong>GRUB workflow:</strong> Install GRUB and configure the post-sync hook.</li>
+<li><strong>Direct USS workflow:</strong> No local deployment tooling is required. Connect to z/OS USS over SSH and run the setup scripts manually.</li>
+</ul>
+<p>IDE setup does not depend on the deployment workflow you choose.</p>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<h3 id="21-component-architecture" tabindex="-1">2.1 Component Architecture</h3>
+<p>The diagram shows how the local tools connect to z/OS. The Zowe profile is the shared connection definition. The IDE extensions and the Zowe CLI both read it.</p>
+<div class="mermaid">
+graph TD
+    Dev[Developer Workstation] --> Repo[Cloned Bank of Z Repository]
+    Dev --> IDE[IDE: IBM Bob Premium Package for Z or VS Code]
+    Dev --> ZCLI[Zowe CLI + IBM RSE API Plug-in]
+    Dev --> GRUB[GRUB]
+
+    Profile[~/.zowe/zowe.config.json]
+    IDE --> Ext[IBM Z Extensions: Zowe Explorer, Z Open Debug, etc.]
+    Ext --> Profile
+    ZCLI --> Profile
+
+    Profile --> RSE[RSE API :8195]
+    Profile --> ZOSMF[z/OSMF :10443]
+    Profile --> SSH[SSH :22]
+    Profile --> TSO[TSO]
+    Profile --> DBG[Z Open Debug: DPS 8192 / RDS 8194]
+
+    RSE --> USS[z/OS USS]
+    ZOSMF --> USS
+    SSH --> USS
+    GRUB --> USS
+</div>
+<h3 id="22-choosing-a-setup-path" tabindex="-1">2.2 Choosing a Setup Path</h3>
+<p>The profile is configured once and shared. The deployment tooling you install depends on your workflow.</p>
+<div class="mermaid">
+graph TD
+    A[Clone Bank of Z repository] --> B[IDE Setup]
+    B --> C[Zowe Profile Setup]
+    C --> D{Deployment workflow?}
+    D -->|Zowe CLI| E[Zowe CLI Setup]
+    D -->|GRUB| F[GRUB Setup]
+    D -->|Direct USS| G[No local tooling: SSH to USS and run setup scripts manually]
+</div>
+<h2 id="3-ide-setup" tabindex="-1">3. IDE Setup</h2>
+<p>An IDE is required to browse, edit, and manage Bank of Z source code. IBM Bob Premium Package for Z gives the best experience and is the IDE the tutorials follow. Visual Studio Code is an alternative.</p>
+<h3 id="31-prerequisites" tabindex="-1">3.1 Prerequisites</h3>
+<p>Java 21 is required to run the IDE and its embedded tooling. Install IBM Semeru Runtime for Java 21 or later, then verify the installation:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">java -version</code></pre>
+</div>
+<h3 id="32-required-extensions" tabindex="-1">3.2 Required Extensions</h3>
+<p>Install the following extensions in your IDE.</p>
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Description</th>
+<th>Marketplace availability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IBM® Developer for z/OS® Enterprise Edition (IDzEE) Extension Pack</td>
+<td>Core IBM Z development extensions. These include IBM Z Open Editor, IBM Z Open Debug, IBM Compiled Code Coverage, Zowe Explorer, and Zowe Explorer for IBM CICS.</td>
+<td>VS Code Marketplace, Open VSX, VSIX</td>
+</tr>
+<tr>
+<td>IBM CICS Interdependency Analyzer Extension for Zowe Explorer</td>
+<td>CICS application and resource analysis</td>
+<td>VS Code Marketplace, VSIX</td>
+</tr>
+<tr>
+<td>IBM IMS Explorer for VS Code</td>
+<td>IMS application development support</td>
+<td>VS Code Marketplace, VSIX</td>
+</tr>
+<tr>
+<td>IBM Db2 for z/OS Developer Extension</td>
+<td>Db2 development and SQL tooling</td>
+<td>VS Code Marketplace, Open VSX, VSIX</td>
+</tr>
+<tr>
+<td>IBM z/OS Connect development tools</td>
+<td>API development and management for z/OS Connect</td>
+<td>VS Code Marketplace, VSIX</td>
+</tr>
+<tr>
+<td>IBM TAZ Early Development Testing</td>
+<td>Test automation and early development testing</td>
+<td>VS Code Marketplace, Open VSX, VSIX</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>If you use IBM Bob Premium Package for Z and an extension is not in the Open VSX Marketplace, download the VSIX package and install it manually.</li>
+<li>IBM publishes no MQ extension in the VS Code Marketplace. Use the IBM MQ Console extension, available from the <code>ibm-messaging</code> GitHub group.</li>
+</ul>
+<h3 id="33-installing-extensions" tabindex="-1">3.3 Installing Extensions</h3>
+<h4 id="331-from-a-marketplace" tabindex="-1">3.3.1 From a Marketplace</h4>
+<ol>
+<li>Open the <strong>Extensions</strong> view in your IDE.</li>
+<li>Search for the extension by name.</li>
+<li>Select <strong>Install</strong>.</li>
+</ol>
+<h4 id="332-from-vsix-packages-manually" tabindex="-1">3.3.2 From VSIX Packages Manually</h4>
+<ol>
+<li>Download the VSIX file from the link for that extension.</li>
+<li>Open the <strong>Extensions</strong> view.</li>
+<li>Select <strong>More Actions (…)</strong> → <strong>Install from VSIX…</strong></li>
+<li>Browse to the downloaded file and complete the installation.</li>
+</ol>
+<h4 id="333-automated-vsix-download-and-install" tabindex="-1">3.3.3 Automated VSIX Download and Install</h4>
+<p>Bank of Z includes scripts that download and install all required VSIX packages in one step.</p>
+<div class="mermaid">
+sequenceDiagram
+    participant Dev as Developer
+    participant DL as download-vsix.js
+    participant Dir as vsix-extensions/
+    participant Inst as install-*-vsix.js
+    participant IDE as Bob IDE / VS Code
+
+    Dev->>DL: node scripts/download-vsix.js [output-directory]
+    DL->>Dir: Save VSIX packages
+    Dev->>Inst: Run install script for your IDE
+    Inst->>Dir: Read VSIX packages
+    Inst->>IDE: Install extensions through CLI (bobide / code)
+</div>
+<p><strong>Download all packages:</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">node scripts/download-vsix.js [output-directory]</code></pre>
+</div>
+<p>The default output directory is <code>./vsix-extensions</code>.</p>
+<p><strong>Install into IBM Bob Premium Package for Z:</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash"># First add bobide to PATH:
+# View &gt; Command Palette &gt; Shell Command: Install &#039;bobide&#039; command in PATH
+
+node scripts/install-bobide-vsix.js [output-directory]</code></pre>
+</div>
+<p><strong>Install into VS Code:</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash"># First add code to PATH:
+# View &gt; Command Palette &gt; Shell Command: Install &#039;code&#039; command in PATH
+
+node scripts/install-vscode-vsix.js [output-directory]</code></pre>
+</div>
+<p>For more information, see <code>scripts/README.md</code> in the repository.</p>
+<h3 id="34-verifying-the-ide-configuration" tabindex="-1">3.4 Verifying the IDE Configuration</h3>
+<ol>
+<li>Launch the IDE.</li>
+<li>Confirm all required extensions are installed and enabled.</li>
+<li>Open the Bank of Z repository. Confirm the workspace tasks are available from <strong>Terminal</strong> → <strong>Run Task</strong>.</li>
+</ol>
+<h2 id="4-zowe-profile-setup" tabindex="-1">4. Zowe Profile Setup</h2>
+<p>A Zowe profile stores the connection details that IDE extensions (such as Zowe Explorer and IBM Z Open Debug) and Zowe CLI use to talk to your z/OS system. You configure it once. The IDE and the Zowe CLI deployment tooling then share it.</p>
+<h3 id="41-creating-the-profile" tabindex="-1">4.1 Creating the Profile</h3>
+<p>Create <code>~/.zowe/zowe.config.json</code> and update these fields for your environment:</p>
+<ul>
+<li><code>host</code>: host name or IP address of your z/OS system.</li>
+<li><code>account</code>: your TSO account number.</li>
+<li><code>logonProcedure</code>: your TSO logon procedure.</li>
+<li>Ports: change these if your environment uses non-default ports.</li>
+</ul>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">JSON</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;./zowe.schema.json&quot;,
+  &quot;profiles&quot;: {
+    &quot;BankOfZDemo&quot;: {
+      &quot;properties&quot;: {
+        &quot;host&quot;: &quot;&lt;your host&gt;&quot;,
+        &quot;rejectUnauthorized&quot;: false
+      },
+      &quot;secure&quot;: [&quot;user&quot;, &quot;password&quot;],
+      &quot;profiles&quot;: {
+        &quot;rseapi&quot;: {
+          &quot;type&quot;: &quot;rse&quot;,
+          &quot;properties&quot;: {
+            &quot;port&quot;: 8195,
+            &quot;basePath&quot;: &quot;rseapi&quot;,
+            &quot;protocol&quot;: &quot;https&quot;
+          }
+        },
+        &quot;zosmf&quot;: {
+          &quot;type&quot;: &quot;zosmf&quot;,
+          &quot;properties&quot;: {
+            &quot;port&quot;: 10443
+          }
+        },
+        &quot;ssh&quot;: {
+          &quot;type&quot;: &quot;ssh&quot;,
+          &quot;properties&quot;: {
+            &quot;port&quot;: 22
+          }
+        },
+        &quot;tso&quot;: {
+          &quot;type&quot;: &quot;tso&quot;,
+          &quot;properties&quot;: {
+            &quot;account&quot;: &quot;&lt;account&gt;&quot;,
+            &quot;codePage&quot;: &quot;1047&quot;,
+            &quot;logonProcedure&quot;: &quot;&lt;logon procedure&gt;&quot;
+          }
+        },
+        &quot;zOpenDebug&quot;: {
+          &quot;type&quot;: &quot;zOpenDebug&quot;,
+          &quot;properties&quot;: {
+            &quot;dpsPort&quot;: 8192,
+            &quot;rdsPort&quot;: 8194,
+            &quot;dpsContextRoot&quot;: &quot;api/v1&quot;,
+            &quot;dpsSecured&quot;: true,
+            &quot;authenticationType&quot;: &quot;basic&quot;,
+            &quot;uuid&quot;: &quot;4267a0f6-b756-4f3c-b900-0b959b4567c3&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;defaults&quot;: {
+    &quot;zosmf&quot;: &quot;BankOfZDemo.zosmf&quot;,
+    &quot;tso&quot;: &quot;BankOfZDemo.tso&quot;,
+    &quot;ssh&quot;: &quot;BankOfZDemo.ssh&quot;,
+    &quot;rse&quot;: &quot;BankOfZDemo.rseapi&quot;,
+    &quot;zOpenDebug&quot;: &quot;BankOfZDemo.zOpenDebug&quot;
+  },
+  &quot;autoStore&quot;: true
+}</code></pre>
+</div>
+<h3 id="42-profile-structure" tabindex="-1">4.2 Profile Structure</h3>
+<p>The <code>BankOfZDemo</code> base profile holds the shared host and credentials. Each service has a nested profile with its own type and port.</p>
+<div class="mermaid">
+graph TD
+    Base[BankOfZDemo: host, user, password]
+    Base --> RSE[rseapi: type rse, port 8195, https]
+    Base --> ZOSMF[zosmf: type zosmf, port 10443]
+    Base --> SSH[ssh: type ssh, port 22]
+    Base --> TSO[tso: account, codePage 1047, logonProcedure]
+    Base --> DBG[zOpenDebug: dpsPort 8192, rdsPort 8194]
+    Defaults[defaults section] -.->|selects default profile per type| Base
+</div>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Type</th>
+<th>Key properties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rseapi</code></td>
+<td><code>rse</code></td>
+<td><code>port</code> 8195, <code>basePath</code> <code>rseapi</code>, <code>protocol</code> <code>https</code></td>
+</tr>
+<tr>
+<td><code>zosmf</code></td>
+<td><code>zosmf</code></td>
+<td><code>port</code> 10443</td>
+</tr>
+<tr>
+<td><code>ssh</code></td>
+<td><code>ssh</code></td>
+<td><code>port</code> 22</td>
+</tr>
+<tr>
+<td><code>tso</code></td>
+<td><code>tso</code></td>
+<td><code>account</code>, <code>codePage</code> 1047, <code>logonProcedure</code></td>
+</tr>
+<tr>
+<td><code>zOpenDebug</code></td>
+<td><code>zOpenDebug</code></td>
+<td><code>dpsPort</code> 8192, <code>rdsPort</code> 8194, <code>dpsContextRoot</code> <code>api/v1</code>, <code>dpsSecured</code> true, <code>authenticationType</code> basic</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>secure</code> array (<code>user</code>, <code>password</code>) tells Zowe to store those values in secure credential storage. They are not kept as plain text in the file. Setting <code>autoStore</code> to <code>true</code> lets Zowe write updated values back to the configuration file.</p>
+<p>For more information about profile types and options, see the IBM Z Open Editor documentation on creating team profiles.</p>
+<h3 id="43-verifying-connectivity" tabindex="-1">4.3 Verifying Connectivity</h3>
+<p>Test the profile by connecting to z/OS from the Zowe Explorer view in your IDE. If Zowe CLI is installed, you can run:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">zowe zosmf check status
+zowe rse check status</code></pre>
+</div>
+<p>If the connection fails, check that the host, ports, and credentials are correct. Also check that the matching services are running on z/OS.</p>
+<h2 id="5-zowe-cli-setup" tabindex="-1">5. Zowe CLI Setup</h2>
+<p>The Bank of Z deployment scripts use Zowe CLI to communicate with z/OS USS. It creates workspace directories, clones the repository on USS, and runs remote setup commands. It is required for the Zowe CLI deployment workflow.</p>
+<h3 id="51-prerequisites" tabindex="-1">5.1 Prerequisites</h3>
+<ul>
+<li>A configured Zowe profile (see section 4).</li>
+<li>Node.js <code>&gt;=22.22.1 &lt;23</code>. Verify it with <code>node -v</code>.</li>
+<li>npm <code>&gt;=10.9.4 &lt;10.10.0</code>. Verify it with <code>npm -v</code>.</li>
+</ul>
+<h3 id="52-installing-zowe-cli" tabindex="-1">5.2 Installing Zowe CLI</h3>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">npm install -g @zowe/cli@zowe-v3-lts</code></pre>
+</div>
+<p>Verify the installation:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">zowe --version</code></pre>
+</div>
+<h3 id="53-installing-the-ibm-rse-api-plug-in" tabindex="-1">5.3 Installing the IBM RSE API Plug-in</h3>
+<p><code>setup-local.sh</code> needs the IBM RSE API plug-in to run USS commands and manage files on the target z/OS system.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">zowe plugins install @ibm/rse-api-for-zowe-cli</code></pre>
+</div>
+<p>Verify that the plug-in is installed:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">zowe plugins list</code></pre>
+</div>
+<h3 id="54-verifying-the-connection" tabindex="-1">5.4 Verifying the Connection</h3>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">zowe zosmf check status
+zowe rse check status</code></pre>
+</div>
+<div class="mermaid">
+sequenceDiagram
+    participant Dev as Developer
+    participant CLI as Zowe CLI
+    participant Prof as zowe.config.json
+    participant ZOSMF as z/OSMF
+    participant RSE as RSE API
+
+    Dev->>CLI: zowe zosmf check status
+    CLI->>Prof: Read default zosmf profile
+    CLI->>ZOSMF: Status request (port 10443)
+    ZOSMF-->>CLI: Status
+    Dev->>CLI: zowe rse check status
+    CLI->>Prof: Read default rse profile
+    CLI->>RSE: Status request (port 8195)
+    RSE-->>CLI: Status
+    CLI-->>Dev: Connection verified
+</div>
+<h2 id="6-grub-setup" tabindex="-1">6. GRUB Setup</h2>
+<p>GRUB (Git Remote User Build) syncs local file changes directly to z/OS USS without a Git commit. It then runs a configured post-sync script on USS. Bank of Z uses this to run the setup and deployment scripts automatically after each sync. It is required for the GRUB deployment workflow.</p>
+<h3 id="61-installing-grub" tabindex="-1">6.1 Installing GRUB</h3>
+<p>Follow the GRUB installation instructions for your environment. GRUB is available from the IBM Z development tooling portfolio.</p>
+<h3 id="62-configuring-grub-for-bank-of-z" tabindex="-1">6.2 Configuring GRUB for Bank of Z</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remote host</td>
+<td>Host name or IP address of your z/OS USS system</td>
+</tr>
+<tr>
+<td>Remote user</td>
+<td>Your USS user ID</td>
+</tr>
+<tr>
+<td>Remote path</td>
+<td>The path where the repository is synchronized on USS. It must match <code>sandbox.path</code> in <code>.setup/config/config.yaml</code> with <code>/Bank-of-Z</code> appended, for example <code>/usr/local/sandboxes/bank-of-z/Bank-of-Z</code>.</td>
+</tr>
+<tr>
+<td>Post-sync command</td>
+<td>The command GRUB runs on USS after each sync</td>
+</tr>
+</tbody>
+</table>
+<p>The post-sync command is:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">CODE</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code>bash &lt;remote-path&gt;/.setup/setup-remote.sh</code></pre>
+</div>
+<p>The exact configuration procedure depends on your GRUB version, so check the GRUB documentation.</p>
+<h3 id="63-how-grub-works-with-bank-of-z" tabindex="-1">6.3 How GRUB Works with Bank of Z</h3>
+<p>When you trigger a GRUB sync:</p>
+<ol>
+<li>GRUB computes a patch of the local changes since the previous sync. No commit is required.</li>
+<li>The patch is applied to the Bank of Z directory on z/OS USS.</li>
+<li>The post-sync hook runs <code>setup-remote.sh</code> on z/OS USS.</li>
+<li><code>setup-remote.sh</code> detects that it is running inside the Bank-of-Z repository and runs all three setup stages automatically.</li>
+</ol>
+<div class="mermaid">
+sequenceDiagram
+    participant Dev as Developer
+    participant GRUB as GRUB (local)
+    participant USS as z/OS USS (Bank-of-Z directory)
+    participant Hook as setup-remote.sh
+
+    Dev->>GRUB: Trigger sync
+    GRUB->>GRUB: Compute patch of local changes (no commit)
+    GRUB->>USS: Apply patch
+    GRUB->>Hook: Run post-sync command
+    Hook->>Hook: Detect Bank-of-Z repository
+    Hook->>USS: Run all three setup stages
+    Hook-->>Dev: Results
+</div>
+<p>After the initial deployment, later syncs are usually fast. Only the changed files are transferred.</p>
+<h2 id="7-next-steps" tabindex="-1">7. Next Steps</h2>
+<ul>
+<li>Finish IDE setup, then configure the Zowe profile.</li>
+<li>Choose your deployment workflow and complete the matching setup:
+<ul>
+<li><strong>Zowe CLI:</strong> section 5.</li>
+<li><strong>GRUB:</strong> section 6.</li>
+<li><strong>Direct USS:</strong> no extra local tooling. Connect to z/OS USS over SSH and run the setup scripts manually.</li>
+</ul>
+</li>
+</ul>
+
+                        <div class="related-pages">
+                            <p class="related-pages-title">Related Pages</p>
+                            <div class="card-grid">
+                                
+            <a href="installation-setup.html" class="card">
+                <span class="card-title">Installation &amp; Deployment</span>
+                <span class="card-description">Step-by-step instructions for deploying Bank of Z, including direct, Zowe CLI, and GRUB deployment methods.</span>
+            </a>
+            <a href="zowe-cli-workflow.html" class="card">
+                <span class="card-title">Zowe CLI Workflow</span>
+                <span class="card-description">Using Zowe CLI to edit, build, and deploy Bank of Z programs from a local workstation.</span>
+            </a>
+            <a href="grub-workflow.html" class="card">
+                <span class="card-title">GRUB Workflow</span>
+                <span class="card-description">Using GRUB to manage and automate Bank of Z build and deployment tasks.</span>
+            </a>
+                            </div>
+                        </div>
+                    </div>
+                    <nav class="toc-panel" aria-label="On this page">
+  <span class="toc-panel-label">On this page</span>
+  <ul class="toc-list">
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
+<ul>
+<li class="toc-level-3"><a href="#21-component-architecture">2.1 Component Architecture</a></li>
+<li class="toc-level-3"><a href="#22-choosing-a-setup-path">2.2 Choosing a Setup Path</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#3-ide-setup">3. IDE Setup</a>
+<ul>
+<li class="toc-level-3"><a href="#31-prerequisites">3.1 Prerequisites</a></li>
+<li class="toc-level-3"><a href="#32-required-extensions">3.2 Required Extensions</a></li>
+<li class="toc-level-3"><a href="#33-installing-extensions">3.3 Installing Extensions</a>
+<ul>
+<li class="toc-level-4"><a href="#331-from-a-marketplace">3.3.1 From a Marketplace</a></li>
+<li class="toc-level-4"><a href="#332-from-vsix-packages-manually">3.3.2 From VSIX Packages Manually</a></li>
+<li class="toc-level-4"><a href="#333-automated-vsix-download-and-install">3.3.3 Automated VSIX Download and Install</a></li>
+</ul>
+</li>
+<li class="toc-level-3"><a href="#34-verifying-the-ide-configuration">3.4 Verifying the IDE Configuration</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#4-zowe-profile-setup">4. Zowe Profile Setup</a>
+<ul>
+<li class="toc-level-3"><a href="#41-creating-the-profile">4.1 Creating the Profile</a></li>
+<li class="toc-level-3"><a href="#42-profile-structure">4.2 Profile Structure</a></li>
+<li class="toc-level-3"><a href="#43-verifying-connectivity">4.3 Verifying Connectivity</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#5-zowe-cli-setup">5. Zowe CLI Setup</a>
+<ul>
+<li class="toc-level-3"><a href="#51-prerequisites">5.1 Prerequisites</a></li>
+<li class="toc-level-3"><a href="#52-installing-zowe-cli">5.2 Installing Zowe CLI</a></li>
+<li class="toc-level-3"><a href="#53-installing-the-ibm-rse-api-plug-in">5.3 Installing the IBM RSE API Plug-in</a></li>
+<li class="toc-level-3"><a href="#54-verifying-the-connection">5.4 Verifying the Connection</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#6-grub-setup">6. GRUB Setup</a>
+<ul>
+<li class="toc-level-3"><a href="#61-installing-grub">6.1 Installing GRUB</a></li>
+<li class="toc-level-3"><a href="#62-configuring-grub-for-bank-of-z">6.2 Configuring GRUB for Bank of Z</a></li>
+<li class="toc-level-3"><a href="#63-how-grub-works-with-bank-of-z">6.3 How GRUB Works with Bank of Z</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#7-next-steps">7. Next Steps</a></li>
+</ul>
+
+</nav>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+    /* toc-spy.js — highlights the active heading in the TOC panel on scroll */
+    (function () {
+      function init() {
+        var panel = document.querySelector('.toc-panel');
+        if (!panel) return;
+        var links = Array.prototype.slice.call(panel.querySelectorAll('a[href^="#"]'));
+        if (!links.length) return;
+
+        var headingIds = links.map(function (a) { return a.getAttribute('href').slice(1); });
+        var headings = headingIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+        function clearActive() {
+          panel.querySelectorAll('.toc-active').forEach(function (el) { el.classList.remove('toc-active'); });
+          panel.querySelectorAll('.toc-parent-active').forEach(function (el) { el.classList.remove('toc-parent-active'); });
+        }
+
+        function setActive(id) {
+          clearActive();
+          var link = panel.querySelector('a[href="#' + id + '"]');
+          if (!link) return;
+          link.classList.add('toc-active');
+          var li = link.closest('li');
+          if (li) {
+            var parentLi = li.parentElement && li.parentElement.closest('li');
+            if (parentLi) parentLi.classList.add('toc-parent-active');
+          }
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+            }
+          });
+        }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+    </script>
+    <script>
+    /* sidebar-toggle.js — persists open/closed state across navigation */
+    (function () {
+
+      var STORAGE_KEY = 'sb_open';
+
+      function getOpenSet() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function saveOpenSet(set) {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(set)); } catch (e) {}
+      }
+
+      function findItems(toggle) {
+        var node = toggle.nextSibling;
+        while (node) {
+          if (node.nodeType === 1 && node.classList.contains('nav-section-items'))
+            return node;
+          node = node.nextSibling;
+        }
+        return null;
+      }
+
+      function toggleKey(toggle, index) {
+        var label = (toggle.querySelector('.nav-toggle-text') || toggle).textContent.trim().replace(/\s+/g, ' ');
+        return index + ':' + label;
+      }
+
+      function openSection(toggle, items, key, set) {
+        toggle.classList.add('open');
+        items.classList.add('open');
+        if (set) set[key] = true;
+      }
+
+      function closeSection(toggle, items, key, set) {
+        toggle.classList.remove('open');
+        items.classList.remove('open');
+        if (set) set[key] = false;
+      }
+
+      function init() {
+        var sidebar = document.getElementById('wiki-sidebar');
+        var toggles = Array.prototype.slice.call(
+          document.querySelectorAll('.nav-section-toggle')
+        );
+
+        var activeIdx = -1;
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+          if (items.querySelector('.nav-link.active')) {
+            activeIdx = idx;
+          }
+        });
+
+        var savedSet = getOpenSet();
+        var openSet = savedSet || {};
+
+        if (activeIdx !== -1) {
+          openSet[toggleKey(toggles[activeIdx], activeIdx)] = true;
+        }
+
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+
+          var key = toggleKey(toggle, idx);
+          var shouldOpen = openSet[key] === true;
+
+          if (shouldOpen) {
+            toggle.classList.add('open');
+            items.classList.add('open');
+          }
+
+          toggle.addEventListener('click', function () {
+            var nowOpen = toggle.classList.contains('open');
+            if (nowOpen) {
+              closeSection(toggle, items, key, openSet);
+            } else {
+              openSection(toggle, items, key, openSet);
+            }
+            saveOpenSet(openSet);
+          });
+        });
+
+        saveOpenSet(openSet);
+
+        /* Restore sidebar scroll position after sections are expanded so the
+           scroll height is correct when we apply scrollTop. */
+        if (sidebar) {
+          try {
+            var savedScroll = sessionStorage.getItem('sb_scroll');
+            if (savedScroll !== null) { sidebar.scrollTop = parseInt(savedScroll, 10) || 0; }
+          } catch (_e) {}
+        }
+
+        window.addEventListener('pagehide', function () {
+          saveOpenSet(openSet);
+          if (sidebar) {
+            try { sessionStorage.setItem('sb_scroll', String(sidebar.scrollTop)); } catch (_e) {}
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+    </script>
+    <script>
+    /* nav-tracking.js — only stamps sessionStorage when clicking a source-file link
+       that lives inside the "Source Files" disclosure section, not from sidebar or cards. */
+    (function () {
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href.indexOf('sources/') === -1) return;
+        /* Only set referrer when the click originates from inside the Source Files
+           disclosure (.source-files-disclosure). Any other path — sidebar, cards,
+           direct navigation — must not set a referrer. */
+        if (!link.closest('.source-files-disclosure')) return;
+        try {
+          sessionStorage.setItem('wiki_referrer', JSON.stringify({
+            href: location.href,
+            title: document.title,
+            file: location.pathname.split('/').pop()
+          }));
+        } catch (_e) {}
+      });
+    })();
+    </script>
+    <footer class="wiki-footer">Made by IBM Bob Premium Package for Z</footer>
+</body>
+</html>

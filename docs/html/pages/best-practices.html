@@ -1,0 +1,747 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Development Best Practices - Bank of Z — IBM Z Banking Application</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <script src="../assets/mermaid.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            flowchart: { useMaxWidth: true }
+        });
+    </script>
+
+    <!-- Prism.js for syntax highlighting (bundled — no CDN required) -->
+    <link rel="stylesheet" href="../assets/prism-tomorrow.css">
+    <script src="../assets/prism-core.js"></script>
+    <script src="../assets/prism-languages.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Banking Application</a></span>
+        </div>
+        <div class="header-right">
+        </div>
+    </header>
+    <div class="shell">
+        <aside class="sidebar" id="wiki-sidebar">
+            <nav>
+                
+        <div class="nav-home-wrap">
+            <a href="../../index.html" class="nav-home">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6.5L8 2l6 4.5V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6.5z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M6 15V9h4v6" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Application Documentation</div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">About Bank of Z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="about-overview.html" class="nav-link" data-page-id="about-overview">What is Bank of Z?</a>
+                <a href="about-purpose.html" class="nav-link" data-page-id="about-purpose">Purpose &amp; Use Cases</a>
+                <a href="about-capabilities.html" class="nav-link" data-page-id="about-capabilities">Key Capabilities</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Getting Started</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
+                <a href="installation-setup.html" class="nav-link" data-page-id="installation-setup">Installation &amp; Deployment</a>
+                <a href="local-tools.html" class="nav-link" data-page-id="local-tools">Local Tools Setup</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verification &amp; Smoke Testing</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Architecture</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
+                <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
+                <a href="build-deployment.html" class="nav-link" data-page-id="build-deployment">Build &amp; Deployment Pipeline</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Program Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="cics-ui-programs.html" class="nav-link" data-page-id="cics-ui-programs">CICS Online (UI) Programs</a>
+                <a href="cics-service-programs.html" class="nav-link" data-page-id="cics-service-programs">CICS Service &amp; Backend Programs</a>
+                <a href="cics-credit-agency.html" class="nav-link" data-page-id="cics-credit-agency">Credit Agency Integration</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle open" type="button">
+                <span class="nav-toggle-text">Development Workflows</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items open">
+                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflow Overview</a>
+                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
+                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
+                <a href="best-practices.html" class="nav-link active" data-page-id="best-practices">Development Best Practices</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Tutorials</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="tutorial-deploy.html" class="nav-link" data-page-id="tutorial-deploy">Tutorial: Deploy Bank of Z</a>
+                <a href="tutorial-cics-enhancement.html" class="nav-link" data-page-id="tutorial-cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
+                <a href="tutorial-incremental-build.html" class="nav-link" data-page-id="tutorial-incremental-build">Tutorial: Incremental Build</a>
+                <a href="tutorial-debug.html" class="nav-link" data-page-id="tutorial-debug">Tutorial: Debug a CICS Transaction</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
+                <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
+            </div>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Program Documentation</div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">program</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">src</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+            <div class="nav-section">
+                <button class="nav-section-toggle" type="button">
+                    <span class="nav-toggle-text">base</span>
+                    <span class="nav-section-chevron">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+                <div class="nav-section-items">
+                <div class="nav-section">
+                    <button class="nav-section-toggle" type="button">
+                        <span class="nav-toggle-text">cics</span>
+                        <span class="nav-section-chevron">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="nav-section-items">
+                    <div class="nav-section">
+                        <button class="nav-section-toggle" type="button">
+                            <span class="nav-toggle-text">cobol</span>
+                            <span class="nav-section-chevron">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="nav-section-items">
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
+            </div>
+        </div>
+        </div>
+    </div>
+            </nav>
+        </aside>
+        <main class="main">
+            <div class="page-container">
+                <div class="content-layout">
+                    <div class="prose">
+                        
+                        <h1 id="development-best-practices" tabindex="-1">Development Best Practices</h1>
+<h2 id="1-overview" tabindex="-1">1. Overview</h2>
+<p>This page describes recommended coding, testing, and collaboration practices for working on Bank of Z. Follow them when you develop and test changes. They help keep changes easy to review, test, and merge. They also keep your local environment consistent with the target environment.</p>
+<p>The practices fall into these areas:</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Practice</th>
+<th>Benefit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Collaboration</td>
+<td>Work in isolated branches</td>
+<td>Changes are easier to review and manage before merging.</td>
+</tr>
+<tr>
+<td>Collaboration</td>
+<td>Synchronize regularly</td>
+<td>Fewer merge conflicts, and work is based on current source.</td>
+</tr>
+<tr>
+<td>Collaboration</td>
+<td>Document significant changes</td>
+<td>Other contributors can understand and use your changes.</td>
+</tr>
+<tr>
+<td>Coding</td>
+<td>Make small, incremental changes</td>
+<td>Changes are easier to test, troubleshoot, and review.</td>
+</tr>
+<tr>
+<td>Coding</td>
+<td>Keep source changes organized</td>
+<td>Source follows project conventions.</td>
+</tr>
+<tr>
+<td>Configuration</td>
+<td>Keep your workspace configuration up to date</td>
+<td>Paths, settings, and dependencies match the target environment.</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>Validate changes frequently</td>
+<td>Build and deployment problems surface early.</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>Review setup output</td>
+<td>Warnings and errors are caught before the next task.</td>
+</tr>
+<tr>
+<td>Workflow</td>
+<td>Use the workflow that matches your needs</td>
+<td>Testing is faster and more efficient.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<p>Bank of Z development involves a local workspace, a version-controlled code line, and a target z/OS environment. Source artifacts are organized by type. They include COBOL programs, copybooks, BMS maps, web applications, and z/OS Connect artifacts. Two workflows move changes from the workspace to the target environment:</p>
+<ul>
+<li><strong>Zowe CLI workflow:</strong> for branch-based development and version-controlled changes.</li>
+<li><strong>GRUB workflow:</strong> for rapidly testing local changes without committing them first.</li>
+</ul>
+<div class="mermaid">
+graph TD
+    A[Developer Workspace] --> B[Workspace Configuration]
+    A --> C[Source Directories]
+    C --> C1[COBOL Programs]
+    C --> C2[Copybooks]
+    C --> C3[BMS Maps]
+    C --> C4[Web Applications]
+    C --> C5[z/OS Connect Artifacts]
+    A --> D{Select Workflow}
+    D -->|Branch-based, version-controlled| E[Zowe CLI Workflow]
+    D -->|Rapid local testing| F[GRUB Workflow]
+    E --> G[Setup and Deployment]
+    F --> G
+    G --> H[Target z/OS Environment]
+    G --> I[Setup Logs and Output]
+    I --> A
+</div>
+<p>The diagram shows that both workflows use the same setup and deployment path to reach the target environment. Setup output flows back to the developer for review.</p>
+<h3 id="21-component-responsibilities" tabindex="-1">2.1 Component Responsibilities</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Developer workspace</td>
+<td>Holds local changes and the configuration used by setup and deployment tasks.</td>
+</tr>
+<tr>
+<td>Workspace configuration</td>
+<td>Defines paths, environment settings, and required dependencies.</td>
+</tr>
+<tr>
+<td>Source directories</td>
+<td>Store COBOL programs, copybooks, BMS maps, web applications, and z/OS Connect artifacts.</td>
+</tr>
+<tr>
+<td>Feature branch</td>
+<td>Isolates a single feature, enhancement, or defect fix.</td>
+</tr>
+<tr>
+<td>Zowe CLI workflow</td>
+<td>Supports branch-based development and version-controlled changes.</td>
+</tr>
+<tr>
+<td>GRUB workflow</td>
+<td>Supports rapid testing of local changes without committing them.</td>
+</tr>
+<tr>
+<td>Setup logs and output</td>
+<td>Provide feedback on warnings and errors.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-collaboration-practices" tabindex="-1">3. Collaboration Practices</h2>
+<h3 id="31-work-in-isolated-branches" tabindex="-1">3.1 Work in Isolated Branches</h3>
+<p>Create a dedicated branch for each feature, enhancement, or defect fix. Isolating changes makes it easier to review, test, and manage updates before they are merged into the main code line.</p>
+<div class="mermaid">
+graph LR
+    M[Main Code Line] --> B1[Feature Branch]
+    M --> B2[Enhancement Branch]
+    M --> B3[Defect Fix Branch]
+    B1 --> R[Review and Test]
+    B2 --> R
+    B3 --> R
+    R --> M
+</div>
+<p>Each type of change gets its own branch. Every branch is reviewed and tested before it is merged back into the main code line.</p>
+<h3 id="32-synchronize-regularly" tabindex="-1">3.2 Synchronize Regularly</h3>
+<p>Keep your local workspace synchronized with the latest project changes. This reduces merge conflicts. It also ensures that development is based on the most current source.</p>
+<h3 id="33-document-significant-changes" tabindex="-1">3.3 Document Significant Changes</h3>
+<p>Update the relevant documentation when you do any of the following:</p>
+<ul>
+<li>Introduce new functionality.</li>
+<li>Modify configuration requirements.</li>
+<li>Change development processes.</li>
+</ul>
+<p>Current documentation helps other contributors understand and use your changes.</p>
+<h2 id="4-coding-practices" tabindex="-1">4. Coding Practices</h2>
+<h3 id="41-make-small-incremental-changes" tabindex="-1">4.1 Make Small, Incremental Changes</h3>
+<p>Implement and validate changes in small increments rather than making large updates at once. Smaller changes are easier to test, troubleshoot, and review.</p>
+<h3 id="42-keep-source-changes-organized" tabindex="-1">4.2 Keep Source Changes Organized</h3>
+<p>Store application updates in the appropriate source directories. Follow the established project conventions for:</p>
+<ul>
+<li>COBOL programs</li>
+<li>Copybooks</li>
+<li>BMS maps</li>
+<li>Web applications</li>
+<li>z/OS Connect artifacts</li>
+</ul>
+<h2 id="5-configuration-and-environment" tabindex="-1">5. Configuration and Environment</h2>
+<h3 id="51-keep-your-workspace-configuration-up-to-date" tabindex="-1">5.1 Keep Your Workspace Configuration Up to Date</h3>
+<p>Review your setup configuration before you start development activities. Make sure that these items match your target environment:</p>
+<ul>
+<li>Paths</li>
+<li>Environment settings</li>
+<li>Required dependencies</li>
+</ul>
+<p>If configuration values change, update your local environment before you run setup or deployment tasks.</p>
+<div class="mermaid">
+sequenceDiagram
+    participant Dev as Developer
+    participant Cfg as Workspace Configuration
+    participant Env as Local Environment
+    participant Setup as Setup/Deployment Tasks
+    Dev->>Cfg: Review paths, settings, dependencies
+    Cfg-->>Dev: Configuration values
+    Dev->>Env: Update if values changed
+    Dev->>Setup: Run setup or deployment
+    Setup-->>Dev: Output and logs
+</div>
+<p>Always update the local environment before running setup or deployment tasks. This avoids failures caused by stale configuration.</p>
+<h2 id="6-testing-and-validation-practices" tabindex="-1">6. Testing and Validation Practices</h2>
+<h3 id="61-validate-changes-frequently" tabindex="-1">6.1 Validate Changes Frequently</h3>
+<p>After you make changes, run the appropriate setup and deployment workflow. This verifies that the updates build and deploy successfully. Early validation helps you find issues before they affect additional development work.</p>
+<h3 id="62-review-setup-output" tabindex="-1">6.2 Review Setup Output</h3>
+<p>Monitor the workflow output and setup logs during development activities. Review any warnings or errors before you move on to the next task.</p>
+<h3 id="63-recommended-development-loop" tabindex="-1">6.3 Recommended Development Loop</h3>
+<div class="mermaid">
+sequenceDiagram
+    participant Dev as Developer
+    participant WS as Workspace
+    participant WF as Selected Workflow
+    participant Env as Target Environment
+    Dev->>WS: Make a small, incremental change
+    Dev->>WF: Run setup and deployment
+    WF->>Env: Build and deploy
+    Env-->>WF: Results
+    WF-->>Dev: Output, warnings, errors
+    Dev->>Dev: Review output and resolve issues
+    Dev->>WS: Continue with the next change
+</div>
+<p>This loop combines small changes, frequent validation, and output review. Each increment is verified before the next one starts.</p>
+<h2 id="7-choosing-the-right-workflow" tabindex="-1">7. Choosing the Right Workflow</h2>
+<p>Select the workflow that best supports your current task:</p>
+<table>
+<thead>
+<tr>
+<th>Workflow</th>
+<th>When to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zowe CLI</td>
+<td>Branch-based development and version-controlled changes.</td>
+</tr>
+<tr>
+<td>GRUB</td>
+<td>Rapidly testing local changes without committing them first.</td>
+</tr>
+</tbody>
+</table>
+<div class="mermaid">
+graph TD
+    S[Start Development Task] --> Q{Need version-controlled, branch-based changes?}
+    Q -->|Yes| Z[Use Zowe CLI Workflow]
+    Q -->|No, rapid local testing| G[Use GRUB Workflow]
+    Z --> V[Validate and Review Output]
+    G --> V
+</div>
+<p><strong>Note:</strong> Selecting the appropriate workflow can improve development efficiency and reduce turnaround time during testing.</p>
+<h2 id="8-quick-reference-checklist" tabindex="-1">8. Quick Reference Checklist</h2>
+<p>The checklist below is a suggested order of work that follows the practices on this page.</p>
+<ol>
+<li>Create a dedicated branch for the feature, enhancement, or defect fix.</li>
+<li>Synchronize your workspace with the latest project changes.</li>
+<li>Review and update your workspace configuration (paths, environment settings, dependencies).</li>
+<li>Choose the Zowe CLI or GRUB workflow for your task.</li>
+<li>Make a small, incremental change in the appropriate source directory.</li>
+<li>Run the setup and deployment workflow to validate the change.</li>
+<li>Review setup output and logs, and resolve warnings and errors.</li>
+<li>Repeat steps 5–7 for each increment.</li>
+<li>Update the relevant documentation.</li>
+<li>Submit the branch for review before it is merged into the main code line.</li>
+</ol>
+
+                        <div class="related-pages">
+                            <p class="related-pages-title">Related Pages</p>
+                            <div class="card-grid">
+                                
+            <a href="workflow-overview.html" class="card">
+                <span class="card-title">Development Workflow Overview</span>
+                <span class="card-description">Overview of the available development workflows for Bank of Z, comparing Zowe CLI and GRUB approaches.</span>
+            </a>
+            <a href="tutorial-cics-enhancement.html" class="card">
+                <span class="card-title">Tutorial: CICS Enhancement Scenario</span>
+                <span class="card-description">Step-by-step scenario for adding a new feature or enhancement to the CICS COBOL application.</span>
+            </a>
+                            </div>
+                        </div>
+                    </div>
+                    <nav class="toc-panel" aria-label="On this page">
+  <span class="toc-panel-label">On this page</span>
+  <ul class="toc-list">
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
+<ul>
+<li class="toc-level-3"><a href="#21-component-responsibilities">2.1 Component Responsibilities</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#3-collaboration-practices">3. Collaboration Practices</a>
+<ul>
+<li class="toc-level-3"><a href="#31-work-in-isolated-branches">3.1 Work in Isolated Branches</a></li>
+<li class="toc-level-3"><a href="#32-synchronize-regularly">3.2 Synchronize Regularly</a></li>
+<li class="toc-level-3"><a href="#33-document-significant-changes">3.3 Document Significant Changes</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#4-coding-practices">4. Coding Practices</a>
+<ul>
+<li class="toc-level-3"><a href="#41-make-small-incremental-changes">4.1 Make Small, Incremental Changes</a></li>
+<li class="toc-level-3"><a href="#42-keep-source-changes-organized">4.2 Keep Source Changes Organized</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#5-configuration-and-environment">5. Configuration and Environment</a>
+<ul>
+<li class="toc-level-3"><a href="#51-keep-your-workspace-configuration-up-to-date">5.1 Keep Your Workspace Configuration Up to Date</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#6-testing-and-validation-practices">6. Testing and Validation Practices</a>
+<ul>
+<li class="toc-level-3"><a href="#61-validate-changes-frequently">6.1 Validate Changes Frequently</a></li>
+<li class="toc-level-3"><a href="#62-review-setup-output">6.2 Review Setup Output</a></li>
+<li class="toc-level-3"><a href="#63-recommended-development-loop">6.3 Recommended Development Loop</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#7-choosing-the-right-workflow">7. Choosing the Right Workflow</a></li>
+<li class="toc-level-2"><a href="#8-quick-reference-checklist">8. Quick Reference Checklist</a></li>
+</ul>
+
+</nav>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+    /* toc-spy.js — highlights the active heading in the TOC panel on scroll */
+    (function () {
+      function init() {
+        var panel = document.querySelector('.toc-panel');
+        if (!panel) return;
+        var links = Array.prototype.slice.call(panel.querySelectorAll('a[href^="#"]'));
+        if (!links.length) return;
+
+        var headingIds = links.map(function (a) { return a.getAttribute('href').slice(1); });
+        var headings = headingIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+        function clearActive() {
+          panel.querySelectorAll('.toc-active').forEach(function (el) { el.classList.remove('toc-active'); });
+          panel.querySelectorAll('.toc-parent-active').forEach(function (el) { el.classList.remove('toc-parent-active'); });
+        }
+
+        function setActive(id) {
+          clearActive();
+          var link = panel.querySelector('a[href="#' + id + '"]');
+          if (!link) return;
+          link.classList.add('toc-active');
+          var li = link.closest('li');
+          if (li) {
+            var parentLi = li.parentElement && li.parentElement.closest('li');
+            if (parentLi) parentLi.classList.add('toc-parent-active');
+          }
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+            }
+          });
+        }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+    </script>
+    <script>
+    /* sidebar-toggle.js — persists open/closed state across navigation */
+    (function () {
+
+      var STORAGE_KEY = 'sb_open';
+
+      function getOpenSet() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function saveOpenSet(set) {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(set)); } catch (e) {}
+      }
+
+      function findItems(toggle) {
+        var node = toggle.nextSibling;
+        while (node) {
+          if (node.nodeType === 1 && node.classList.contains('nav-section-items'))
+            return node;
+          node = node.nextSibling;
+        }
+        return null;
+      }
+
+      function toggleKey(toggle, index) {
+        var label = (toggle.querySelector('.nav-toggle-text') || toggle).textContent.trim().replace(/\s+/g, ' ');
+        return index + ':' + label;
+      }
+
+      function openSection(toggle, items, key, set) {
+        toggle.classList.add('open');
+        items.classList.add('open');
+        if (set) set[key] = true;
+      }
+
+      function closeSection(toggle, items, key, set) {
+        toggle.classList.remove('open');
+        items.classList.remove('open');
+        if (set) set[key] = false;
+      }
+
+      function init() {
+        var sidebar = document.getElementById('wiki-sidebar');
+        var toggles = Array.prototype.slice.call(
+          document.querySelectorAll('.nav-section-toggle')
+        );
+
+        var activeIdx = -1;
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+          if (items.querySelector('.nav-link.active')) {
+            activeIdx = idx;
+          }
+        });
+
+        var savedSet = getOpenSet();
+        var openSet = savedSet || {};
+
+        if (activeIdx !== -1) {
+          openSet[toggleKey(toggles[activeIdx], activeIdx)] = true;
+        }
+
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+
+          var key = toggleKey(toggle, idx);
+          var shouldOpen = openSet[key] === true;
+
+          if (shouldOpen) {
+            toggle.classList.add('open');
+            items.classList.add('open');
+          }
+
+          toggle.addEventListener('click', function () {
+            var nowOpen = toggle.classList.contains('open');
+            if (nowOpen) {
+              closeSection(toggle, items, key, openSet);
+            } else {
+              openSection(toggle, items, key, openSet);
+            }
+            saveOpenSet(openSet);
+          });
+        });
+
+        saveOpenSet(openSet);
+
+        /* Restore sidebar scroll position after sections are expanded so the
+           scroll height is correct when we apply scrollTop. */
+        if (sidebar) {
+          try {
+            var savedScroll = sessionStorage.getItem('sb_scroll');
+            if (savedScroll !== null) { sidebar.scrollTop = parseInt(savedScroll, 10) || 0; }
+          } catch (_e) {}
+        }
+
+        window.addEventListener('pagehide', function () {
+          saveOpenSet(openSet);
+          if (sidebar) {
+            try { sessionStorage.setItem('sb_scroll', String(sidebar.scrollTop)); } catch (_e) {}
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+    </script>
+    <script>
+    /* nav-tracking.js — only stamps sessionStorage when clicking a source-file link
+       that lives inside the "Source Files" disclosure section, not from sidebar or cards. */
+    (function () {
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href.indexOf('sources/') === -1) return;
+        /* Only set referrer when the click originates from inside the Source Files
+           disclosure (.source-files-disclosure). Any other path — sidebar, cards,
+           direct navigation — must not set a referrer. */
+        if (!link.closest('.source-files-disclosure')) return;
+        try {
+          sessionStorage.setItem('wiki_referrer', JSON.stringify({
+            href: location.href,
+            title: document.title,
+            file: location.pathname.split('/').pop()
+          }));
+        } catch (_e) {}
+      });
+    })();
+    </script>
+    <footer class="wiki-footer">Made by IBM Bob Premium Package for Z</footer>
+</body>
+</html>

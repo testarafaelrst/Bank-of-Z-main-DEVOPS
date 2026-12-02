@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Repository Structure - Bank of Z — IBM Z Modern Development Demo</title>
+    <title>Repository Structure - Bank of Z — IBM Z Banking Application</title>
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/mermaid.js"></script>
     <script>
@@ -23,7 +23,7 @@
 <body>
     <header class="header">
         <div class="header-left">
-            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Modern Development Demo</a></span>
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Banking Application</a></span>
         </div>
         <div class="header-right">
         </div>
@@ -45,7 +45,7 @@
         <div class="nav-group-label">Application Documentation</div>
         <div class="nav-section">
             <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Overview</span>
+                <span class="nav-toggle-text">About Bank of Z</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -53,9 +53,25 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="about-bank-of-z.html" class="nav-link" data-page-id="about-bank-of-z">About Bank of Z</a>
-                <a href="key-capabilities.html" class="nav-link" data-page-id="key-capabilities">Key Capabilities</a>
-                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
+                <a href="about-overview.html" class="nav-link" data-page-id="about-overview">What is Bank of Z?</a>
+                <a href="about-purpose.html" class="nav-link" data-page-id="about-purpose">Purpose &amp; Use Cases</a>
+                <a href="about-capabilities.html" class="nav-link" data-page-id="about-capabilities">Key Capabilities</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Getting Started</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
+                <a href="installation-setup.html" class="nav-link" data-page-id="installation-setup">Installation &amp; Deployment</a>
+                <a href="local-tools.html" class="nav-link" data-page-id="local-tools">Local Tools Setup</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verification &amp; Smoke Testing</a>
             </div>
         </div>
         <div class="nav-section">
@@ -68,58 +84,10 @@
                 </span>
             </button>
             <div class="nav-section-items">
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
                 <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
                 <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
-                <a href="build-and-deployment.html" class="nav-link" data-page-id="build-and-deployment">Build &amp; Deployment Architecture</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Installation &amp; Setup</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
-                <a href="local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Tools Setup</a>
-                <a href="deploying.html" class="nav-link" data-page-id="deploying">Deploying Bank of Z</a>
-                <a href="environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
-                <a href="verification.html" class="nav-link" data-page-id="verification">Installation Verification</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Development Workflows</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflows Overview</a>
-                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
-                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
-                <a href="development-best-practices.html" class="nav-link" data-page-id="development-best-practices">Development Best Practices</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Tutorials</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="deploy-bank-of-z.html" class="nav-link" data-page-id="deploy-bank-of-z">Tutorial: Deploy Bank of Z</a>
-                <a href="cics-enhancement-scenario.html" class="nav-link" data-page-id="cics-enhancement-scenario">Tutorial: CICS Enhancement Scenario</a>
-                <a href="incremental-build.html" class="nav-link" data-page-id="incremental-build">Tutorial: Incremental Build</a>
-                <a href="debug-cics-transaction.html" class="nav-link" data-page-id="debug-cics-transaction">Tutorial: Debug a CICS Transaction</a>
+                <a href="build-deployment.html" class="nav-link" data-page-id="build-deployment">Build &amp; Deployment Pipeline</a>
             </div>
         </div>
         <div class="nav-section">
@@ -132,8 +100,41 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="cics-cobol-programs.html" class="nav-link" data-page-id="cics-cobol-programs">CICS COBOL Programs</a>
-                <a href="devops-pipeline.html" class="nav-link" data-page-id="devops-pipeline">DevOps Pipeline</a>
+                <a href="cics-ui-programs.html" class="nav-link" data-page-id="cics-ui-programs">CICS Online (UI) Programs</a>
+                <a href="cics-service-programs.html" class="nav-link" data-page-id="cics-service-programs">CICS Service &amp; Backend Programs</a>
+                <a href="cics-credit-agency.html" class="nav-link" data-page-id="cics-credit-agency">Credit Agency Integration</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Development Workflows</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflow Overview</a>
+                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
+                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
+                <a href="best-practices.html" class="nav-link" data-page-id="best-practices">Development Best Practices</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Tutorials</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="tutorial-deploy.html" class="nav-link" data-page-id="tutorial-deploy">Tutorial: Deploy Bank of Z</a>
+                <a href="tutorial-cics-enhancement.html" class="nav-link" data-page-id="tutorial-cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
+                <a href="tutorial-incremental-build.html" class="nav-link" data-page-id="tutorial-incremental-build">Tutorial: Incremental Build</a>
+                <a href="tutorial-debug.html" class="nav-link" data-page-id="tutorial-debug">Tutorial: Debug a CICS Transaction</a>
             </div>
         </div>
         <div class="nav-section">
@@ -148,37 +149,12 @@
             <div class="nav-section-items open">
                 <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
                 <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
-                <a href="repository-structure.html" class="nav-link active" data-page-id="repository-structure">Repository Structure</a>
                 <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+                <a href="repository-structure.html" class="nav-link active" data-page-id="repository-structure">Repository Structure</a>
             </div>
         </div>
         <div class="nav-divider"></div>
         <div class="nav-group-label">Program Documentation</div>
-    <div class="nav-section">
-        <button class="nav-section-toggle" type="button">
-            <span class="nav-toggle-text">docs</span>
-            <span class="nav-section-chevron">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </span>
-        </button>
-        <div class="nav-section-items">
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">about-bank-of-z</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
-            </div>
-        </div>
-        </div>
-    </div>
     <div class="nav-section">
         <button class="nav-section-toggle" type="button">
             <span class="nav-toggle-text">program</span>
@@ -229,15 +205,41 @@
                             </span>
                         </button>
                         <div class="nav-section-items">
-                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
-                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
                             <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
                         </div>
                     </div>
                     </div>
                 </div>
                 </div>
             </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
             </div>
         </div>
         </div>
@@ -269,11 +271,15 @@
             </div>
         </details>
                         <h1 id="repository-structure" tabindex="-1">Repository Structure</h1>
-<p>The <strong>Bank of Z</strong> repository is a self-contained monorepo that bundles everything needed to build, deploy, and document a mainframe banking application. It includes COBOL/BMS/IMS application source, z/OS Connect APIs, a browser-based frontend, full setup automation, build and deployment configuration, IDE tooling support, and product documentation — all organized into clearly separated top-level directories.</p>
-<hr>
 <h2 id="1-overview" tabindex="-1">1. Overview</h2>
-<p>Bank of Z is a multi-tier mainframe application that spans traditional z/OS subsystems (CICS, IMS, Db2) and modern developer tooling (VS Code, Zowe CLI, DBB, Wazi Deploy). The repository is structured to support both <strong>local developer workflows</strong> and <strong>automated pipeline builds</strong>, with a clean separation between application source (<code>src/</code>), infrastructure automation (<code>.setup/</code>), and documentation (<code>docs/</code>).</p>
-<p>The table below summarizes the top-level layout:</p>
+<p>The Bank of Z repository holds everything needed to build and deploy the application. It contains the application source, setup automation, build assets, deployment configuration, and supporting documentation.</p>
+<p>The repository has three main parts:</p>
+<ul>
+<li><strong>Application source (<code>src/</code>)</strong> holds the COBOL, BMS, IMS, z/OS Connect API, and web frontend code.</li>
+<li><strong>Automation (<code>.setup/</code>, <code>.vscode/</code>, <code>scripts/</code>)</strong> provisions the environment, builds with DBB, deploys with Wazi Deploy, and installs IDE extensions.</li>
+<li><strong>Governance and documentation (<code>docs/</code>, <code>zcodescan/</code>, <code>dbb-app.yaml</code>, <code>zapp.yaml</code>)</strong> holds product documentation, static analysis rules, and application descriptors.</li>
+</ul>
+<h3 id="11-top-level-directories-and-files" tabindex="-1">1.1 Top-Level Directories and Files</h3>
 <table>
 <thead>
 <tr>
@@ -284,7 +290,7 @@
 <tbody>
 <tr>
 <td><code>src/</code></td>
-<td>Application source code — COBOL, BMS, IMS, z/OS Connect APIs, and the web frontend</td>
+<td>Application source code: COBOL, BMS, IMS, z/OS Connect APIs, and the web frontend</td>
 </tr>
 <tr>
 <td><code>.setup/</code></td>
@@ -316,49 +322,47 @@
 </tr>
 </tbody>
 </table>
-<hr>
 <h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
-<p>The diagram below illustrates how the top-level repository sections map to the layers of the Bank of Z system — from developer workstation through the z/OS runtime.</p>
+<p>The repository separates <em>what</em> is built (<code>src/</code>) from <em>how</em> it is provisioned, built, and deployed (<code>.setup/</code>). Developer-facing entry points (<code>.vscode/</code> tasks and <code>scripts/</code>) drive the automation. <code>dbb-app.yaml</code>, <code>zapp.yaml</code>, and <code>zcodescan/</code> describe and govern the application.</p>
 <div class="mermaid">
 graph TD
-    subgraph Repository["Bank of Z Repository"]
-        SRC["src/\nApplication Source"]
-        SETUP[".setup/\nSetup Automation"]
-        DOCS["docs/\nDocumentation"]
-        SCRIPTS["scripts/\nIDE Extension Scripts"]
-        VSCODE[".vscode/\nVS Code Tasks"]
-        ZCODESCAN["zcodescan/\nStatic Analysis Config"]
-        DBBAPP["dbb-app.yaml\nDBB App Descriptor"]
-        ZAPP["zapp.yaml\nz/OS App Manifest"]
-    end
+    Repo[Bank of Z Repository]
 
-    subgraph Workstation["Developer Workstation"]
-        VSCODE
-        SCRIPTS
-    end
+    Repo --> SRC["src/ - Application Source"]
+    Repo --> SETUP[".setup/ - Automation"]
+    Repo --> VSC[".vscode/ - Task Definitions"]
+    Repo --> SCR["scripts/ - IDE Extension Scripts"]
+    Repo --> DOCS["docs/ - Documentation"]
+    Repo --> ZCS["zcodescan/ - Static Analysis Config"]
+    Repo --> DBBAPP[dbb-app.yaml]
+    Repo --> ZAPP[zapp.yaml]
 
-    subgraph zOS["z/OS Runtime"]
-        CICS["CICS Region"]
-        IMS["IMS Region"]
-        DB2["Db2"]
-        ZOSCONN["z/OS Connect"]
-    end
+    SRC --> CICS["base/cics - COBOL, BMS, copybooks"]
+    SRC --> IMS["base/ims - COBOL, copybooks"]
+    SRC --> BATCH["base/batch - Batch components"]
+    SRC --> API["api - z/OS Connect API project"]
+    SRC --> FE["frontend - Browser frontend"]
 
-    subgraph Frontend["Browser / Frontend"]
-        WEB["Web UI (HTML/CSS/JS)"]
-    end
+    SETUP --> ORCH[Orchestration scripts]
+    SETUP --> CFG[Configuration and assets]
 
-    SRC -->|COBOL, BMS, IMS, API| zOS
-    SRC -->|HTML, CSS, JS| Frontend
-    SETUP -->|Provision & Deploy| zOS
-    DBBAPP -->|Build descriptor| SETUP
-    ZAPP -->|App manifest| SETUP
-    ZCODESCAN -->|Scan source| SRC
+    VSC -->|triggers| ORCH
 </div>
-<p>This layered view shows that <code>src/</code> feeds both the z/OS runtime (COBOL, BMS, IMS programs, z/OS Connect APIs) and the browser frontend. The <code>.setup/</code> automation orchestrates the entire lifecycle from provisioning CICS/IMS regions to deploying built artifacts, driven by the <code>dbb-app.yaml</code> and <code>zapp.yaml</code> manifests.</p>
-<hr>
+<h3 id="21-runtime-and-build-time-relationships" tabindex="-1">2.1 Runtime and Build-Time Relationships</h3>
+<p>At build time, DBB compiles the source under <code>src/</code> into a package. At deploy time, Wazi Deploy installs that package into the provisioned CICS, Db2, and z/OS Connect environments. Both steps are configured by assets under <code>.setup/</code>.</p>
+<div class="mermaid">
+graph LR
+    SRC["src/"] -->|compiled by| DBB["DBB Build (.setup/build)"]
+    DBB -->|produces| PKG[Package tar]
+    PKG -->|consumed by| WD["Wazi Deploy (.setup/deploy)"]
+    WD --> CICSR[CICS Region]
+    WD --> DB2[Db2 Packages and Plans]
+    WD --> ZOSC[z/OS Connect Server]
+    ZCFG["zconfig (.setup/zconfig)"] -->|provisions| CICSR
+    JCL[".setup/jcl"] -->|supports| DB2
+    ZCS["zcodescan/"] -->|static analysis rules| SCAN[ZCodeScan task]
+</div>
 <h2 id="3-application-source-src" tabindex="-1">3. Application Source (<code>src/</code>)</h2>
-<p>The <code>src/</code> directory holds all application source code, divided by runtime path and technology:</p>
 <table>
 <thead>
 <tr>
@@ -381,59 +385,96 @@ graph TD
 </tr>
 <tr>
 <td><code>src/api/</code></td>
-<td>z/OS Connect API project — Gradle-based build producing the API deployment artifact</td>
+<td>z/OS Connect API project. It is Gradle-based and produces the API deployment artifact</td>
 </tr>
 <tr>
 <td><code>src/frontend/</code></td>
-<td>Browser-based frontend — HTML, CSS, JavaScript, and a Node.js dev server</td>
+<td>Browser-based frontend: HTML, CSS, JavaScript, and a Node.js dev server</td>
 </tr>
 </tbody>
 </table>
-<p>The diagram below shows how the source subdirectories relate to their respective runtime targets:</p>
-<div class="mermaid">
-graph LR
-    subgraph src["src/"]
-        CICS_SRC["base/cics/\nCOBOL, BMS, Copybooks"]
-        IMS_SRC["base/ims/\nCOBOL, Copybooks"]
-        BATCH_SRC["base/batch/\nBatch Components"]
-        API_SRC["api/\nz/OS Connect (Gradle)"]
-        FE_SRC["frontend/\nHTML, CSS, JS, Node.js"]
-    end
-
-    subgraph Runtime["z/OS Runtime & Clients"]
-        CICS_RT["CICS Region"]
-        IMS_RT["IMS Region"]
-        BATCH_RT["Batch JES2/JES3"]
-        ZOSCONN_RT["z/OS Connect"]
-        BROWSER["Browser / Web UI"]
-    end
-
-    CICS_SRC --> CICS_RT
-    IMS_SRC --> IMS_RT
-    BATCH_SRC --> BATCH_RT
-    API_SRC --> ZOSCONN_RT
-    FE_SRC --> BROWSER
+<h3 id="31-source-content-by-language" tabindex="-1">3.1 Source Content by Language</h3>
+<p>A full DBB build processes the following source types:</p>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Location</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BMS</td>
+<td><code>src/base/cics/bms/</code></td>
+<td><code>BNK1ACC.bms</code>, <code>BNK1MAI.bms</code>, <code>BNK1TFM.bms</code></td>
+</tr>
+<tr>
+<td>COBOL (CICS)</td>
+<td><code>src/base/cics/cobol/</code></td>
+<td><code>BNKMENU.cbl</code>, <code>CREACC.cbl</code>, <code>XFRFUN.cbl</code>, <code>CRDTAGY1.cbl</code></td>
+</tr>
+<tr>
+<td>COBOL (IMS)</td>
+<td><code>src/base/ims/cobol/</code></td>
+<td><code>IBLOGOUT.cbl</code>, <code>IBTRAN.cbl</code>, <code>LOADCUST.cbl</code></td>
+</tr>
+<tr>
+<td>Assembler (IMS DBDs)</td>
+<td><code>src/base/ims/DBD/</code></td>
+<td><code>ACCOUNT.asm</code>, <code>CUSTOMER.asm</code>, <code>HISTORY.asm</code></td>
+</tr>
+<tr>
+<td>Assembler (IMS PSBs)</td>
+<td><code>src/base/ims/PSB/</code></td>
+<td><code>IBLOGIN.asm</code>, <code>IBTRAN.asm</code>, <code>IBLOAD.asm</code></td>
+</tr>
+<tr>
+<td>PL/I</td>
+<td><code>src/base/ims/pli/</code></td>
+<td><code>IBLOGIN.pli</code></td>
+</tr>
+<tr>
+<td>API definition</td>
+<td><code>src/api/src/main/api/</code></td>
+<td><code>openapi.yaml</code></td>
+</tr>
+</tbody>
+</table>
+<p>The DBB log shows how these directories are processed:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">TEXT</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-text">[DBB-BUILD] Language: BMS
+[DBB-BUILD] Building &#039;Bank-of-Z/src/base/cics/bms/BNK1ACC.bms&#039;
+[DBB-BUILD] Language: Cobol
+[DBB-BUILD] Building &#039;Bank-of-Z/src/base/cics/cobol/BNKMENU.cbl&#039;
+[DBB-BUILD] Language: Assembler
+[DBB-BUILD] Building &#039;Bank-of-Z/src/base/ims/DBD/ACCOUNT.asm&#039;
+[DBB-BUILD] Language: PLI
+[DBB-BUILD] Building &#039;Bank-of-Z/src/base/ims/pli/IBLOGIN.pli&#039;</code></pre>
 </div>
-<h3 id="31-cics-path-srcbasecics" tabindex="-1">3.1 CICS Path (<code>src/base/cics/</code>)</h3>
-<p>Contains COBOL programs, BMS map definitions, and shared copybooks that implement the online transaction logic served through CICS. BMS maps define the 3270 screen layouts, while copybooks provide shared data structures reused across programs.</p>
-<h3 id="32-ims-path-srcbaseims" tabindex="-1">3.2 IMS Path (<code>src/base/ims/</code>)</h3>
-<p>Contains COBOL programs and copybooks for the IMS transaction path, targeting the IMS Message Processing Region (MPR). These programs handle message-driven processing using DL/I calls.</p>
-<h3 id="33-batch-srcbasebatch" tabindex="-1">3.3 Batch (<code>src/base/batch/</code>)</h3>
-<p>Houses batch application components that run as standard z/OS batch jobs under JES. These are typically used for end-of-day processing, data migration, or report generation.</p>
-<h3 id="34-zos-connect-api-srcapi" tabindex="-1">3.4 z/OS Connect API (<code>src/api/</code>)</h3>
-<p>A Gradle-based project that produces the API deployment artifact for z/OS Connect. This exposes the backend COBOL services as RESTful APIs, enabling the web frontend and external consumers to invoke mainframe logic over HTTP.</p>
-<h3 id="35-web-frontend-srcfrontend" tabindex="-1">3.5 Web Frontend (<code>src/frontend/</code>)</h3>
-<p>A browser-based frontend built with HTML, CSS, and JavaScript. A Node.js development server is included for local development. In production, the frontend communicates with the backend via the z/OS Connect API layer.</p>
-<hr>
+<h3 id="32-application-components" tabindex="-1">3.2 Application Components</h3>
+<div class="mermaid">
+graph TD
+    Browser[Web Browser] --> FE["Frontend - src/frontend"]
+    FE -->|REST| API["z/OS Connect API - src/api"]
+    API --> CICSP["CICS Programs - src/base/cics"]
+    API --> IMSP["IMS Programs - src/base/ims"]
+    CICSP --> DB2[(Db2)]
+    IMSP --> IMSDB[(IMS Databases)]
+    BATCHP["Batch - src/base/batch"] --> DB2
+</div>
 <h2 id="4-setup-automation-setup" tabindex="-1">4. Setup Automation (<code>.setup/</code>)</h2>
-<p>The <code>.setup/</code> directory contains all scripts, configuration, and assets needed to provision the z/OS environment, build the application, and deploy it. It is organized into orchestration scripts and supporting configuration directories.</p>
+<p>The <code>.setup/</code> directory contains all automation for provisioning, building, and deploying Bank of Z.</p>
 <h3 id="41-orchestration-scripts" tabindex="-1">4.1 Orchestration Scripts</h3>
-<p>The following scripts form the two-tier orchestration model — a <strong>local</strong> script runs on the developer workstation and delegates to a <strong>remote</strong> script that executes directly on z/OS USS:</p>
 <table>
 <thead>
 <tr>
 <th>Script</th>
-<th>Runs On</th>
+<th>Runs on</th>
 <th>Description</th>
 </tr>
 </thead>
@@ -441,68 +482,55 @@ graph LR
 <tr>
 <td><code>setup-local.sh</code></td>
 <td>Local machine</td>
-<td>Creates the USS workspace, clones the repository on USS, and invokes <code>setup-remote.sh</code> via Zowe CLI</td>
+<td>Creates the USS workspace, clones the repository on USS, and invokes <code>setup-remote.sh</code> via Zowe CLI. Used by the Zowe CLI workflow.</td>
 </tr>
 <tr>
 <td><code>setup-remote.sh</code></td>
 <td>z/OS USS</td>
-<td>Chains the three setup stages in sequence</td>
+<td>Chains the three setup stages in sequence. Used by both the Zowe CLI and GRUB workflows.</td>
 </tr>
 <tr>
 <td><code>setup-common.sh</code></td>
 <td>z/OS USS</td>
-<td>Implements the three setup stages: <code>validate-prereqs</code>, <code>environment</code>, and <code>install-bank-of-z</code></td>
+<td>Implements the three setup stages: <code>validate-prereqs</code>, <code>environment</code>, and <code>install-bank-of-z</code>.</td>
 </tr>
 <tr>
 <td><code>pipeline-local.sh</code></td>
 <td>Local machine</td>
-<td>Uploads pipeline assets and invokes <code>pipeline-remote.sh</code> via Zowe CLI</td>
+<td>Uploads pipeline assets and invokes <code>pipeline-remote.sh</code> via Zowe CLI. Used by the Zowe CLI workflow for incremental builds.</td>
 </tr>
 <tr>
 <td><code>pipeline-remote.sh</code></td>
 <td>z/OS USS</td>
-<td>Runs the DBB build and Wazi Deploy on USS</td>
+<td>Runs the DBB build and Wazi Deploy on USS. Used by both workflows for incremental builds.</td>
 </tr>
 </tbody>
 </table>
-<p>The sequence diagram below shows the full setup flow from a developer’s workstation to z/OS:</p>
-<div class="mermaid">
-sequenceDiagram
-    participant Dev as Developer Workstation
-    participant Zowe as Zowe CLI
-    participant USS as z/OS USS
-    participant Sub as z/OS Subsystems
-
-    Dev->>Zowe: Run setup-local.sh
-    Zowe->>USS: Create USS workspace
-    Zowe->>USS: Clone repository on USS
-    Zowe->>USS: Invoke setup-remote.sh
-    USS->>USS: setup-common.sh → validate-prereqs
-    USS->>USS: setup-common.sh → environment
-    USS->>USS: setup-common.sh → install-bank-of-z
-    USS->>Sub: Provision CICS, IMS, Db2, z/OS Connect
-    Sub-->>USS: Regions ready
-    USS-->>Zowe: Setup complete
-    Zowe-->>Dev: Done
+<p>The three stages in <code>setup-common.sh</code> are run as follows:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">.setup/setup-common.sh validate-prereqs
+.setup/setup-common.sh environment
+.setup/setup-common.sh install-bank-of-z</code></pre>
 </div>
-<p>The incremental pipeline build follows a similar local-to-remote delegation pattern:</p>
 <div class="mermaid">
-sequenceDiagram
-    participant Dev as Developer Workstation
-    participant Zowe as Zowe CLI
-    participant USS as z/OS USS
-    participant DBB as DBB Build
-    participant WD as Wazi Deploy
+graph TD
+    LOCAL["Local Machine"] -->|"Zowe CLI workflow"| SL[setup-local.sh]
+    SL -->|"Zowe CLI"| SR[setup-remote.sh]
+    GRUB["GRUB workflow"] --> SR
+    SR --> SC[setup-common.sh]
+    SC --> S1[validate-prereqs]
+    S1 --> S2[environment]
+    S2 --> S3[install-bank-of-z]
 
-    Dev->>Zowe: Run pipeline-local.sh
-    Zowe->>USS: Upload pipeline assets
-    Zowe->>USS: Invoke pipeline-remote.sh
-    USS->>DBB: Run DBB build
-    DBB-->>USS: Build artifacts
-    USS->>WD: Run Wazi Deploy
-    WD-->>USS: Deployment complete
-    USS-->>Zowe: Pipeline done
-    Zowe-->>Dev: Done
+    LOCAL -->|"incremental builds"| PL[pipeline-local.sh]
+    PL -->|"Zowe CLI"| PR[pipeline-remote.sh]
+    GRUB -->|"incremental builds"| PR
+    PR --> BUILD[DBB Build]
+    PR --> DEPLOY[Wazi Deploy]
 </div>
 <h3 id="42-configuration-and-assets" tabindex="-1">4.2 Configuration and Assets</h3>
 <table>
@@ -515,7 +543,7 @@ sequenceDiagram
 <tbody>
 <tr>
 <td><code>.setup/config/</code></td>
-<td><code>config.yaml</code> — central environment configuration for all setup scripts</td>
+<td><code>config.yaml</code>, the environment configuration for all setup scripts</td>
 </tr>
 <tr>
 <td><code>.setup/build/</code></td>
@@ -527,7 +555,7 @@ sequenceDiagram
 </tr>
 <tr>
 <td><code>.setup/jcl/</code></td>
-<td>JCL assets including <code>Db2-grant.jcl</code></td>
+<td>JCL assets, including <code>Db2-grant.jcl</code></td>
 </tr>
 <tr>
 <td><code>.setup/zconfig/</code></td>
@@ -547,48 +575,150 @@ sequenceDiagram
 </tr>
 </tbody>
 </table>
-<p>The <code>config.yaml</code> file is the single source of truth for environment-specific values. All orchestration and task scripts read from this file, so the same scripts can target different z/OS environments by swapping a single configuration file.</p>
+<p>Examples of scripts that appear in the setup flow:</p>
+<ul>
+<li><code>.setup/setup/validate-install.sh</code></li>
+<li><code>.setup/setup/setup-db2-tables.sh</code></li>
+<li><code>.setup/setup/setup-cics-region.sh</code></li>
+<li><code>.setup/setup/setup-zosconnect-server.sh</code></li>
+<li><code>.setup/setup/populate-db2-tables.sh</code></li>
+<li><code>.setup/tasks/task-dbb-build.sh</code></li>
+<li><code>.setup/tasks/task-wazi-deploy.sh</code></li>
+</ul>
+<h3 id="43-the-configyaml-file" tabindex="-1">4.3 The <code>config.yaml</code> File</h3>
+<p><code>.setup/config/config.yaml</code> is the central configuration file. Edit it before running setup:</p>
 <div class="code-block">
   <div class="code-block-header">
     <span class="code-block-lang">YAML</span>
     <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
   </div>
-  <pre><code class="language-yaml"># Example: .setup/config/config.yaml structure (illustrative)
-environment:
-  hlq: BANKOFZ          # High-level qualifier for all datasets
-  cics_region: BOFZCICS # CICS region name
-  ims_region:  BOFZIMS  # IMS region name
-  db2_subsys:  DB2A     # Db2 subsystem
-  zosconnect_port: 9080 # z/OS Connect port</code></pre>
+  <pre><code class="language-yaml"># Workspace location on z/OS USS
+sandbox:
+  path: /usr/local/sandboxes/bank-of-z
+
+# Application identity
+app:
+  base_name: BANKZ    # Dataset prefix (max 8 chars)
+  short_name: BOZ     # Short identifier (max 4 chars)
+  zos_version: V0R1M0 # Version for dataset naming
+
+# DBB configuration
+dbb:
+  dbb_home: /usr/lpp/IBM/dbb
+  java_home: /usr/lpp/java/java21/current_64</code></pre>
 </div>
-<hr>
-<h2 id="5-vs-code-tasks-vscode" tabindex="-1">5. VS Code Tasks (<code>.vscode/</code>)</h2>
-<p>The <code>.vscode/</code> directory contains task definitions that surface the setup and pipeline scripts as one-click actions in VS Code. These tasks invoke <code>setup-local.sh</code> and <code>pipeline-local.sh</code>, giving developers a GUI-driven alternative to running shell commands manually.</p>
+<h3 id="44-setup-stage-responsibilities" tabindex="-1">4.4 Setup Stage Responsibilities</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Script(s) used</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>validate-prereqs</code></td>
+<td><code>.setup/setup/validate-install.sh</code></td>
+<td>Checks DBB, ZOAU, zconfig, and Wazi Deploy versions</td>
+</tr>
+<tr>
+<td><code>environment</code></td>
+<td>Setup scripts in <code>.setup/setup/</code></td>
+<td>Clones DBB accelerators, copies the zBuilder framework, creates Db2 tables, creates the CICS region with zconfig, and sets up the z/OS Connect server</td>
+</tr>
+<tr>
+<td><code>install-bank-of-z</code></td>
+<td><code>.setup/tasks/</code> scripts</td>
+<td>Runs the DBB build, runs the Wazi Deploy deployment, and populates the Db2 tables</td>
+</tr>
+</tbody>
+</table>
+<div class="mermaid">
+sequenceDiagram
+    participant Dev as Developer
+    participant SC as setup-common.sh
+    participant Setup as .setup/setup scripts
+    participant Tasks as .setup/tasks scripts
+    participant Z as z/OS Middleware
+
+    Dev->>SC: validate-prereqs
+    SC->>Setup: validate-install.sh
+    Setup-->>Dev: DBB, ZOAU, zconfig, Wazi Deploy OK
+    Dev->>SC: environment
+    SC->>Setup: Db2, CICS region, z/OS Connect
+    Setup->>Z: Provision resources
+    Dev->>SC: install-bank-of-z
+    SC->>Tasks: task-dbb-build.sh
+    SC->>Tasks: task-wazi-deploy.sh
+    Tasks->>Z: Deploy modules, DBRMs, WARs
+    SC->>Setup: populate-db2-tables.sh
+</div>
+<h2 id="5-build-and-deployment-assets" tabindex="-1">5. Build and Deployment Assets</h2>
+<h3 id="51-build-setupbuild" tabindex="-1">5.1 Build (<code>.setup/build/</code>)</h3>
+<p>The <code>.setup/build/</code> directory is copied to the workspace as the <strong>zBuilder</strong> framework. The environment stage logs this step:</p>
 <div class="code-block">
   <div class="code-block-header">
-    <span class="code-block-lang">JSON</span>
+    <span class="code-block-lang">TEXT</span>
     <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
   </div>
-  <pre><code class="language-json">// Example: .vscode/tasks.json (illustrative)
-{
-  &quot;version&quot;: &quot;2.0.0&quot;,
-  &quot;tasks&quot;: [
-    {
-      &quot;label&quot;: &quot;Setup Bank of Z&quot;,
-      &quot;type&quot;: &quot;shell&quot;,
-      &quot;command&quot;: &quot;.setup/setup-local.sh&quot;
-    },
-    {
-      &quot;label&quot;: &quot;Run Pipeline&quot;,
-      &quot;type&quot;: &quot;shell&quot;,
-      &quot;command&quot;: &quot;.setup/pipeline-local.sh&quot;
-    }
-  ]
-}</code></pre>
+  <pre><code class="language-text">[INFO] Copying zBuilder framework...
+[INFO] Source: /usr/local/sandboxes/bank-of-z/Bank-of-Z/.setup/build
+[INFO] Target: /usr/local/sandboxes/bank-of-z/zBuilder</code></pre>
 </div>
-<hr>
-<h2 id="6-ide-extension-scripts-scripts" tabindex="-1">6. IDE Extension Scripts (<code>scripts/</code>)</h2>
-<p>The <code>scripts/</code> directory provides Node.js utilities for managing the IDE extensions required to develop Bank of Z:</p>
+<p>The build runs these tasks:</p>
+<ul>
+<li>Language builds (BMS, COBOL, Assembler, PL/I)</li>
+<li><code>VanillaFrontend</code></li>
+<li><code>ServerXmlPackager</code></li>
+<li><code>zOSConnect</code></li>
+<li><code>Package</code></li>
+</ul>
+<p>The output is a <code>.tar</code> package that Wazi Deploy consumes.</p>
+<h3 id="52-deploy-setupdeploy" tabindex="-1">5.2 Deploy (<code>.setup/deploy/</code>)</h3>
+<p>This directory holds the deployment method and the environment definition. Wazi Deploy is invoked in two phases, plan generation and deployment:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">wazideploy-generate \
+  --deploymentMethod .setup/deploy/deployment-method.yml \
+  --deploymentPlan &lt;logs&gt;/deploy/deploymentPlan-bankz.yaml \
+  --packageInputFile &lt;logs&gt;/dbb/BANKZ-&lt;timestamp&gt;.tar
+
+wazideploy-deploy \
+  --deploymentPlan &lt;logs&gt;/deploy/deploymentPlan-bankz.yaml \
+  --envFile .setup/deploy/Development.yml \
+  -e application=BANKZ -e hlq=BANKZ.V0R1M0</code></pre>
+</div>
+<p>The deployment also renders the <code>zos_connect_app_config.xml.j2</code> template into the z/OS Connect server’s <code>configDropins/overrides</code> directory.</p>
+<div class="mermaid">
+sequenceDiagram
+    participant PR as pipeline-remote.sh
+    participant DBB as DBB Build
+    participant WDG as wazideploy-generate
+    participant WDD as wazideploy-deploy
+    participant Target as CICS / Db2 / z/OS Connect
+
+    PR->>DBB: Run build (.setup/build)
+    DBB-->>PR: Package tar
+    PR->>WDG: deployment-method.yml + package
+    WDG-->>PR: Deployment plan
+    PR->>WDD: Plan + Development.yml
+    WDD->>Target: Copy members, bind packages and plans
+    WDD->>Target: CICS NEWCOPY, deploy WAR files
+    WDD-->>PR: Evidence file
+</div>
+<h3 id="53-provisioning-and-jcl" tabindex="-1">5.3 Provisioning and JCL</h3>
+<ul>
+<li><code>.setup/zconfig/</code> holds the zconfig definitions that create the CICS and IMS regions.</li>
+<li><code>.setup/jcl/</code> holds JCL assets such as <code>Db2-grant.jcl</code>.</li>
+</ul>
+<h2 id="6-developer-tooling" tabindex="-1">6. Developer Tooling</h2>
+<h3 id="61-vs-code-tasks-vscode" tabindex="-1">6.1 VS Code Tasks (<code>.vscode/</code>)</h3>
+<p><code>.vscode/</code> defines the tasks that trigger the setup and pipeline scripts. In VS Code, select <strong>Tasks: Run Task</strong> and choose <strong>Setup Bank of Z Environment</strong>. This runs <code>setup-local.sh</code>, which orchestrates the remote setup via Zowe CLI.</p>
+<h3 id="62-ide-extension-scripts-scripts" tabindex="-1">6.2 IDE Extension Scripts (<code>scripts/</code>)</h3>
 <table>
 <thead>
 <tr>
@@ -611,67 +741,145 @@ environment:
 </tr>
 </tbody>
 </table>
-<p>Usage instructions are documented in <code>scripts/README.md</code>. A typical workflow is:</p>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">BASH</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-bash"># 1. Download all required VSIX packages
-node scripts/download-vsix.js
-
-# 2a. Install into VS Code
-node scripts/install-vscode-vsix.js
-
-# 2b. OR install into IBM Bob Premium Package for Z
-node scripts/install-bobide-vsix.js</code></pre>
+<p>See <code>scripts/README.md</code> for usage instructions.</p>
+<div class="mermaid">
+graph LR
+    D[download-vsix.js] --> V[VSIX packages]
+    V --> B[install-bobide-vsix.js]
+    V --> C[install-vscode-vsix.js]
+    B --> BOB[IBM Bob Premium Package for Z]
+    C --> VS[VS Code]
 </div>
-<hr>
-<h2 id="7-documentation-docs" tabindex="-1">7. Documentation (<code>docs/</code>)</h2>
-<p>The <code>docs/</code> directory contains the full product documentation maintained alongside the application source. It is organized into sections covering architecture, installation, configuration reference, and the glossary.</p>
-<p>Key sections include:</p>
-<ul>
-<li><strong>Architecture</strong> — Solution design and component interactions for Bank of Z</li>
-<li><strong>Installation and Setup</strong> — Step-by-step guide to deploying the application</li>
-<li><strong>Reference</strong> — Configuration reference, repository structure, commands reference, and glossary</li>
-</ul>
-<hr>
-<h2 id="8-static-analysis-zcodescan" tabindex="-1">8. Static Analysis (<code>zcodescan/</code>)</h2>
-<p>The <code>zcodescan/</code> directory holds configuration for <strong>ZCodeScan</strong>, a static analysis tool for z/OS source code. The configuration defines which rules to enforce across the COBOL, BMS, and IMS source files in <code>src/</code>. ZCodeScan execution is triggered as part of the pipeline via the task scripts in <code>.setup/tasks/</code>.</p>
-<hr>
-<h2 id="9-application-manifests" tabindex="-1">9. Application Manifests</h2>
-<p>Two manifest files at the repository root describe the application to the IBM build and deployment toolchain:</p>
+<h3 id="63-workflow-comparison" tabindex="-1">6.3 Workflow Comparison</h3>
 <table>
 <thead>
 <tr>
-<th>File</th>
-<th>Description</th>
+<th>Feature</th>
+<th>GRUB Workflow</th>
+<th>VS Code Task (Zowe CLI) Workflow</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>dbb-app.yaml</code></td>
-<td><strong>DBB Application Descriptor</strong> — defines the application’s source groups, build order, and language scripts used by IBM Dependency Based Build</td>
+<td>Speed</td>
+<td>Fast (patch-based sync)</td>
+<td>Slower (full clone)</td>
 </tr>
 <tr>
-<td><code>zapp.yaml</code></td>
-<td><strong>z/OS Application Manifest</strong> — the high-level application descriptor consumed by Wazi tooling to understand application topology and deployment targets</td>
+<td>Requires commit</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Works with uncommitted changes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Requires Zowe CLI</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Requires SSH access</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Active development</td>
+<td>Branch-based workflow</td>
 </tr>
 </tbody>
 </table>
-<p>These files act as the entry points for the automated build and deploy pipeline. DBB reads <code>dbb-app.yaml</code> to determine what to compile and in what order; Wazi Deploy references <code>zapp.yaml</code> to map build outputs to their target z/OS environments.</p>
+<h2 id="7-static-analysis-and-application-descriptors" tabindex="-1">7. Static Analysis and Application Descriptors</h2>
+<ul>
+<li><strong><code>zcodescan/</code></strong> holds the ZCodeScan configuration, including <code>zcodescan-rules.yaml</code>. The ZCodeScan task script lives in <code>.setup/tasks/</code>. The scan expects a <code>zcs_config_file.yml</code> in your home directory by default, created with <strong>ISO8859-1</strong> encoding. The location can be changed in <code>config.yaml</code>.</li>
+<li><strong><code>dbb-app.yaml</code></strong> is the DBB application descriptor.</li>
+<li><strong><code>zapp.yaml</code></strong> is the z/OS application manifest.</li>
+</ul>
+<p>A sample license server section for the ZCodeScan configuration file:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">YAML</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-yaml">license_server:
+  url: https://127.0.0.1:8195
+  user: IBMUSER
+  password: MY_PASSWORD
+  verify: false</code></pre>
+</div>
+<p>The password is encrypted after the first scan.</p>
+<h2 id="8-workspace-layout-after-setup" tabindex="-1">8. Workspace Layout After Setup</h2>
+<p>After a successful setup, the USS workspace looks like this:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">TEXT</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-text">/usr/local/sandboxes/bank-of-z/  (your configured path)
+├── dbb/                          # DBB accelerators from GitHub
+│   ├── Pipeline/
+│   ├── Build/
+│   └── ...
+├── zBuilder/                     # Build framework
+│   ├── languages/
+│   ├── datasets.yaml
+│   └── ...
+└── Bank-of-Z/                    # Application source
+    ├── src/                      # COBOL, BMS, copybooks
+    │   ├── base/
+    │   ├── api/
+    │   └── frontend/
+    ├── .setup/                   # Setup scripts
+    └── dbb-app.yaml              # DBB configuration</code></pre>
+</div>
+<div class="mermaid">
+graph TD
+    WS["Workspace (sandbox.path)"] --> DBBD["dbb/ - DBB accelerators"]
+    WS --> ZB["zBuilder/ - copied from .setup/build"]
+    WS --> BOZ["Bank-of-Z/ - repository clone"]
+    WS --> LOGS["logs/ - build and deploy output"]
+    WS --> ZCS2["zosconnect-server/ - z/OS Connect server"]
+    BOZ --> BSRC[src/]
+    BOZ --> BSET[.setup/]
+    BOZ --> BAPP[dbb-app.yaml]
+    ZB -.copied from.-> BSET
+</div>
+<h2 id="9-documentation-docs" tabindex="-1">9. Documentation (<code>docs/</code>)</h2>
+<p>Documentation is maintained alongside the application source:</p>
+<ul>
+<li>The <strong>Architecture</strong> section describes the Bank of Z solution design.</li>
+<li>The <strong>Installation and Setup</strong> section explains how to deploy the application.</li>
+<li>The <strong>Reference</strong> section provides technical information for installation, configuration, development, and maintenance. It covers the Configuration Reference, Repository Structure (this page), Commands Reference, and Glossary.</li>
+</ul>
+<h2 id="10-verifying-the-installation" tabindex="-1">10. Verifying the Installation</h2>
+<p>After setup completes, open the frontend at <code>http://&lt;zos-host&gt;:9080/bank-frontend-vanilla</code>. You can also connect to CICS from a 3270 emulator to test the application:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">TEXT</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-text">logon applid(CICSBOZ)</code></pre>
+</div>
+<p>Then run transaction <code>OMEN</code> with Customer ID <code>1</code> and Account <code>1234</code>.</p>
 
                         <div class="related-pages">
                             <p class="related-pages-title">Related Pages</p>
                             <div class="card-grid">
                                 
-            <a href="configuration-reference.html" class="card">
-                <span class="card-title">Configuration Reference</span>
-                <span class="card-description">Complete reference for all configuration files and parameters used across Bank of Z, including backup and environment-specific settings.</span>
+            <a href="architecture-overview.html" class="card">
+                <span class="card-title">Architecture Overview</span>
+                <span class="card-description">High-level architectural overview of Bank of Z, covering the CICS, COBOL, DB2, and MQ stack on IBM Z.</span>
             </a>
             <a href="application-components.html" class="card">
                 <span class="card-title">Application Components</span>
-                <span class="card-description">Detailed breakdown of each application component, including CICS programs, DB2 tables, BMS maps, and supporting modules.</span>
+                <span class="card-description">Detailed breakdown of all application components, including CICS programs, DB2 tables, BMS maps, and subprograms.</span>
+            </a>
+            <a href="configuration-reference.html" class="card">
+                <span class="card-title">Configuration Reference</span>
+                <span class="card-description">All configurable parameters, environment variables, and settings for Bank of Z.</span>
             </a>
                             </div>
                         </div>
@@ -679,28 +887,48 @@ node scripts/install-bobide-vsix.js</code></pre>
                     <nav class="toc-panel" aria-label="On this page">
   <span class="toc-panel-label">On this page</span>
   <ul class="toc-list">
-<li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
-<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a></li>
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a>
+<ul>
+<li class="toc-level-3"><a href="#11-top-level-directories-and-files">1.1 Top-Level Directories and Files</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
+<ul>
+<li class="toc-level-3"><a href="#21-runtime-and-build-time-relationships">2.1 Runtime and Build-Time Relationships</a></li>
+</ul>
+</li>
 <li class="toc-level-2"><a href="#3-application-source-src">3. Application Source (src/)</a>
 <ul>
-<li class="toc-level-3"><a href="#31-cics-path-srcbasecics">3.1 CICS Path (src/base/cics/)</a></li>
-<li class="toc-level-3"><a href="#32-ims-path-srcbaseims">3.2 IMS Path (src/base/ims/)</a></li>
-<li class="toc-level-3"><a href="#33-batch-srcbasebatch">3.3 Batch (src/base/batch/)</a></li>
-<li class="toc-level-3"><a href="#34-zos-connect-api-srcapi">3.4 z/OS Connect API (src/api/)</a></li>
-<li class="toc-level-3"><a href="#35-web-frontend-srcfrontend">3.5 Web Frontend (src/frontend/)</a></li>
+<li class="toc-level-3"><a href="#31-source-content-by-language">3.1 Source Content by Language</a></li>
+<li class="toc-level-3"><a href="#32-application-components">3.2 Application Components</a></li>
 </ul>
 </li>
 <li class="toc-level-2"><a href="#4-setup-automation-setup">4. Setup Automation (.setup/)</a>
 <ul>
 <li class="toc-level-3"><a href="#41-orchestration-scripts">4.1 Orchestration Scripts</a></li>
 <li class="toc-level-3"><a href="#42-configuration-and-assets">4.2 Configuration and Assets</a></li>
+<li class="toc-level-3"><a href="#43-the-configyaml-file">4.3 The config.yaml File</a></li>
+<li class="toc-level-3"><a href="#44-setup-stage-responsibilities">4.4 Setup Stage Responsibilities</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#5-vs-code-tasks-vscode">5. VS Code Tasks (.vscode/)</a></li>
-<li class="toc-level-2"><a href="#6-ide-extension-scripts-scripts">6. IDE Extension Scripts (scripts/)</a></li>
-<li class="toc-level-2"><a href="#7-documentation-docs">7. Documentation (docs/)</a></li>
-<li class="toc-level-2"><a href="#8-static-analysis-zcodescan">8. Static Analysis (zcodescan/)</a></li>
-<li class="toc-level-2"><a href="#9-application-manifests">9. Application Manifests</a></li>
+<li class="toc-level-2"><a href="#5-build-and-deployment-assets">5. Build and Deployment Assets</a>
+<ul>
+<li class="toc-level-3"><a href="#51-build-setupbuild">5.1 Build (.setup/build/)</a></li>
+<li class="toc-level-3"><a href="#52-deploy-setupdeploy">5.2 Deploy (.setup/deploy/)</a></li>
+<li class="toc-level-3"><a href="#53-provisioning-and-jcl">5.3 Provisioning and JCL</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#6-developer-tooling">6. Developer Tooling</a>
+<ul>
+<li class="toc-level-3"><a href="#61-vs-code-tasks-vscode">6.1 VS Code Tasks (.vscode/)</a></li>
+<li class="toc-level-3"><a href="#62-ide-extension-scripts-scripts">6.2 IDE Extension Scripts (scripts/)</a></li>
+<li class="toc-level-3"><a href="#63-workflow-comparison">6.3 Workflow Comparison</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#7-static-analysis-and-application-descriptors">7. Static Analysis and Application Descriptors</a></li>
+<li class="toc-level-2"><a href="#8-workspace-layout-after-setup">8. Workspace Layout After Setup</a></li>
+<li class="toc-level-2"><a href="#9-documentation-docs">9. Documentation (docs/)</a></li>
+<li class="toc-level-2"><a href="#10-verifying-the-installation">10. Verifying the Installation</a></li>
 </ul>
 
 </nav>

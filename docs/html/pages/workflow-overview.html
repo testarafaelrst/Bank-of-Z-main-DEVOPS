@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Development Workflows Overview - Bank of Z — IBM Z Modern Development Demo</title>
+    <title>Development Workflow Overview - Bank of Z — IBM Z Banking Application</title>
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/mermaid.js"></script>
     <script>
@@ -23,7 +23,7 @@
 <body>
     <header class="header">
         <div class="header-left">
-            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Modern Development Demo</a></span>
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Banking Application</a></span>
         </div>
         <div class="header-right">
         </div>
@@ -45,7 +45,7 @@
         <div class="nav-group-label">Application Documentation</div>
         <div class="nav-section">
             <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Overview</span>
+                <span class="nav-toggle-text">About Bank of Z</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -53,9 +53,25 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="about-bank-of-z.html" class="nav-link" data-page-id="about-bank-of-z">About Bank of Z</a>
-                <a href="key-capabilities.html" class="nav-link" data-page-id="key-capabilities">Key Capabilities</a>
-                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
+                <a href="about-overview.html" class="nav-link" data-page-id="about-overview">What is Bank of Z?</a>
+                <a href="about-purpose.html" class="nav-link" data-page-id="about-purpose">Purpose &amp; Use Cases</a>
+                <a href="about-capabilities.html" class="nav-link" data-page-id="about-capabilities">Key Capabilities</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Getting Started</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
+                <a href="installation-setup.html" class="nav-link" data-page-id="installation-setup">Installation &amp; Deployment</a>
+                <a href="local-tools.html" class="nav-link" data-page-id="local-tools">Local Tools Setup</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verification &amp; Smoke Testing</a>
             </div>
         </div>
         <div class="nav-section">
@@ -68,58 +84,10 @@
                 </span>
             </button>
             <div class="nav-section-items">
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
                 <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
                 <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
-                <a href="build-and-deployment.html" class="nav-link" data-page-id="build-and-deployment">Build &amp; Deployment Architecture</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Installation &amp; Setup</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
-                <a href="local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Tools Setup</a>
-                <a href="deploying.html" class="nav-link" data-page-id="deploying">Deploying Bank of Z</a>
-                <a href="environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
-                <a href="verification.html" class="nav-link" data-page-id="verification">Installation Verification</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle open" type="button">
-                <span class="nav-toggle-text">Development Workflows</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items open">
-                <a href="workflow-overview.html" class="nav-link active" data-page-id="workflow-overview">Development Workflows Overview</a>
-                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
-                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
-                <a href="development-best-practices.html" class="nav-link" data-page-id="development-best-practices">Development Best Practices</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Tutorials</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="deploy-bank-of-z.html" class="nav-link" data-page-id="deploy-bank-of-z">Tutorial: Deploy Bank of Z</a>
-                <a href="cics-enhancement-scenario.html" class="nav-link" data-page-id="cics-enhancement-scenario">Tutorial: CICS Enhancement Scenario</a>
-                <a href="incremental-build.html" class="nav-link" data-page-id="incremental-build">Tutorial: Incremental Build</a>
-                <a href="debug-cics-transaction.html" class="nav-link" data-page-id="debug-cics-transaction">Tutorial: Debug a CICS Transaction</a>
+                <a href="build-deployment.html" class="nav-link" data-page-id="build-deployment">Build &amp; Deployment Pipeline</a>
             </div>
         </div>
         <div class="nav-section">
@@ -132,8 +100,41 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="cics-cobol-programs.html" class="nav-link" data-page-id="cics-cobol-programs">CICS COBOL Programs</a>
-                <a href="devops-pipeline.html" class="nav-link" data-page-id="devops-pipeline">DevOps Pipeline</a>
+                <a href="cics-ui-programs.html" class="nav-link" data-page-id="cics-ui-programs">CICS Online (UI) Programs</a>
+                <a href="cics-service-programs.html" class="nav-link" data-page-id="cics-service-programs">CICS Service &amp; Backend Programs</a>
+                <a href="cics-credit-agency.html" class="nav-link" data-page-id="cics-credit-agency">Credit Agency Integration</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle open" type="button">
+                <span class="nav-toggle-text">Development Workflows</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items open">
+                <a href="workflow-overview.html" class="nav-link active" data-page-id="workflow-overview">Development Workflow Overview</a>
+                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
+                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
+                <a href="best-practices.html" class="nav-link" data-page-id="best-practices">Development Best Practices</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Tutorials</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="tutorial-deploy.html" class="nav-link" data-page-id="tutorial-deploy">Tutorial: Deploy Bank of Z</a>
+                <a href="tutorial-cics-enhancement.html" class="nav-link" data-page-id="tutorial-cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
+                <a href="tutorial-incremental-build.html" class="nav-link" data-page-id="tutorial-incremental-build">Tutorial: Incremental Build</a>
+                <a href="tutorial-debug.html" class="nav-link" data-page-id="tutorial-debug">Tutorial: Debug a CICS Transaction</a>
             </div>
         </div>
         <div class="nav-section">
@@ -148,37 +149,12 @@
             <div class="nav-section-items">
                 <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
                 <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
-                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
                 <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
             </div>
         </div>
         <div class="nav-divider"></div>
         <div class="nav-group-label">Program Documentation</div>
-    <div class="nav-section">
-        <button class="nav-section-toggle" type="button">
-            <span class="nav-toggle-text">docs</span>
-            <span class="nav-section-chevron">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </span>
-        </button>
-        <div class="nav-section-items">
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">about-bank-of-z</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
-            </div>
-        </div>
-        </div>
-    </div>
     <div class="nav-section">
         <button class="nav-section-toggle" type="button">
             <span class="nav-toggle-text">program</span>
@@ -229,15 +205,41 @@
                             </span>
                         </button>
                         <div class="nav-section-items">
-                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
-                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
                             <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
                         </div>
                     </div>
                     </div>
                 </div>
                 </div>
             </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
             </div>
         </div>
         </div>
@@ -268,195 +270,302 @@
                 </ul>
             </div>
         </details>
-                        <h1 id="development-workflows-overview" tabindex="-1">Development Workflows Overview</h1>
-<p>Bank of Z supports modern, Git-based development practices integrated with enterprise z/OS technologies. This page introduces the development workflows available to developers working with Bank of Z, outlines the typical activities in a development cycle, and provides a comparison of the two supported workflow approaches — the <strong>Zowe CLI workflow</strong> and the <strong>GRUB workflow</strong> — to help you choose the right tool for your needs.</p>
+                        <h1 id="development-workflow-overview" tabindex="-1">Development Workflow Overview</h1>
+<p>Bank of Z supports modern Git-based and rapid-iteration development practices integrated with enterprise z/OS subsystems and tools. These workflows enable developers to modify application source assets, trigger automated builds via IBM Dependency Based Build (DBB), generate deployment plans, package artifacts, and deploy updates to target z/OS runtime environments using Wazi Deploy.</p>
 <hr>
-<h2 id="1-system-architecture" tabindex="-1">1. System Architecture</h2>
-<p>The Bank of Z development ecosystem connects local developer workstations to z/OS enterprise runtime environments through a structured pipeline. Source code changes flow from the developer’s local environment through build and packaging stages before being deployed to live runtime components such as CICS, Db2, IMS, and z/OS Connect.</p>
-<div class="mermaid">
-graph TD
-    A[Developer Workstation] -->|Git Commit / File Sync| B[Source Repository / z/OS USS]
-    B --> C[IBM Dependency Based Build - DBB]
-    C --> D[Build Artifacts & Deployment Package]
-    D --> E[Wazi Deploy]
-    E --> F1[CICS Runtime]
-    E --> F2[Db2]
-    E --> F3[IMS]
-    E --> F4[z/OS Connect]
-</div>
-<p>The diagram above illustrates the high-level architecture of the Bank of Z development pipeline. Regardless of which workflow is chosen, all changes eventually flow through the same build and deployment infrastructure, ensuring consistency across environments.</p>
-<hr>
-<h2 id="2-development-workflow" tabindex="-1">2. Development Workflow</h2>
-<p>A typical Bank of Z development cycle follows a structured sequence of activities, from modifying source assets to validating deployed changes in the target environment.</p>
-<h3 id="21-make-changes" tabindex="-1">2.1 Make Changes</h3>
+<h2 id="1-overview" tabindex="-1">1. Overview</h2>
+<p>The Bank of Z application development lifecycle bridges distributed development tools with mainframe runtime subsystems. Developers work with enterprise assets such as COBOL source programs, BMS mapsets, copybooks, z/OS Connect API configurations, and web front-end components.</p>
+<p>The application supports two primary development workflow approaches:</p>
 <ul>
-<li>Modify application source code, configuration files, or deployment artifacts.</li>
-<li>Common changes include updates to COBOL programs, BMS maps, copybooks, z/OS Connect APIs, and web application components.</li>
+<li><strong>Zowe CLI Workflow:</strong> A structured, branch-based workflow leveraging Git version control, Zowe CLI, and VS Code automation to clone and execute pipeline steps on z/OS UNIX System Services (USS).</li>
+<li><strong>GRUB Workflow:</strong> A rapid-prototyping workflow that synchronizes working directory changes directly to z/OS USS over SSH without requiring preliminary Git commits.</li>
 </ul>
-<h3 id="22-commit-changes" tabindex="-1">2.2 Commit Changes</h3>
-<ul>
-<li>Review and commit changes to the source repository.</li>
-<li>Use meaningful commit messages to document modifications and support traceability.</li>
-</ul>
-<h3 id="23-run-the-pipeline" tabindex="-1">2.3 Run the Pipeline</h3>
-<ul>
-<li>Run the build pipeline using the supported development workflow.</li>
-<li>The pipeline analyzes source changes, builds affected components, packages deployment artifacts, and prepares deployment plans.</li>
-</ul>
-<h3 id="24-review-results" tabindex="-1">2.4 Review Results</h3>
-<ul>
-<li>Review build logs, reports, and generated artifacts.</li>
-<li>Address any build, dependency, or deployment issues identified during the pipeline run.</li>
-</ul>
-<h3 id="25-deploy-changes" tabindex="-1">2.5 Deploy Changes</h3>
-<ul>
-<li>Deploy validated artifacts to the target environment.</li>
-<li>Updated components are activated in the appropriate runtime environments, including CICS, Db2, IMS, and z/OS Connect.</li>
-</ul>
-<h3 id="26-validate-changes" tabindex="-1">2.6 Validate Changes</h3>
-<ul>
-<li>Verify that the deployed changes function as expected.</li>
-<li>Run application tests and review runtime behavior before promoting changes to additional environments.</li>
-</ul>
-<p>The following sequence diagram illustrates the end-to-end lifecycle of a single development change:</p>
+<p>The following sequence illustrates the end-to-end flow across both workflows:</p>
 <div class="mermaid">
 sequenceDiagram
-    participant Dev as Developer
-    participant Repo as Source Repository
-    participant DBB as IBM DBB Build
+    autonumber
+    actor Developer as Developer (VS Code / CLI)
+    participant SCM as Git / GitHub
+    participant USS as z/OS USS Environment
+    participant DBB as IBM DBB & Pipeline
     participant Deploy as Wazi Deploy
-    participant RT as z/OS Runtime
+    participant Runtime as Target Runtimes (CICS/Db2/IMS/zCEE)
 
-    Dev->>Repo: Commit / Sync Changes
-    Repo->>DBB: Trigger Build Pipeline
-    DBB->>DBB: Analyze Dependencies & Build
-    DBB->>Deploy: Package Deployment Artifacts
-    Deploy->>RT: Deploy to CICS / Db2 / IMS / z/OS Connect
-    RT-->>Deploy: Activation Confirmed
-    Deploy-->>Dev: Deployment Results
-    Dev->>RT: Validate & Test Changes
+    alt Zowe CLI Workflow
+        Developer->>SCM: Commit & Push Changes
+        Developer->>USS: Trigger Task / setup-local.sh via Zowe CLI
+        USS->>SCM: Clone / Pull Branch
+    else GRUB Workflow
+        Developer->>USS: Synchronize Modified Files via SSH & GRUB
+        USS->>USS: Trigger Setup Automatically
+    end
+
+    USS->>DBB: Run Build Pipeline & Dependency Analysis
+    DBB-->>USS: Compile, Link-Edit & Package Artifacts
+    USS->>Deploy: Generate & Execute Deployment Plan
+    Deploy->>Runtime: Deploy & Activate (CICS, Db2, IMS, z/OS Connect)
+    Runtime-->>Developer: Return Execution Logs & Validation Output
 </div>
+<p>The diagram above details the operational progression from source modification on the local workstation to automated dependency resolution, compilation, packaging, and runtime activation.</p>
 <hr>
-<h2 id="3-supported-workflows" tabindex="-1">3. Supported Workflows</h2>
-<p>Bank of Z supports two distinct development approaches, each tailored to different developer needs and environments.</p>
-<h3 id="31-zowe-cli-workflow" tabindex="-1">3.1 Zowe CLI Workflow</h3>
-<p>A task-based workflow that uses <strong>Zowe CLI</strong> to clone your branch on z/OS USS and run the setup and pipeline scripts. It can be triggered from the command line or from a VS Code task.</p>
-<p>This workflow is designed for branch-based, version-controlled development and is well-suited for team collaboration. It leverages Git as the single source of truth and requires changes to be committed before testing.</p>
-<p><strong>Example — triggering the setup from the command line:</strong></p>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">BASH</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-bash"># Clone the branch and run setup via Zowe CLI
-zowe zos-uss issue ssh &quot;cd /u/bankofz &amp;&amp; ./setup-local.sh&quot;</code></pre>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<p>The Bank of Z development architecture connects developer workstations to target mainframe environments through defined transport and build layers.</p>
+<div class="mermaid">
+graph TD
+    subgraph Workstation["Developer Workstation"]
+        IDE["VS Code / IDE"]
+        LocalGit["Local Git Repository"]
+        ZoweTool["Zowe CLI"]
+        GRUBTool["GRUB Synchronization Tool"]
+    end
+
+    subgraph Transport["Connectivity & Transport Layer"]
+        ZoweAPI["Zowe z/OSMF / REST Services"]
+        SSHConn["SSH Connection"]
+        GitRemote["Remote Git / GitHub"]
+    end
+
+    subgraph zOSUSS["z/OS UNIX System Services (USS)"]
+        RepoClone["Cloned Repo / Workspace"]
+        SyncFiles["Synchronized Source Files"]
+        SetupScript["setup-local.sh / Pipeline Scripts"]
+        DBBEngine["IBM Dependency Based Build (DBB)"]
+        WaziEngine["Wazi Deploy"]
+    end
+
+    subgraph Runtimes["z/OS Subsystems & Target Runtimes"]
+        CICS["CICS Core Banking"]
+        Db2["Db2 Database"]
+        IMS["IMS Subsystem"]
+        zCEE["z/OS Connect EE / APIs"]
+    end
+
+    IDE --> LocalGit
+    IDE --> ZoweTool
+    IDE --> GRUBTool
+
+    LocalGit -->|Push| GitRemote
+    ZoweTool -->|REST API / CLI Tasks| ZoweAPI
+    GRUBTool -->|Direct File Sync| SSHConn
+
+    GitRemote -->|Clone / Fetch| RepoClone
+    ZoweAPI -->|Invoke Command| SetupScript
+    SSHConn -->|Stream Changes| SyncFiles
+    SyncFiles --> SetupScript
+
+    RepoClone --> DBBEngine
+    SyncFiles --> DBBEngine
+    SetupScript --> DBBEngine
+    DBBEngine --> WaziEngine
+
+    WaziEngine -->|Bind / DDL| Db2
+    WaziEngine -->|Newcopy / Phase In| CICS
+    WaziEngine -->|Update PSBs / DBDs| IMS
+    WaziEngine -->|API Refresh| zCEE
 </div>
-<h3 id="32-grub-workflow" tabindex="-1">3.2 GRUB Workflow</h3>
-<p>A development workflow optimized for <strong>rapid iteration</strong>, allowing you to synchronize changes directly to the target z/OS USS environment and run build and deployment activities without requiring committed changes.</p>
-<p>This workflow is ideal for fast feedback cycles during active development, where frequent incremental changes need to be tested quickly without the overhead of a full Git commit-and-push cycle.</p>
-<p><strong>Example — syncing local changes directly to z/OS USS via SSH:</strong></p>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">BASH</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-bash"># Synchronize a changed COBOL source file to z/OS USS
-scp -r ./src/cobol/BANKPROG.cbl user@zos-host:/u/bankofz/src/cobol/</code></pre>
-</div>
+<p>The architecture diagram highlights the segregation between workstation tools and z/OS USS components. Whether changes arrive via Git clones or direct SSH streams, they feed into a shared pipeline framework powered by IBM Dependency Based Build and Wazi Deploy.</p>
 <hr>
-<h2 id="4-workflow-comparison" tabindex="-1">4. Workflow Comparison</h2>
-<p>Both workflows prepare and update the same Bank of Z environment. The key difference lies in how source changes are synchronized and how development activities are initiated. Use the table below to determine which workflow best fits your needs.</p>
+<h2 id="3-supported-development-workflows" tabindex="-1">3. Supported Development Workflows</h2>
+<h3 id="31-zowe-cli-workflow" tabindex="-1">3.1. Zowe CLI Workflow</h3>
+<p>The Zowe CLI workflow provides a task-based, branch-oriented development experience. Developers commit their changes to Git, push to a remote repository, and invoke remote execution scripts through Zowe CLI commands or integrated VS Code tasks.</p>
+<ul>
+<li><strong>Transport Mechanism:</strong> REST interfaces via Zowe CLI and z/OSMF.</li>
+<li><strong>Source Management:</strong> Clones or pulls the specified branch directly into the z/OS USS environment.</li>
+<li><strong>Best Suited For:</strong> Structured team collaboration, formal pull requests, feature development, and locked-down environments where SSH access is restricted.</li>
+</ul>
+<h3 id="32-grub-workflow" tabindex="-1">3.2. GRUB Workflow</h3>
+<p>The GRUB workflow provides an inner-loop, rapid iteration mechanism designed for single-developer development and testing cycles.</p>
+<ul>
+<li><strong>Transport Mechanism:</strong> Direct synchronization protocol over SSH.</li>
+<li><strong>Source Management:</strong> Synchronizes uncommitted, local file modifications directly into the z/OS USS workspace.</li>
+<li><strong>Best Suited For:</strong> Rapid code-compile-debug iterations, immediate feedback cycles, and fast experimental testing.</li>
+</ul>
+<hr>
+<h2 id="4-development-lifecycle-activities" tabindex="-1">4. Development Lifecycle Activities</h2>
+<p>Both workflows execute the standard six-phase development lifecycle to move code from local workstations to active z/OS environments.</p>
+<div class="mermaid">
+graph LR
+    A["1. Make Changes"] --> B["2. Commit Changes<br/>(Zowe CLI) / Sync (GRUB)"]
+    B --> C["3. Run Pipeline"]
+    C --> D["4. Review Results"]
+    D --> E["5. Deploy Changes"]
+    E --> F["6. Validate Changes"]
+</div>
+<h3 id="41-activity-1-make-changes" tabindex="-1">4.1. Activity 1: Make Changes</h3>
+<p>Developers edit application components on their local machine. Changes frequently encompass:</p>
+<ul>
+<li><strong>COBOL Programs &amp; Copybooks:</strong> Core business logic for account processing and transactions.</li>
+<li><strong>BMS Maps:</strong> Terminal screen definitions for CICS/3270 interfaces.</li>
+<li><strong>z/OS Connect APIs:</strong> JSON-to-COBOL mapping definitions and OpenAPI schemas.</li>
+<li><strong>Web Application Components:</strong> Front-end assets and REST service consumers.</li>
+</ul>
+<h3 id="42-activity-2-commit-changes" tabindex="-1">4.2. Activity 2: Commit Changes</h3>
+<ul>
+<li><strong>Zowe CLI Workflow:</strong> Developers create meaningful commits in Git to track functional units of work and support full auditability.</li>
+<li><strong>GRUB Workflow:</strong> Bypasses source control commits during local testing; changed files are staged directly for immediate transfer.</li>
+</ul>
+<h3 id="43-activity-3-run-the-pipeline" tabindex="-1">4.3. Activity 3: Run the Pipeline</h3>
+<p>The build pipeline is triggered via the selected workflow. The pipeline executes:</p>
+<ol>
+<li><strong>Impact and Dependency Analysis:</strong> Identifies affected copybooks, programs, and binaries using IBM DBB.</li>
+<li><strong>Compilation and Link-Editing:</strong> Generates load modules, DBRMs, and mapset binaries.</li>
+<li><strong>Packaging:</strong> Prepares application deployment archives and Wazi Deploy deployment plans.</li>
+</ol>
+<h3 id="44-activity-4-review-results" tabindex="-1">4.4. Activity 4: Review Results</h3>
+<p>Build logs, compiler listings, and deployment plans are reviewed. Developers verify:</p>
+<ul>
+<li>Zero syntax or compilation errors (e.g., clean return codes from Enterprise COBOL compilers).</li>
+<li>Proper resolution of all dependencies and copybooks.</li>
+<li>Correct generation of deployment plans prior to execution.</li>
+</ul>
+<h3 id="45-activity-5-deploy-changes" tabindex="-1">4.5. Activity 5: Deploy Changes</h3>
+<p>Validated deployment plans are executed via Wazi Deploy against the target z/OS environment:</p>
+<ul>
+<li><strong>CICS:</strong> Performs <code>NEWCOPY</code> or <code>PHASEIN</code> operations for modified programs and BMS mapsets.</li>
+<li><strong>Db2:</strong> Executes DDL updates, BIND plans, and BIND packages for modified DBRMs.</li>
+<li><strong>IMS:</strong> Updates DBDs, PSBs, and application program specifications.</li>
+<li><strong>z/OS Connect:</strong> Deploys and refreshes updated <code>.aar</code> or API service packages.</li>
+</ul>
+<h3 id="46-activity-6-validate-changes" tabindex="-1">4.6. Activity 6: Validate Changes</h3>
+<p>Developers verify runtime behavior:</p>
+<ul>
+<li>Execute automated regression tests or manual API tests against z/OS Connect endpoints.</li>
+<li>Verify transactional behavior in CICS / IMS runtime regions.</li>
+<li>Validate database record integrity in Db2 tables.</li>
+</ul>
+<hr>
+<h2 id="5-workflow-comparison-and-evaluation" tabindex="-1">5. Workflow Comparison and Evaluation</h2>
+<h3 id="51-feature-matrix" tabindex="-1">5.1. Feature Matrix</h3>
 <table>
 <thead>
 <tr>
-<th>Feature</th>
-<th>Zowe CLI Workflow</th>
-<th>GRUB Workflow</th>
+<th style="text-align:left">Feature</th>
+<th style="text-align:left">Zowe CLI Workflow</th>
+<th style="text-align:left">GRUB Workflow</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Source synchronization</strong></td>
-<td>Clones a Git repository branch on z/OS USS</td>
-<td>Synchronizes local changed files directly to z/OS USS</td>
+<td style="text-align:left"><strong>Source Synchronization</strong></td>
+<td style="text-align:left">Uses Git and Zowe CLI to clone a repository branch on z/OS USS</td>
+<td style="text-align:left">Synchronizes local changes directly to z/OS USS</td>
 </tr>
 <tr>
-<td><strong>Commit required before testing</strong></td>
-<td>Yes</td>
-<td>No</td>
+<td style="text-align:left"><strong>Commit Required Before Testing</strong></td>
+<td style="text-align:left">Yes</td>
+<td style="text-align:left">No</td>
 </tr>
 <tr>
-<td><strong>GitHub dependency</strong></td>
-<td>Required</td>
-<td>Not required for daily development</td>
+<td style="text-align:left"><strong>GitHub Dependency</strong></td>
+<td style="text-align:left">Required</td>
+<td style="text-align:left">Not required for daily development activities</td>
 </tr>
 <tr>
-<td><strong>Remote access method</strong></td>
-<td>Zowe CLI</td>
-<td>SSH and GRUB</td>
+<td style="text-align:left"><strong>Remote Access Method</strong></td>
+<td style="text-align:left">Zowe CLI</td>
+<td style="text-align:left">SSH and GRUB</td>
 </tr>
 <tr>
-<td><strong>Development style</strong></td>
-<td>Branch-based and version-controlled</td>
-<td>Rapid local iteration</td>
+<td style="text-align:left"><strong>Development Style</strong></td>
+<td style="text-align:left">Branch-based and version-controlled</td>
+<td style="text-align:left">Rapid local iteration</td>
 </tr>
 <tr>
-<td><strong>Change transfer</strong></td>
-<td>Repository clone and setup execution</td>
-<td>Synchronization of changed files</td>
+<td style="text-align:left"><strong>Change Transfer</strong></td>
+<td style="text-align:left">Repository clone and setup execution</td>
+<td style="text-align:left">Synchronization of changed files</td>
 </tr>
 <tr>
-<td><strong>Collaboration</strong></td>
-<td>Well suited for shared branch-based development</td>
-<td>Primarily individual development and testing</td>
+<td style="text-align:left"><strong>Collaboration</strong></td>
+<td style="text-align:left">Well suited for shared branch-based development</td>
+<td style="text-align:left">Primarily focused on individual development and testing</td>
 </tr>
 <tr>
-<td><strong>Setup execution</strong></td>
-<td>VS Code task or <code>setup-local.sh</code></td>
-<td>Initiated automatically after synchronization</td>
+<td style="text-align:left"><strong>Setup Execution</strong></td>
+<td style="text-align:left">Initiated through a VS Code task or <code>setup-local.sh</code></td>
+<td style="text-align:left">Initiated automatically after synchronization</td>
 </tr>
 <tr>
-<td><strong>Best suited for</strong></td>
-<td>Feature development, team collaboration, restricted SSH environments</td>
-<td>Fast testing, frequent changes, rapid development cycles</td>
+<td style="text-align:left"><strong>Best Suited For</strong></td>
+<td style="text-align:left">Feature development, team collaboration, and environments where SSH access is restricted</td>
+<td style="text-align:left">Fast testing, frequent code changes, and rapid development cycles</td>
 </tr>
 </tbody>
 </table>
-<p>The diagram below contrasts how each workflow routes changes from the developer’s workstation to the z/OS runtime:</p>
-<div class="mermaid">
-graph TD
-    Dev[Developer Workstation]
-
-    Dev -->|Zowe CLI Workflow| A1[Git Commit & Push]
-    A1 --> A2[Zowe CLI Clones Branch on z/OS USS]
-    A2 --> A3[setup-local.sh / VS Code Task]
-    A3 --> Build1[DBB Build Pipeline]
-    Build1 --> Deploy1[Wazi Deploy → z/OS Runtime]
-
-    Dev -->|GRUB Workflow| B1[Local File Sync via SSH / GRUB]
-    B1 --> B2[Files Synchronized to z/OS USS]
-    B2 --> B3[Auto-triggered Build & Deploy]
-    B3 --> Deploy2[Wazi Deploy → z/OS Runtime]
+<hr>
+<h3 id="52-tool-execution-patterns" tabindex="-1">5.2. Tool Execution Patterns</h3>
+<h4 id="zowe-cli-setup-script-execution" tabindex="-1">Zowe CLI Setup Script Execution</h4>
+<p>The Zowe CLI workflow relies on task scripts or direct shell execution on z/OS USS to clone the repository branch and run setup routines:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash"># Executing setup-local.sh via Zowe CLI or USS SSH shell
+./setup-local.sh --branch feature/account-inquiry --verbose</code></pre>
+</div>
+<p>VS Code tasks can trigger this process directly from the developer interface:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">JSON</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-json">{
+    &quot;version&quot;: &quot;2.0.0&quot;,
+    &quot;tasks&quot;: [
+        {
+            &quot;label&quot;: &quot;Bank of Z: Run Setup (Zowe CLI)&quot;,
+            &quot;type&quot;: &quot;shell&quot;,
+            &quot;command&quot;: &quot;zowe zos-uss issue ssh &#039;cd /u/user/bank-of-z &amp;&amp; ./setup-local.sh&#039;&quot;,
+            &quot;problemMatcher&quot;: []
+        }
+    ]
+}</code></pre>
+</div>
+<h4 id="grub-synchronization-invocation" tabindex="-1">GRUB Synchronization Invocation</h4>
+<p>The GRUB workflow continuously monitors local directories and streams modified artifacts directly to the target z/OS USS path over SSH, automatically invoking build actions upon transfer:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash"># Initiating GRUB synchronization for rapid development
+grub sync --target user@mainframe.corp.com:/u/user/bank-of-z-work --auto-build</code></pre>
 </div>
 <hr>
-<h2 id="5-choosing-a-workflow" tabindex="-1">5. Choosing a Workflow</h2>
-<h3 id="51-use-the-zowe-cli-workflow-when" tabindex="-1">5.1 Use the Zowe CLI Workflow When</h3>
+<h3 id="53-workflow-selection-criteria" tabindex="-1">5.3. Workflow Selection Criteria</h3>
+<div class="mermaid">
+graph TD
+    Start["Select Development Workflow"] --> Q1{"Do you require commits<br/>tracked in Git before testing?"}
+    
+    Q1 -->|Yes| CheckSSH{"Is SSH access<br/>restricted?"}
+    Q1 -->|No| CheckAccess{"Is direct SSH access<br/>available to z/OS USS?"}
+    
+    CheckSSH -->|Yes| ZoweRoute["Use Zowe CLI Workflow<br/>(Uses z/OSMF / REST APIs)"]
+    CheckSSH -->|No| ZoweRoute
+    
+    CheckAccess -->|Yes| GRUBRoute["Use GRUB Workflow<br/>(Fast iteration, uncommitted sync)"]
+    CheckAccess -->|No| ZoweRoute
+</div>
 <ul>
-<li>You work in a <strong>branch-based development model</strong>.</li>
-<li>Changes should be <strong>committed and tracked</strong> through Git.</li>
-<li>You want to use <strong>Zowe CLI and VS Code integration</strong>.</li>
-<li><strong>SSH access</strong> to z/OS USS is limited or unavailable.</li>
-</ul>
-<h3 id="52-use-the-grub-workflow-when" tabindex="-1">5.2 Use the GRUB Workflow When</h3>
+<li>
+<p><strong>Select the Zowe CLI Workflow when:</strong></p>
 <ul>
-<li>You need to <strong>test changes quickly</strong> without committing them.</li>
-<li>You want <strong>rapid feedback</strong> during active development.</li>
-<li>You have <strong>SSH access</strong> to z/OS USS.</li>
-<li>You frequently make and validate <strong>incremental changes</strong>.</li>
+<li>Development operates under a formal branch-based or pull-request model.</li>
+<li>Every pipeline execution must be tied to an explicit Git commit hash.</li>
+<li>Workstation access is constrained to standard HTTPS/z/OSMF ports, and SSH access is limited.</li>
+<li>Multiple team members collaborate on a single feature branch.</li>
 </ul>
-<blockquote>
-<p><strong>Note:</strong> Both workflows ultimately prepare and update the same Bank of Z environment. The choice depends on your development process, tooling preferences, and access requirements.</p>
-</blockquote>
+</li>
+<li>
+<p><strong>Select the GRUB Workflow when:</strong></p>
+<ul>
+<li>Rapid inner-loop feedback is required while actively writing and debugging code.</li>
+<li>Uncommitted, experimental code changes need testing without polluting Git commit logs.</li>
+<li>Direct SSH connectivity to z/OS UNIX System Services is available and permitted.</li>
+</ul>
+</li>
+</ul>
 
                         <div class="related-pages">
                             <p class="related-pages-title">Related Pages</p>
@@ -464,15 +573,15 @@ graph TD
                                 
             <a href="zowe-cli-workflow.html" class="card">
                 <span class="card-title">Zowe CLI Workflow</span>
-                <span class="card-description">Using Zowe CLI to edit, build, and deploy Bank of Z changes from a local workstation, including profile setup and common commands.</span>
+                <span class="card-description">Using Zowe CLI to edit, build, and deploy Bank of Z programs from a local workstation.</span>
             </a>
             <a href="grub-workflow.html" class="card">
                 <span class="card-title">GRUB Workflow</span>
-                <span class="card-description">Using GRUB (Git Remote Utilities for Build) to manage source code and automate builds for IBM Z artifacts directly from a Git repository.</span>
+                <span class="card-description">Using GRUB to manage and automate Bank of Z build and deployment tasks.</span>
             </a>
-            <a href="development-best-practices.html" class="card">
+            <a href="best-practices.html" class="card">
                 <span class="card-title">Development Best Practices</span>
-                <span class="card-description">Recommended practices for developing, testing, and maintaining IBM Z applications, covering branching strategies, incremental builds, and code quality.</span>
+                <span class="card-description">Recommended coding, testing, and collaboration best practices for working on Bank of Z.</span>
             </a>
                             </div>
                         </div>
@@ -480,28 +589,34 @@ graph TD
                     <nav class="toc-panel" aria-label="On this page">
   <span class="toc-panel-label">On this page</span>
   <ul class="toc-list">
-<li class="toc-level-2"><a href="#1-system-architecture">1. System Architecture</a></li>
-<li class="toc-level-2"><a href="#2-development-workflow">2. Development Workflow</a>
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a></li>
+<li class="toc-level-2"><a href="#3-supported-development-workflows">3. Supported Development Workflows</a>
 <ul>
-<li class="toc-level-3"><a href="#21-make-changes">2.1 Make Changes</a></li>
-<li class="toc-level-3"><a href="#22-commit-changes">2.2 Commit Changes</a></li>
-<li class="toc-level-3"><a href="#23-run-the-pipeline">2.3 Run the Pipeline</a></li>
-<li class="toc-level-3"><a href="#24-review-results">2.4 Review Results</a></li>
-<li class="toc-level-3"><a href="#25-deploy-changes">2.5 Deploy Changes</a></li>
-<li class="toc-level-3"><a href="#26-validate-changes">2.6 Validate Changes</a></li>
+<li class="toc-level-3"><a href="#31-zowe-cli-workflow">3.1. Zowe CLI Workflow</a></li>
+<li class="toc-level-3"><a href="#32-grub-workflow">3.2. GRUB Workflow</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#3-supported-workflows">3. Supported Workflows</a>
+<li class="toc-level-2"><a href="#4-development-lifecycle-activities">4. Development Lifecycle Activities</a>
 <ul>
-<li class="toc-level-3"><a href="#31-zowe-cli-workflow">3.1 Zowe CLI Workflow</a></li>
-<li class="toc-level-3"><a href="#32-grub-workflow">3.2 GRUB Workflow</a></li>
+<li class="toc-level-3"><a href="#41-activity-1-make-changes">4.1. Activity 1: Make Changes</a></li>
+<li class="toc-level-3"><a href="#42-activity-2-commit-changes">4.2. Activity 2: Commit Changes</a></li>
+<li class="toc-level-3"><a href="#43-activity-3-run-the-pipeline">4.3. Activity 3: Run the Pipeline</a></li>
+<li class="toc-level-3"><a href="#44-activity-4-review-results">4.4. Activity 4: Review Results</a></li>
+<li class="toc-level-3"><a href="#45-activity-5-deploy-changes">4.5. Activity 5: Deploy Changes</a></li>
+<li class="toc-level-3"><a href="#46-activity-6-validate-changes">4.6. Activity 6: Validate Changes</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#4-workflow-comparison">4. Workflow Comparison</a></li>
-<li class="toc-level-2"><a href="#5-choosing-a-workflow">5. Choosing a Workflow</a>
+<li class="toc-level-2"><a href="#5-workflow-comparison-and-evaluation">5. Workflow Comparison and Evaluation</a>
 <ul>
-<li class="toc-level-3"><a href="#51-use-the-zowe-cli-workflow-when">5.1 Use the Zowe CLI Workflow When</a></li>
-<li class="toc-level-3"><a href="#52-use-the-grub-workflow-when">5.2 Use the GRUB Workflow When</a></li>
+<li class="toc-level-3"><a href="#51-feature-matrix">5.1. Feature Matrix</a></li>
+<li class="toc-level-3"><a href="#52-tool-execution-patterns">5.2. Tool Execution Patterns</a>
+<ul>
+<li class="toc-level-4"><a href="#zowe-cli-setup-script-execution">Zowe CLI Setup Script Execution</a></li>
+<li class="toc-level-4"><a href="#grub-synchronization-invocation">GRUB Synchronization Invocation</a></li>
+</ul>
+</li>
+<li class="toc-level-3"><a href="#53-workflow-selection-criteria">5.3. Workflow Selection Criteria</a></li>
 </ul>
 </li>
 </ul>

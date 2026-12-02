@@ -1,0 +1,1167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CICS Online (UI) Programs - Bank of Z — IBM Z Banking Application</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <script src="../assets/mermaid.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            flowchart: { useMaxWidth: true }
+        });
+    </script>
+
+    <!-- Prism.js for syntax highlighting (bundled — no CDN required) -->
+    <link rel="stylesheet" href="../assets/prism-tomorrow.css">
+    <script src="../assets/prism-core.js"></script>
+    <script src="../assets/prism-languages.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Banking Application</a></span>
+        </div>
+        <div class="header-right">
+        </div>
+    </header>
+    <div class="shell">
+        <aside class="sidebar" id="wiki-sidebar">
+            <nav>
+                
+        <div class="nav-home-wrap">
+            <a href="../../index.html" class="nav-home">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6.5L8 2l6 4.5V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6.5z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M6 15V9h4v6" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Application Documentation</div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">About Bank of Z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="about-overview.html" class="nav-link" data-page-id="about-overview">What is Bank of Z?</a>
+                <a href="about-purpose.html" class="nav-link" data-page-id="about-purpose">Purpose &amp; Use Cases</a>
+                <a href="about-capabilities.html" class="nav-link" data-page-id="about-capabilities">Key Capabilities</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Getting Started</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
+                <a href="installation-setup.html" class="nav-link" data-page-id="installation-setup">Installation &amp; Deployment</a>
+                <a href="local-tools.html" class="nav-link" data-page-id="local-tools">Local Tools Setup</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verification &amp; Smoke Testing</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Architecture</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
+                <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
+                <a href="build-deployment.html" class="nav-link" data-page-id="build-deployment">Build &amp; Deployment Pipeline</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle open" type="button">
+                <span class="nav-toggle-text">Program Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items open">
+                <a href="cics-ui-programs.html" class="nav-link active" data-page-id="cics-ui-programs">CICS Online (UI) Programs</a>
+                <a href="cics-service-programs.html" class="nav-link" data-page-id="cics-service-programs">CICS Service &amp; Backend Programs</a>
+                <a href="cics-credit-agency.html" class="nav-link" data-page-id="cics-credit-agency">Credit Agency Integration</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Development Workflows</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflow Overview</a>
+                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
+                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
+                <a href="best-practices.html" class="nav-link" data-page-id="best-practices">Development Best Practices</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Tutorials</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="tutorial-deploy.html" class="nav-link" data-page-id="tutorial-deploy">Tutorial: Deploy Bank of Z</a>
+                <a href="tutorial-cics-enhancement.html" class="nav-link" data-page-id="tutorial-cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
+                <a href="tutorial-incremental-build.html" class="nav-link" data-page-id="tutorial-incremental-build">Tutorial: Incremental Build</a>
+                <a href="tutorial-debug.html" class="nav-link" data-page-id="tutorial-debug">Tutorial: Debug a CICS Transaction</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
+                <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
+            </div>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Program Documentation</div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">program</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">src</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+            <div class="nav-section">
+                <button class="nav-section-toggle" type="button">
+                    <span class="nav-toggle-text">base</span>
+                    <span class="nav-section-chevron">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+                <div class="nav-section-items">
+                <div class="nav-section">
+                    <button class="nav-section-toggle" type="button">
+                        <span class="nav-toggle-text">cics</span>
+                        <span class="nav-section-chevron">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="nav-section-items">
+                    <div class="nav-section">
+                        <button class="nav-section-toggle" type="button">
+                            <span class="nav-toggle-text">cobol</span>
+                            <span class="nav-section-chevron">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="nav-section-items">
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
+            </div>
+        </div>
+        </div>
+    </div>
+            </nav>
+        </aside>
+        <main class="main">
+            <div class="page-container">
+                <div class="content-layout">
+                    <div class="prose">
+                        <details class="source-files-disclosure">
+            <summary>
+                <svg class="sf-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Source Files
+                <span style="margin-left:4px;font-size:11px;color:var(--fg-subtle)">(2)</span>
+            </summary>
+            <div class="source-files-body">
+                <ul class="source-files-list">
+            <li><a href="../sources/program/src/base/cics/cobol/BNK1CAC.html">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+                    <path d="M4 2h6l4 4v8a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M10 2v4h4" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                BNK1CAC
+            </a></li>
+            <li><a href="../sources/program/src/base/cics/cobol/BNKMENU.html">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+                    <path d="M4 2h6l4 4v8a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M10 2v4h4" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                BNKMENU
+            </a></li>
+                </ul>
+            </div>
+        </details>
+                        <h1 id="cics-online-ui-programs" tabindex="-1">CICS Online (UI) Programs</h1>
+<p>This technical documentation provides a comprehensive architectural and operational reference for the online CICS Basic Mapping Support (BMS) user interface programs within the <strong>Bank of Z</strong> application. It details the dispatching menu controller program (<code>BNKMENU</code>) and the account opening transaction program (<code>BNK1CAC</code>), describing their pseudo-conversational lifecycles, screen presentation mechanics, data validation rules, error delegation models, and backend linkage protocols.</p>
+<hr>
+<h2 id="1-overview" tabindex="-1">1. Overview</h2>
+<p>The online user interface tier operates on IBM CICS Transaction Server for z/OS, presenting interactive screens to 3270 terminal emulators via BMS maps. The UI application tier consists of:</p>
+<ol>
+<li><strong><code>BNKMENU</code> (Transaction <code>OMEN</code>):</strong> The primary entry point and main menu router. It displays the primary banking selection screen (<code>BNK1ME</code>), inspects attention identifiers (AIDs), validates user choice codes, and routes execution to downstream banking services using pseudo-conversational transfers (<code>EXEC CICS RETURN TRANSID ... IMMEDIATE</code>).</li>
+<li><strong><code>BNK1CAC</code> (Transaction <code>OCAC</code>):</strong> The “Create Account” screen controller. It captures input fields (<code>BNK1CA</code>), executes complex character-level and semantic validations, invokes the core business logic subprogram (<code>CREACC</code>), formats the created account attributes for display, and provides structured diagnostic handling through <code>ABNDPROC</code>.</li>
+</ol>
+<p>Both programs follow standard CICS pseudo-conversational programming models to optimize thread and storage utilization across terminal sessions while preserving conversational state in the <code>DFHCOMMAREA</code>.</p>
+<hr>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<p>The following diagram illustrates the interaction between 3270 terminal users, the BMS UI layer programs, the shared business subprograms, and the centralized abend diagnostic processor.</p>
+<div class="mermaid">
+graph TD
+    User([3270 Terminal User]) <-->|BMS Maps| CICS_TS[CICS Transaction Server]
+
+    subgraph "Online UI Programs (BMS Layer)"
+        BNKMENU["BNKMENU (Trans: OMEN)<br/>Main Menu Router"]
+        BNK1CAC["BNK1CAC (Trans: OCAC)<br/>Create Account Screen"]
+    end
+
+    subgraph "Backend Services & Subprograms"
+        CREACC["CREACC<br/>Account Creation Subprogram"]
+        OTHER_TXNS["Downstream Transactions<br/>(ODCS, ODAC, OCCS, OUAC, OCRA, OTFN, OCCA)"]
+    end
+
+    subgraph "Centralized Error Infrastructure"
+        ABNDPROC["ABNDPROC<br/>Central Abend Handler"]
+        ABND_REC[("ABNDINFO-REC<br/>VSAM Diagnostic Log")]
+    end
+
+    CICS_TS -->|TRANSID OMEN| BNKMENU
+    CICS_TS -->|TRANSID OCAC| BNK1CAC
+
+    BNKMENU -->|RETURN IMMEDIATE| BNK1CAC
+    BNKMENU -->|RETURN IMMEDIATE| OTHER_TXNS
+    BNK1CAC -->|LINK SYNCONRETURN| CREACC
+
+    BNKMENU -.->|LINK on Failure| ABNDPROC
+    BNK1CAC -.->|LINK on Failure| ABNDPROC
+    ABNDPROC -.->|Write Record| ABND_REC
+</div>
+<h3 id="21-component-narrative" tabindex="-1">2.1 Component Narrative</h3>
+<ul>
+<li><strong>Terminal Management:</strong> Terminal I/O is governed via CICS BMS commands (<code>RECEIVE MAP</code>, <code>SEND MAP</code>, <code>SEND TEXT</code>, <code>SEND CONTROL</code>). Symbolic maps (<code>BNK1MAI</code> and <code>BNK1CAM</code>) define input/output structures in Working-Storage.</li>
+<li><strong>Transaction Navigation:</strong> <code>BNKMENU</code> serves as the central hub, terminating its task and transferring control using <code>CICS RETURN TRANSID(...) IMMEDIATE</code> to initiate target transactions without displaying intermediate blank screens.</li>
+<li><strong>Synchronous Subprogram Linkage:</strong> <code>BNK1CAC</code> acts as an interactive client for the non-UI business layer program <code>CREACC</code>, passing parameters via <code>SUBPGM-PARMS</code> in a synchronous call (<code>EXEC CICS LINK PROGRAM('CREACC') SYNCONRETURN</code>).</li>
+<li><strong>Resilience &amp; Diagnostic Framework:</strong> Any non-normal CICS response code triggers diagnostic metadata capture into <code>ABNDINFO-REC</code>, linked to <code>ABNDPROC</code>, followed by task termination via <code>EXEC CICS ABEND ABCODE('HBNK') NODUMP</code>.</li>
+</ul>
+<hr>
+<h2 id="3-bnkmenu--main-menu-routing-program" tabindex="-1">3. BNKMENU — Main Menu Routing Program</h2>
+<p><code>BNKMENU</code> is the entry point for terminal users. It processes operator selections to route execution to individual banking functions.</p>
+<h3 id="31-pseudo-conversational-lifecycle-and-state-management" tabindex="-1">3.1 Pseudo-Conversational Lifecycle and State Management</h3>
+<p><code>BNKMENU</code> implements a 1-byte COMMAREA protocol to distinguish initial entry from re-entry:</p>
+<div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Operator as 3270 Operator
+    participant CICS as CICS TS
+    participant BNKMENU as BNKMENU (OMEN)
+    participant Downstream as Downstream Txn (e.g., OCAC)
+
+    Operator->>CICS: Enter 'OMEN'
+    CICS->>BNKMENU: Invoke (EIBCALEN = 0)
+    BNKMENU->>CICS: SEND MAP BNK1ME (ERASE)
+    BNKMENU->>CICS: RETURN TRANSID('OMEN') COMMAREA(X)
+    CICS-->>Operator: Display Main Menu
+
+    Operator->>CICS: Enter Option '4' (ENTER key)
+    CICS->>BNKMENU: Re-invoke (EIBCALEN = 1, EIBAID = ENTER)
+    BNKMENU->>CICS: RECEIVE MAP BNK1ME
+    BNKMENU->>BNKMENU: Validate Option ('4' -> OCAC)
+    BNKMENU->>CICS: RETURN TRANSID('OCAC') IMMEDIATE
+    CICS->>Downstream: Attach OCAC Transaction
+</div>
+<h3 id="32-input-and-output-interfaces" tabindex="-1">3.2 Input and Output Interfaces</h3>
+<h4 id="321-inputs" tabindex="-1">3.2.1 Inputs</h4>
+<ul>
+<li><strong><code>ACTIONI</code> (Map <code>BNK1ME</code>):</strong> 1-character field capturing the user’s menu selection (<code>1</code>–<code>7</code>, <code>A</code>).</li>
+<li><strong><code>EIBAID</code>:</strong> CICS attention identifier indicating operator action:
+<ul>
+<li><code>DFHENTER</code>: Triggers menu input evaluation.</li>
+<li><code>DFHPF3</code> / <code>DFHPF12</code>: Triggers session termination.</li>
+<li><code>DFHCLEAR</code>: Clears the display screen.</li>
+<li><code>DFHPA1</code>, <code>DFHPA2</code>, <code>DFHPA3</code>: Ignored (<code>CONTINUE</code>).</li>
+<li>Other: Generates an “Invalid key pressed” error.</li>
+</ul>
+</li>
+<li><strong><code>EIBCALEN</code>:</strong> Length of <code>DFHCOMMAREA</code>. <code>0</code> indicates initial invocation; non-zero indicates re-entry.</li>
+</ul>
+<h4 id="322-transaction-dispatch-mapping" tabindex="-1">3.2.2 Transaction Dispatch Mapping</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Menu Option</th>
+<th style="text-align:left">Transaction ID</th>
+<th style="text-align:left">Target Program Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>1</code></td>
+<td style="text-align:left"><code>ODCS</code></td>
+<td style="text-align:left">Display Customer Details</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>2</code></td>
+<td style="text-align:left"><code>ODAC</code></td>
+<td style="text-align:left">Display Account Details</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>3</code></td>
+<td style="text-align:left"><code>OCCS</code></td>
+<td style="text-align:left">Create Customer</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>4</code></td>
+<td style="text-align:left"><code>OCAC</code></td>
+<td style="text-align:left">Create Account (<code>BNK1CAC</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>5</code></td>
+<td style="text-align:left"><code>OUAC</code></td>
+<td style="text-align:left">Update Account</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>6</code></td>
+<td style="text-align:left"><code>OCRA</code></td>
+<td style="text-align:left">Credit / Debit Funds</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>7</code></td>
+<td style="text-align:left"><code>OTFN</code></td>
+<td style="text-align:left">Transfer Funds Between Accounts</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>A</code></td>
+<td style="text-align:left"><code>OCCA</code></td>
+<td style="text-align:left">Lookup Accounts for Customer</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-menu-processing-and-screen-handling-logic" tabindex="-1">3.3 Menu Processing and Screen Handling Logic</h3>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">A010.
+           EVALUATE TRUE
+               WHEN EIBCALEN = ZERO
+                    MOVE LOW-VALUES TO BNK1MEO
+                    MOVE -1 TO ACTIONL
+                    SET SEND-ERASE TO TRUE
+                    PERFORM SMM010-SEND-MAP THRU SMM999-EXIT
+               WHEN EIBAID = DFHPA1 OR DFHPA2 OR DFHPA3
+                    CONTINUE
+               WHEN EIBAID = DFHPF3 OR DFHPF12
+                    PERFORM STM010-SEND-TERM-MSG THRU STM999-EXIT
+                    EXEC CICS RETURN END-EXEC
+               WHEN EIBAID = DFHCLEAR
+                    EXEC CICS SEND CONTROL ERASE FREEKB END-EXEC
+                    EXEC CICS RETURN END-EXEC
+               WHEN EIBAID = DFHENTER
+                    PERFORM PMM010-PROCESS-MENU-MAP THRU PMM999-EXIT
+               WHEN OTHER
+                    MOVE &#039;Invalid key pressed.&#039; TO MESSAGEO
+                    MOVE -1 TO ACTIONL
+                    SET SEND-DATAONLY-ALARM TO TRUE
+                    PERFORM SMM010-SEND-MAP THRU SMM999-EXIT
+           END-EVALUATE.
+
+           EXEC CICS RETURN
+                TRANSID(&#039;OMEN&#039;)
+                COMMAREA(COMMUNICATION-AREA)
+                LENGTH(1)
+                RESP(WS-CICS-RESP)
+                RESP2(WS-CICS-RESP2)
+           END-EXEC.</code></pre>
+</div>
+<hr>
+<h2 id="4-bnk1cac--create-account-ui-program" tabindex="-1">4. BNK1CAC — Create Account UI Program</h2>
+<p><code>BNK1CAC</code> operates under transaction code <code>OCAC</code> to validate user input, interface with the account generation engine <code>CREACC</code>, and return visual confirmation to the bank operator.</p>
+<h3 id="41-operational-flow-and-business-processing" tabindex="-1">4.1 Operational Flow and Business Processing</h3>
+<div class="mermaid">
+flowchart TD
+    Start([Start BNK1CAC / Trans OCAC]) --> CalenChk{EIBCALEN = 0?}
+    CalenChk -- Yes --> InitScreen[Initialize BNK1CAO<br/>Send Map with ERASE] --> RetConversational
+    CalenChk -- No --> AidChk{Check EIBAID}
+
+    AidChk -- PF3 --> RetMenu[RETURN TRANSID 'OMEN' IMMEDIATE]
+    AidChk -- PF12 --> TermMsg[SEND TEXT 'Session Ended'<br/>RETURN]
+    AidChk -- CLEAR --> ClearScr[SEND CONTROL ERASE<br/>RETURN]
+    AidChk -- Other / Unrecognized --> BadKey[Set 'Invalid key pressed'<br/>SEND DATAONLY ALARM] --> RetConversational
+
+    AidChk -- ENTER --> RecvMap[RECEIVE MAP BNK1CA]
+    RecvMap --> Validate{Validate Input Fields}
+
+    Validate -- Error Found --> ShowError[Populate MESSAGEO<br/>Set Cursor to Field -1<br/>SEND DATAONLY ALARM] --> RetConversational
+    Validate -- All Valid --> BuildParms[Construct SUBPGM-PARMS<br/>Set Eye-Catcher 'ACCT']
+
+    BuildParms --> CallCreacc[EXEC CICS LINK PROGRAM 'CREACC'<br/>SYNCONRETURN]
+    CallCreacc --> SubSuccess{SUBPGM-SUCCESS = 'N'?}
+
+    SubSuccess -- Yes (Failed) --> MapFailCode[Evaluate SUBPGM-FAIL-CODE<br/>Set Error Message]
+    SubSuccess -- No (Success) --> MapSuccess[Format Account No, Sort Code,<br/>Dates, and Formatted Balances]
+
+    MapFailCode --> EchoInput[Echo Input Fields to Screen<br/>SEND DATAONLY ALARM] --> RetConversational
+    MapSuccess --> EchoInput
+
+    RetConversational[Update WS-COMM-AREA 32 Bytes<br/>RETURN TRANSID 'OCAC' COMMAREA] --> EndTurn([End Turn])
+</div>
+<h3 id="42-data-validation-rules" tabindex="-1">4.2 Data Validation Rules</h3>
+<p><code>BNK1CAC</code> performs rigorous character and boundary validations in paragraph <code>ED010</code> (<code>EDIT-DATA</code>):</p>
+<div class="mermaid">
+graph TD
+    V1[1. Customer Number] -->|BIF DEEDIT| V1_Check{10 Digits & Numeric?}
+    V1_Check -- No --> E1[Err: 'Please enter a numeric Customer number']
+    V1_Check -- Yes --> V2[2. Account Type]
+
+    V2 --> V2_Check{ISA, CURRENT, LOAN,<br/>SAVING, MORTGAGE?}
+    V2_Check -- No --> E2[Err: 'Account Type should be ISA,CURRENT...']
+    V2_Check -- Yes --> V3[3. Interest Rate]
+
+    V3 --> V3_Check{Max 1 Decimal Pt &<br/>Max 2 Decimal Places?}
+    V3_Check -- No --> E3[Err: 'Only up to two decimal places...']
+    V3_Check -- Yes --> V3_Range{Range: 0.00 to 9999.99?}
+    V3_Range -- No --> E4[Err: 'Please supply a zero or positive...']
+    V3_Range -- Yes --> V4[4. Overdraft Limit]
+
+    V4 --> V4_Check{Digits Only or Blank?}
+    V4_Check -- No --> E5[Err: 'Overdraft Limit must be numeric...']
+    V4_Check -- Yes --> Success([Data Validation Passed])
+</div>
+<h4 id="field-validation-logic-example" tabindex="-1">Field Validation Logic Example</h4>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">ED010-EDIT-DATA.
+      * Validate Customer Number
+           EXEC CICS BIF DEEDIT
+                FIELD(CUSTNOI)
+                LENGTH(10)
+           END-EXEC.
+           IF CUSTNOL &lt; 1 OR CUSTNOI = &#039;__________&#039;
+              MOVE &#039;Please enter a 10 digit Customer Number&#039; TO MESSAGEO
+              MOVE &#039;N&#039; TO VALID-DATA-SW
+              MOVE -1 TO CUSTNOL
+              GO TO ED999-EXIT
+           END-IF.
+           IF CUSTNOI NOT NUMERIC
+              MOVE &#039;Please enter a numeric Customer number&#039; TO MESSAGEO
+              MOVE &#039;N&#039; TO VALID-DATA-SW
+              MOVE -1 TO CUSTNOL
+              GO TO ED999-EXIT
+           END-IF.
+
+      * Normalize and Validate Account Type
+           EVALUATE FUNCTION UPPER-CASE(ACCTYPI(1:ACCTYPL))
+               WHEN &#039;ISA&#039;
+                    MOVE &#039;ISA     &#039; TO SUBPGM-ACC-TYPE
+               WHEN &#039;CURRENT&#039;
+                    MOVE &#039;CURRENT &#039; TO SUBPGM-ACC-TYPE
+               WHEN &#039;LOAN&#039;
+                    MOVE &#039;LOAN    &#039; TO SUBPGM-ACC-TYPE
+               WHEN &#039;SAVING&#039;
+                    MOVE &#039;SAVING  &#039; TO SUBPGM-ACC-TYPE
+               WHEN &#039;MORTGAGE&#039;
+                    MOVE &#039;MORTGAGE&#039; TO SUBPGM-ACC-TYPE
+               WHEN OTHER
+                    MOVE &#039;Account Type should be ISA,CURRENT,LOAN,SAVING or MORTGAGE&#039;
+                      TO MESSAGEO
+                    MOVE &#039;N&#039; TO VALID-DATA-SW
+                    MOVE -1 TO ACCTYPL
+                    GO TO ED999-EXIT
+           END-EVALUATE.</code></pre>
+</div>
+<h3 id="43-creacc-subprogram-interface-and-failure-mapping" tabindex="-1">4.3 CREACC Subprogram Interface and Failure Mapping</h3>
+<p>When validation succeeds, <code>BNK1CAC</code> executes a synchronous link to <code>CREACC</code> passing <code>SUBPGM-PARMS</code>:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">CAD010-CALL-CREACC.
+           INITIALIZE SUBPGM-PARMS.
+           MOVE &#039;ACCT&#039;               TO SUBPGM-EYECATCHER.
+           MOVE &#039;N&#039;                  TO SUBPGM-SUCCESS.
+           MOVE SPACES               TO SUBPGM-FAIL-CODE.
+           MOVE CUSTNOI              TO SUBPGM-CUSTNO.
+           MOVE SUBPGM-ACC-TYPE      TO SUBPGM-ACC-TYPE.
+           MOVE INTRTI-COMP-1        TO SUBPGM-INT-RT.
+           MOVE OVERDRI              TO SUBPGM-OVERDR-LIM.
+
+           EXEC CICS LINK
+                PROGRAM(&#039;CREACC&#039;)
+                COMMAREA(SUBPGM-PARMS)
+                SYNCONRETURN
+                RESP(WS-CICS-RESP)
+                RESP2(WS-CICS-RESP2)
+           END-EXEC.</code></pre>
+</div>
+<h4 id="subprogram-return-code-translation" tabindex="-1">Subprogram Return Code Translation</h4>
+<p>If <code>SUBPGM-SUCCESS = 'N'</code>, the program evaluates <code>SUBPGM-FAIL-CODE</code> to display user-friendly diagnostics:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"><code>SUBPGM-FAIL-CODE</code></th>
+<th style="text-align:left">Displayed Message on Terminal (<code>MESSAGEO</code>)</th>
+<th style="text-align:left">Underlying Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><code>'1'</code></td>
+<td style="text-align:left"><code>The supplied customer number does not exist.</code></td>
+<td style="text-align:left">Customer entity not found in database.</td>
+</tr>
+<tr>
+<td style="text-align:center"><code>'2'</code></td>
+<td style="text-align:left"><code>Customer data cannot be accessed at this time.</code></td>
+<td style="text-align:left">Data access error / unavailable lock.</td>
+</tr>
+<tr>
+<td style="text-align:center"><code>'3'</code></td>
+<td style="text-align:left"><code>Unable to enqueue on Account Number Control.</code></td>
+<td style="text-align:left">Account key generation contention.</td>
+</tr>
+<tr>
+<td style="text-align:center"><code>'4'</code></td>
+<td style="text-align:left"><code>Unable to increment Account Number Control.</code></td>
+<td style="text-align:left">Key sequence update failure.</td>
+</tr>
+<tr>
+<td style="text-align:center"><code>'5'</code></td>
+<td style="text-align:left"><code>Unable to restore Account Number Control.</code></td>
+<td style="text-align:left">Rollback recovery failed on key control.</td>
+</tr>
+<tr>
+<td style="text-align:center"><code>'6'</code></td>
+<td style="text-align:left"><code>Unable to write to Account store.</code></td>
+<td style="text-align:left">Physical VSAM / Db2 write error.</td>
+</tr>
+<tr>
+<td style="text-align:center"><code>'7'</code></td>
+<td style="text-align:left"><code>Unable to insert into Account structure.</code></td>
+<td style="text-align:left">Account relation insert failure.</td>
+</tr>
+<tr>
+<td style="text-align:center"><code>'8'</code></td>
+<td style="text-align:left"><code>Too many accounts for this customer.</code></td>
+<td style="text-align:left">Account limit ceiling reached for customer.</td>
+</tr>
+<tr>
+<td style="text-align:center"><code>'9'</code></td>
+<td style="text-align:left"><code>Unable to count existing accounts.</code></td>
+<td style="text-align:left">Query counting failure.</td>
+</tr>
+<tr>
+<td style="text-align:center"><code>'A'</code></td>
+<td style="text-align:left"><code>Unsupported account type requested.</code></td>
+<td style="text-align:left">Subprogram validation failure.</td>
+</tr>
+<tr>
+<td style="text-align:center"><code>'S'</code></td>
+<td style="text-align:left"><code>User is not authorized for this action.</code></td>
+<td style="text-align:left">CICS security / SAF authorization check failed.</td>
+</tr>
+<tr>
+<td style="text-align:center"><code>'X'</code></td>
+<td style="text-align:left"><code>Security verification unavailable.</code></td>
+<td style="text-align:left">External Security Manager (ESM) unreachable.</td>
+</tr>
+<tr>
+<td style="text-align:center"><em>Other</em></td>
+<td style="text-align:left"><code>The account was not created.</code></td>
+<td style="text-align:left">Generic unexpected exception.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="5-screen-layouts-and-bms-mapping-structures" tabindex="-1">5. Screen Layouts and BMS Mapping Structures</h2>
+<p>The online UI relies on standard IBM 3270 data stream mapping defined across two primary BMS mapsets.</p>
+<h3 id="51-main-menu-screen-map-bnk1mai--bnk1me" tabindex="-1">5.1 Main Menu Screen Map (<code>BNK1MAI</code> / <code>BNK1ME</code>)</h3>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">CODE</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code>+-----------------------------------------------------------------------------+
+| BANK OF Z                                                       DD/MM/YYYY  |
+|                               MAIN MENU                                     |
+|                                                                             |
+|      1. DISPLAY CUSTOMER DETAILS                                            |
+|      2. DISPLAY ACCOUNT DETAILS                                             |
+|      3. CREATE CUSTOMER                                                     |
+|      4. CREATE ACCOUNT                                                      |
+|      5. UPDATE ACCOUNT                                                      |
+|      6. CREDIT / DEBIT FUNDS                                                |
+|      7. TRANSFER FUNDS                                                      |
+|      A. LOOKUP ACCOUNTS FOR CUSTOMER                                        |
+|                                                                             |
+|      ENTER SELECTION: [ _ ]                                                 |
+|                                                                             |
+| MESSAGE: [                                                                ] |
+| ENTER=PROCESS  PF3/12=EXIT  CLEAR=CANCEL                                    |
++-----------------------------------------------------------------------------+</code></pre>
+</div>
+<h3 id="52-create-account-screen-map-bnk1cam--bnk1ca" tabindex="-1">5.2 Create Account Screen Map (<code>BNK1CAM</code> / <code>BNK1CA</code>)</h3>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">CODE</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code>+-----------------------------------------------------------------------------+
+| BANK OF Z                                                       DD/MM/YYYY  |
+|                            CREATE ACCOUNT                                   |
+|                                                                             |
+|      CUSTOMER NUMBER:   [__________]                                        |
+|      ACCOUNT TYPE:      [________]   (ISA, CURRENT, LOAN, SAVING, MORTGAGE) |
+|      INTEREST RATE:     [_______] %                                         |
+|      OVERDRAFT LIMIT:   [________]                                          |
+|                                                                             |
+|      ---------------- NEW ACCOUNT DETAILS ------------------                |
+|      SORT CODE:         [      ]     ACCOUNT NUMBER: [        ]             |
+|      OPENED DATE:       [  /  /    ]                                        |
+|      NEXT STMT DATE:    [  /  /    ] LAST STMT DATE: [  /  /    ]           |
+|      AVAILABLE BALANCE: [               ]                                   |
+|      ACTUAL BALANCE:    [               ]                                   |
+|                                                                             |
+| MESSAGE: [                                                                ] |
+| ENTER=CREATE  PF3=MENU  PF12=EXIT  CLEAR=CLEAR                              |
++-----------------------------------------------------------------------------+</code></pre>
+</div>
+<hr>
+<h2 id="6-centralized-abend--diagnostic-handling" tabindex="-1">6. Centralized Abend &amp; Diagnostic Handling</h2>
+<p>Both <code>BNKMENU</code> and <code>BNK1CAC</code> adhere to an enterprise-wide diagnostic capturing standard. Whenever a CICS command encounters a non-normal response (<code>RESP NOT = DFHRESP(NORMAL)</code>), the program captures execution metadata and delegates recording to <code>ABNDPROC</code>.</p>
+<div class="mermaid">
+sequenceDiagram
+    autonumber
+    participant PGM as Online UI Program (BNKMENU / BNK1CAC)
+    participant CICS as CICS System
+    participant ABNDPROC as ABNDPROC (Central Handler)
+
+    PGM->>CICS: EXEC CICS Command (RECEIVE / SEND / LINK / RETURN)
+    CICS-->>PGM: EIBRESP / EIBRESP2 (Abnormal Condition)
+    
+    rect rgb(255, 230, 230)
+        PGM->>CICS: ASSIGN APPLID, ASSIGN PROGRAM
+        PGM->>CICS: ASKTIME ABSTIME, FORMATTIME
+        PGM->>PGM: Populate ABNDINFO-REC Structure
+        PGM->>ABNDPROC: LINK PROGRAM('ABNDPROC') COMMAREA(ABNDINFO-REC)
+        ABNDPROC-->>PGM: Logged to VSAM Log
+        PGM->>CICS: DISPLAY WS-FAIL-INFO (Job Log)
+        PGM->>CICS: ABEND ABCODE('HBNK') NODUMP
+    end
+</div>
+<h3 id="61-diagnostic-data-record-layout-abndinfo-rec" tabindex="-1">6.1 Diagnostic Data Record Layout (<code>ABNDINFO-REC</code>)</h3>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">01  ABNDINFO-REC.
+           05  ABND-VSAM-KEY.
+               10  ABND-UTIME-KEY          PIC S9(15) COMP-3.
+               10  ABND-TASKNO-KEY         PIC 9(8).
+           05  ABND-APPLID                 PIC X(8).
+           05  ABND-TRANID                 PIC X(4).
+           05  ABND-DATE                   PIC X(10).
+           05  ABND-TIME                   PIC X(8).
+           05  ABND-CODE                   PIC X(4).
+           05  ABND-PROGRAM                PIC X(8).
+           05  ABND-RESPCODE               PIC S9(8) COMP.
+           05  ABND-RESP2CODE              PIC S9(8) COMP.
+           05  ABND-SQLCODE                PIC S9(8) COMP.
+           05  ABND-FREEFORM               PIC X(600).</code></pre>
+</div>
+<hr>
+<h2 id="7-operational-execution-examples" tabindex="-1">7. Operational Execution Examples</h2>
+<h3 id="71-successful-account-creation-walkthrough" tabindex="-1">7.1 Successful Account Creation Walkthrough</h3>
+<h4 id="user-action" tabindex="-1">User Action</h4>
+<p>Operator enters transaction <code>OCAC</code>, inputs valid customer parameters, and presses <code>ENTER</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Field Name</th>
+<th style="text-align:left">Terminal Input Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Customer Number</td>
+<td style="text-align:left"><code>0000000123</code></td>
+</tr>
+<tr>
+<td style="text-align:left">Account Type</td>
+<td style="text-align:left"><code>saving</code> <em>(lower-case input)</em></td>
+</tr>
+<tr>
+<td style="text-align:left">Interest Rate</td>
+<td style="text-align:left"><code>2.5</code></td>
+</tr>
+<tr>
+<td style="text-align:left">Overdraft Limit</td>
+<td style="text-align:left"><code>500</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="program-processing" tabindex="-1">Program Processing</h4>
+<ol>
+<li><code>ED010</code> validates <code>0000000123</code> as numeric.</li>
+<li><code>ACCTYPI</code> is uppercased and normalized to <code>'SAVING  '</code>.</li>
+<li><code>INTRTI</code> is validated against pattern rules and converted via <code>FUNCTION NUMVAL</code> to <code>2.50</code>.</li>
+<li><code>OVERDRI</code> is confirmed numeric integer <code>500</code>.</li>
+<li><code>BNK1CAC</code> calls <code>CREACC</code> via <code>EXEC CICS LINK</code>. <code>CREACC</code> returns <code>SUBPGM-SUCCESS = 'Y'</code>, Sort Code <code>98-76-54</code>, and Account <code>00000042</code>.</li>
+<li>Output fields are populated in <code>BNK1CAO</code>, and the screen is refreshed with <code>SEND-DATAONLY-ALARM</code>.</li>
+</ol>
+<h4 id="resulting-terminal-state" tabindex="-1">Resulting Terminal State</h4>
+<ul>
+<li><strong>Message Line:</strong> <code>The Account has been successfully created</code></li>
+<li><strong>Output Account Details:</strong>
+<ul>
+<li>Sort Code: <code>987654</code></li>
+<li>Account Number: <code>00000042</code></li>
+<li>Account Type: <code>SAVING</code></li>
+<li>Interest Rate: <code>0002.50</code></li>
+<li>Overdraft Limit: <code>00000500</code></li>
+<li>Available Balance: <code>+0000000000.00</code></li>
+<li>Actual Balance: <code>+0000000000.00</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="72-validation-failure-handling-invalid-decimal-rate" tabindex="-1">7.2 Validation Failure Handling (Invalid Decimal Rate)</h3>
+<h4 id="user-action-1" tabindex="-1">User Action</h4>
+<p>Operator attempts to create an account with three decimal places in the interest rate: <code>1.234</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Field Name</th>
+<th style="text-align:left">Terminal Input Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Customer Number</td>
+<td style="text-align:left"><code>0000000123</code></td>
+</tr>
+<tr>
+<td style="text-align:left">Account Type</td>
+<td style="text-align:left"><code>CURRENT</code></td>
+</tr>
+<tr>
+<td style="text-align:left">Interest Rate</td>
+<td style="text-align:left"><code>1.234</code></td>
+</tr>
+<tr>
+<td style="text-align:left">Overdraft Limit</td>
+<td style="text-align:left"><code>0</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="program-processing-1" tabindex="-1">Program Processing</h4>
+<ol>
+<li>Paragraph <code>ED010</code> counts decimal characters using <code>INSPECT ... CHARACTERS AFTER '.'</code>.</li>
+<li>Total count is <code>3</code>, exceeding the maximum permitted limit of <code>2</code>.</li>
+<li><code>VALID-DATA-SW</code> is set to <code>'N'</code>.</li>
+<li>Field attribute <code>INTRTL</code> is set to <code>-1</code> (BMS symbolic cursor positioning).</li>
+<li>Processing skips <code>CRE-ACC-DATA</code> via <code>GO TO ED999-EXIT</code>.</li>
+<li>Screen is updated via <code>SEND MAP DATAONLY ALARM</code>.</li>
+</ol>
+<h4 id="resulting-terminal-state-1" tabindex="-1">Resulting Terminal State</h4>
+<ul>
+<li><strong>Message Line:</strong> <code>Only up to two decimal places are supported</code></li>
+<li><strong>Cursor Position:</strong> Placed directly on the Interest Rate field.</li>
+<li><strong>Backend Linkage:</strong> <code>CREACC</code> is not invoked.</li>
+</ul>
+<hr>
+<h2 id="8-technical-dependencies-reference" tabindex="-1">8. Technical Dependencies Reference</h2>
+<h3 id="81-bms-maps-and-symbolic-copybooks" tabindex="-1">8.1 BMS Maps and Symbolic Copybooks</h3>
+<ul>
+<li><strong><code>BNK1MAI</code>:</strong> Symbolic definition of Mapset <code>BNK1MAI</code> / Map <code>BNK1ME</code> used by <code>BNKMENU</code>.</li>
+<li><strong><code>BNK1CAM</code>:</strong> Symbolic definition of Mapset <code>BNK1CAM</code> / Map <code>BNK1CA</code> used by <code>BNK1CAC</code>.</li>
+<li><strong><code>DFHAID</code>:</strong> Standard CICS Attention Identifier definitions (PF keys, PA keys, CLEAR, ENTER).</li>
+<li><strong><code>ABNDINFO</code>:</strong> Shared data layout defining <code>ABNDINFO-REC</code> for diagnostic communication.</li>
+</ul>
+<h3 id="82-external-program-linkages" tabindex="-1">8.2 External Program Linkages</h3>
+<ul>
+<li><strong><code>CREACC</code>:</strong> Core account entity generator (invoked by <code>BNK1CAC</code>).</li>
+<li><strong><code>ABNDPROC</code>:</strong> Centralized abend logger (invoked via <code>EXEC CICS LINK</code> by both <code>BNKMENU</code> and <code>BNK1CAC</code>).</li>
+</ul>
+<h3 id="83-cics-system-commands-invoked" tabindex="-1">8.3 CICS System Commands Invoked</h3>
+<ul>
+<li><strong>Terminal Control / BMS:</strong> <code>RECEIVE MAP</code>, <code>SEND MAP</code>, <code>SEND TEXT</code>, <code>SEND CONTROL</code>, <code>BIF DEEDIT</code>.</li>
+<li><strong>Program &amp; Transaction Control:</strong> <code>LINK</code>, <code>RETURN</code> (with <code>TRANSID</code>, <code>COMMAREA</code>, and <code>IMMEDIATE</code>), <code>ABEND</code>.</li>
+<li><strong>Environment &amp; Time Management:</strong> <code>ASSIGN</code> (<code>APPLID</code>, <code>PROGRAM</code>), <code>ASKTIME</code>, <code>FORMATTIME</code>.</li>
+</ul>
+
+                        <div class="related-pages">
+                            <p class="related-pages-title">Related Pages</p>
+                            <div class="card-grid">
+                                
+            <a href="cics-service-programs.html" class="card">
+                <span class="card-title">CICS Service &amp; Backend Programs</span>
+                <span class="card-description">Reference for backend CICS COBOL service programs, including DELACC (account deletion with RACF security and DB2 audit).</span>
+            </a>
+            <a href="cics-credit-agency.html" class="card">
+                <span class="card-title">Credit Agency Integration</span>
+                <span class="card-description">Reference for the simulated asynchronous credit agency program (CRDTAGY2), including CICS channels/containers usage, random scoring, and timeout behavior.</span>
+            </a>
+            <a href="application-flow.html" class="card">
+                <span class="card-title">Application Flow</span>
+                <span class="card-description">End-to-end transaction and data flow through the Bank of Z application, from terminal input to DB2 persistence.</span>
+            </a>
+                            </div>
+                        </div>
+                    </div>
+                    <nav class="toc-panel" aria-label="On this page">
+  <span class="toc-panel-label">On this page</span>
+  <ul class="toc-list">
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
+<ul>
+<li class="toc-level-3"><a href="#21-component-narrative">2.1 Component Narrative</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#3-bnkmenu--main-menu-routing-program">3. BNKMENU — Main Menu Routing Program</a>
+<ul>
+<li class="toc-level-3"><a href="#31-pseudo-conversational-lifecycle-and-state-management">3.1 Pseudo-Conversational Lifecycle and State Management</a></li>
+<li class="toc-level-3"><a href="#32-input-and-output-interfaces">3.2 Input and Output Interfaces</a>
+<ul>
+<li class="toc-level-4"><a href="#321-inputs">3.2.1 Inputs</a></li>
+<li class="toc-level-4"><a href="#322-transaction-dispatch-mapping">3.2.2 Transaction Dispatch Mapping</a></li>
+</ul>
+</li>
+<li class="toc-level-3"><a href="#33-menu-processing-and-screen-handling-logic">3.3 Menu Processing and Screen Handling Logic</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#4-bnk1cac--create-account-ui-program">4. BNK1CAC — Create Account UI Program</a>
+<ul>
+<li class="toc-level-3"><a href="#41-operational-flow-and-business-processing">4.1 Operational Flow and Business Processing</a></li>
+<li class="toc-level-3"><a href="#42-data-validation-rules">4.2 Data Validation Rules</a>
+<ul>
+<li class="toc-level-4"><a href="#field-validation-logic-example">Field Validation Logic Example</a></li>
+</ul>
+</li>
+<li class="toc-level-3"><a href="#43-creacc-subprogram-interface-and-failure-mapping">4.3 CREACC Subprogram Interface and Failure Mapping</a>
+<ul>
+<li class="toc-level-4"><a href="#subprogram-return-code-translation">Subprogram Return Code Translation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#5-screen-layouts-and-bms-mapping-structures">5. Screen Layouts and BMS Mapping Structures</a>
+<ul>
+<li class="toc-level-3"><a href="#51-main-menu-screen-map-bnk1mai--bnk1me">5.1 Main Menu Screen Map (BNK1MAI / BNK1ME)</a></li>
+<li class="toc-level-3"><a href="#52-create-account-screen-map-bnk1cam--bnk1ca">5.2 Create Account Screen Map (BNK1CAM / BNK1CA)</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#6-centralized-abend--diagnostic-handling">6. Centralized Abend &amp;amp; Diagnostic Handling</a>
+<ul>
+<li class="toc-level-3"><a href="#61-diagnostic-data-record-layout-abndinfo-rec">6.1 Diagnostic Data Record Layout (ABNDINFO-REC)</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#7-operational-execution-examples">7. Operational Execution Examples</a>
+<ul>
+<li class="toc-level-3"><a href="#71-successful-account-creation-walkthrough">7.1 Successful Account Creation Walkthrough</a>
+<ul>
+<li class="toc-level-4"><a href="#user-action">User Action</a></li>
+<li class="toc-level-4"><a href="#program-processing">Program Processing</a></li>
+<li class="toc-level-4"><a href="#resulting-terminal-state">Resulting Terminal State</a></li>
+</ul>
+</li>
+<li class="toc-level-3"><a href="#72-validation-failure-handling-invalid-decimal-rate">7.2 Validation Failure Handling (Invalid Decimal Rate)</a>
+<ul>
+<li class="toc-level-4"><a href="#user-action-1">User Action</a></li>
+<li class="toc-level-4"><a href="#program-processing-1">Program Processing</a></li>
+<li class="toc-level-4"><a href="#resulting-terminal-state-1">Resulting Terminal State</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#8-technical-dependencies-reference">8. Technical Dependencies Reference</a>
+<ul>
+<li class="toc-level-3"><a href="#81-bms-maps-and-symbolic-copybooks">8.1 BMS Maps and Symbolic Copybooks</a></li>
+<li class="toc-level-3"><a href="#82-external-program-linkages">8.2 External Program Linkages</a></li>
+<li class="toc-level-3"><a href="#83-cics-system-commands-invoked">8.3 CICS System Commands Invoked</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+    /* toc-spy.js — highlights the active heading in the TOC panel on scroll */
+    (function () {
+      function init() {
+        var panel = document.querySelector('.toc-panel');
+        if (!panel) return;
+        var links = Array.prototype.slice.call(panel.querySelectorAll('a[href^="#"]'));
+        if (!links.length) return;
+
+        var headingIds = links.map(function (a) { return a.getAttribute('href').slice(1); });
+        var headings = headingIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+        function clearActive() {
+          panel.querySelectorAll('.toc-active').forEach(function (el) { el.classList.remove('toc-active'); });
+          panel.querySelectorAll('.toc-parent-active').forEach(function (el) { el.classList.remove('toc-parent-active'); });
+        }
+
+        function setActive(id) {
+          clearActive();
+          var link = panel.querySelector('a[href="#' + id + '"]');
+          if (!link) return;
+          link.classList.add('toc-active');
+          var li = link.closest('li');
+          if (li) {
+            var parentLi = li.parentElement && li.parentElement.closest('li');
+            if (parentLi) parentLi.classList.add('toc-parent-active');
+          }
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+            }
+          });
+        }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+    </script>
+    <script>
+    /* sidebar-toggle.js — persists open/closed state across navigation */
+    (function () {
+
+      var STORAGE_KEY = 'sb_open';
+
+      function getOpenSet() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function saveOpenSet(set) {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(set)); } catch (e) {}
+      }
+
+      function findItems(toggle) {
+        var node = toggle.nextSibling;
+        while (node) {
+          if (node.nodeType === 1 && node.classList.contains('nav-section-items'))
+            return node;
+          node = node.nextSibling;
+        }
+        return null;
+      }
+
+      function toggleKey(toggle, index) {
+        var label = (toggle.querySelector('.nav-toggle-text') || toggle).textContent.trim().replace(/\s+/g, ' ');
+        return index + ':' + label;
+      }
+
+      function openSection(toggle, items, key, set) {
+        toggle.classList.add('open');
+        items.classList.add('open');
+        if (set) set[key] = true;
+      }
+
+      function closeSection(toggle, items, key, set) {
+        toggle.classList.remove('open');
+        items.classList.remove('open');
+        if (set) set[key] = false;
+      }
+
+      function init() {
+        var sidebar = document.getElementById('wiki-sidebar');
+        var toggles = Array.prototype.slice.call(
+          document.querySelectorAll('.nav-section-toggle')
+        );
+
+        var activeIdx = -1;
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+          if (items.querySelector('.nav-link.active')) {
+            activeIdx = idx;
+          }
+        });
+
+        var savedSet = getOpenSet();
+        var openSet = savedSet || {};
+
+        if (activeIdx !== -1) {
+          openSet[toggleKey(toggles[activeIdx], activeIdx)] = true;
+        }
+
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+
+          var key = toggleKey(toggle, idx);
+          var shouldOpen = openSet[key] === true;
+
+          if (shouldOpen) {
+            toggle.classList.add('open');
+            items.classList.add('open');
+          }
+
+          toggle.addEventListener('click', function () {
+            var nowOpen = toggle.classList.contains('open');
+            if (nowOpen) {
+              closeSection(toggle, items, key, openSet);
+            } else {
+              openSection(toggle, items, key, openSet);
+            }
+            saveOpenSet(openSet);
+          });
+        });
+
+        saveOpenSet(openSet);
+
+        /* Restore sidebar scroll position after sections are expanded so the
+           scroll height is correct when we apply scrollTop. */
+        if (sidebar) {
+          try {
+            var savedScroll = sessionStorage.getItem('sb_scroll');
+            if (savedScroll !== null) { sidebar.scrollTop = parseInt(savedScroll, 10) || 0; }
+          } catch (_e) {}
+        }
+
+        window.addEventListener('pagehide', function () {
+          saveOpenSet(openSet);
+          if (sidebar) {
+            try { sessionStorage.setItem('sb_scroll', String(sidebar.scrollTop)); } catch (_e) {}
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+    </script>
+    <script>
+    /* nav-tracking.js — only stamps sessionStorage when clicking a source-file link
+       that lives inside the "Source Files" disclosure section, not from sidebar or cards. */
+    (function () {
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href.indexOf('sources/') === -1) return;
+        /* Only set referrer when the click originates from inside the Source Files
+           disclosure (.source-files-disclosure). Any other path — sidebar, cards,
+           direct navigation — must not set a referrer. */
+        if (!link.closest('.source-files-disclosure')) return;
+        try {
+          sessionStorage.setItem('wiki_referrer', JSON.stringify({
+            href: location.href,
+            title: document.title,
+            file: location.pathname.split('/').pop()
+          }));
+        } catch (_e) {}
+      });
+    })();
+    </script>
+    <footer class="wiki-footer">Made by IBM Bob Premium Package for Z</footer>
+</body>
+</html>

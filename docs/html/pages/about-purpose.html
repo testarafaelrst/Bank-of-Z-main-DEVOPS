@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purpose & Use Cases - Bank of Z — IBM Z Banking Application</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <script src="../assets/mermaid.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            flowchart: { useMaxWidth: true }
+        });
+    </script>
+
+    <!-- Prism.js for syntax highlighting (bundled — no CDN required) -->
+    <link rel="stylesheet" href="../assets/prism-tomorrow.css">
+    <script src="../assets/prism-core.js"></script>
+    <script src="../assets/prism-languages.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Banking Application</a></span>
+        </div>
+        <div class="header-right">
+        </div>
+    </header>
+    <div class="shell">
+        <aside class="sidebar" id="wiki-sidebar">
+            <nav>
+                
+        <div class="nav-home-wrap">
+            <a href="../../index.html" class="nav-home">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6.5L8 2l6 4.5V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6.5z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M6 15V9h4v6" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Application Documentation</div>
+        <div class="nav-section">
+            <button class="nav-section-toggle open" type="button">
+                <span class="nav-toggle-text">About Bank of Z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items open">
+                <a href="about-overview.html" class="nav-link" data-page-id="about-overview">What is Bank of Z?</a>
+                <a href="about-purpose.html" class="nav-link active" data-page-id="about-purpose">Purpose &amp; Use Cases</a>
+                <a href="about-capabilities.html" class="nav-link" data-page-id="about-capabilities">Key Capabilities</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Getting Started</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
+                <a href="installation-setup.html" class="nav-link" data-page-id="installation-setup">Installation &amp; Deployment</a>
+                <a href="local-tools.html" class="nav-link" data-page-id="local-tools">Local Tools Setup</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verification &amp; Smoke Testing</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Architecture</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
+                <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
+                <a href="build-deployment.html" class="nav-link" data-page-id="build-deployment">Build &amp; Deployment Pipeline</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Program Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="cics-ui-programs.html" class="nav-link" data-page-id="cics-ui-programs">CICS Online (UI) Programs</a>
+                <a href="cics-service-programs.html" class="nav-link" data-page-id="cics-service-programs">CICS Service &amp; Backend Programs</a>
+                <a href="cics-credit-agency.html" class="nav-link" data-page-id="cics-credit-agency">Credit Agency Integration</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Development Workflows</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflow Overview</a>
+                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
+                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
+                <a href="best-practices.html" class="nav-link" data-page-id="best-practices">Development Best Practices</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Tutorials</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="tutorial-deploy.html" class="nav-link" data-page-id="tutorial-deploy">Tutorial: Deploy Bank of Z</a>
+                <a href="tutorial-cics-enhancement.html" class="nav-link" data-page-id="tutorial-cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
+                <a href="tutorial-incremental-build.html" class="nav-link" data-page-id="tutorial-incremental-build">Tutorial: Incremental Build</a>
+                <a href="tutorial-debug.html" class="nav-link" data-page-id="tutorial-debug">Tutorial: Debug a CICS Transaction</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
+                <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
+            </div>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Program Documentation</div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">program</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">src</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+            <div class="nav-section">
+                <button class="nav-section-toggle" type="button">
+                    <span class="nav-toggle-text">base</span>
+                    <span class="nav-section-chevron">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+                <div class="nav-section-items">
+                <div class="nav-section">
+                    <button class="nav-section-toggle" type="button">
+                        <span class="nav-toggle-text">cics</span>
+                        <span class="nav-section-chevron">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="nav-section-items">
+                    <div class="nav-section">
+                        <button class="nav-section-toggle" type="button">
+                            <span class="nav-toggle-text">cobol</span>
+                            <span class="nav-section-chevron">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="nav-section-items">
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
+            </div>
+        </div>
+        </div>
+    </div>
+            </nav>
+        </aside>
+        <main class="main">
+            <div class="page-container">
+                <div class="content-layout">
+                    <div class="prose">
+                        <details class="source-files-disclosure">
+            <summary>
+                <svg class="sf-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Source Files
+                <span style="margin-left:4px;font-size:11px;color:var(--fg-subtle)">(1)</span>
+            </summary>
+            <div class="source-files-body">
+                <ul class="source-files-list">
+            <li><a href="../sources/docs/about-bank-of-z/index.html">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+                    <path d="M4 2h6l4 4v8a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M10 2v4h4" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                index
+            </a></li>
+                </ul>
+            </div>
+        </details>
+                        <h1 id="purpose--use-cases" tabindex="-1">Purpose &amp; Use Cases</h1>
+<p>Bank of Z is an open-source enterprise sample application engineered to demonstrate how core transactional workloads can be developed, built, deployed, and modernized on IBM Z using contemporary practices and tooling. It is specifically designed for educational, demonstration, and proof-of-concept (PoC) purposes, providing a realistic hybrid banking environment.</p>
+<hr>
+<h2 id="1-overview" tabindex="-1">1. Overview</h2>
+<p>Bank of Z delivers a realistic mainframe banking application that combines traditional enterprise transaction managers with modern development workflows. By providing a browser-based banking interface integrated into IBM Z backends, the application gives developers, architects, and system administrators a hands-on environment for exploring modern mainframe capabilities.</p>
+<h3 id="11-core-mission" tabindex="-1">1.1 Core Mission</h3>
+<p>The primary mission of Bank of Z is to provide a reference implementation for:</p>
+<ul>
+<li>Implementing continuous integration and automated deployment on z/OS.</li>
+<li>Modernizing access to enterprise business logic running in core subsystems.</li>
+<li>Evaluating modern developer tooling and IDE integrations on IBM Z.</li>
+<li>Demonstrating multi-subsystem coexistence (CICS, IMS, Db2).</li>
+</ul>
+<h3 id="12-target-audience-and-intent" tabindex="-1">1.2 Target Audience and Intent</h3>
+<p>Bank of Z serves three core functions:</p>
+<ul>
+<li><strong>Educational:</strong> Hands-on learning platform for engineers new to IBM Z or mainframe practitioners transitioning to modern toolchains.</li>
+<li><strong>Demonstration:</strong> Reference scenario to showcase hybrid transaction processing and modernization techniques to technical and business stakeholders.</li>
+<li><strong>Proof-of-Concept (PoC):</strong> Functional foundation to test, validate, and extend enterprise build pipelines, API enablement strategies, and infrastructure configurations.</li>
+</ul>
+<hr>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<p>Bank of Z implements a hybrid architecture where client banking transactions are routed across different enterprise subsystems while accessing a unified data repository.</p>
+<h3 id="21-hybrid-transaction-processing-model" tabindex="-1">2.1 Hybrid Transaction Processing Model</h3>
+<p>Customer requests originate from a browser-based user interface and are processed either by <strong>Customer Information Control System (CICS)</strong> or <strong>Information Management System Transaction Manager (IMS TM)</strong>, with data consolidated in <strong>Db2 for z/OS</strong>.</p>
+<div class="mermaid">
+graph TD
+    Client[Browser-Based Banking Interface] -->|HTTP / REST API| Gateway[API / Routing Layer]
+    
+    subgraph zOS [IBM Z / z/OS Environment]
+        Gateway -->|Transaction Request| CICS[CICS Transaction Server]
+        Gateway -->|Transaction Request| IMS[IMS Transaction Manager]
+        
+        CICS -->|SQL Operations| DB2[(Db2 for z/OS)]
+        IMS -->|SQL Operations| DB2
+    end
+</div>
+<p>The diagram above illustrates the hybrid transaction topology of Bank of Z. The web client communicates through an interface layer that dispatches banking transactions to either CICS or IMS TM based on the service being invoked. Both transaction environments interact with a shared relational database in Db2 for z/OS, demonstrating data integrity across distinct transaction managers.</p>
+<h3 id="22-transaction-lifecycle-and-data-flow" tabindex="-1">2.2 Transaction Lifecycle and Data Flow</h3>
+<p>The sequence below outlines how banking operations (such as account lookups, deposits, or transfers) execute through the system:</p>
+<div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Customer as User / Browser Interface
+    participant Runtime as Transaction Manager (CICS / IMS TM)
+    participant Database as Db2 for z/OS
+
+    Customer->>Runtime: Submit Banking Transaction (e.g., Transfer, Balance Inquiry)
+    activate Runtime
+    Runtime->>Database: Execute SQL Query / Update Data
+    activate Database
+    Database-->>Runtime: Return Record / Status Code
+    deactivate Database
+    Runtime-->>Customer: Return Standardized Response / Confirmation
+    deactivate Runtime
+</div>
+<ol>
+<li>The customer initiates a banking operation from the browser interface.</li>
+<li>The transaction request reaches the designated transaction manager (CICS or IMS TM).</li>
+<li>Business logic executed within the transaction runtime issues embedded SQL statements to Db2 for z/OS.</li>
+<li>Db2 processes the query or update and returns status and result sets.</li>
+<li>The transaction manager commits or rolls back the transaction and delivers the response payload back to the browser interface.</li>
+</ol>
+<hr>
+<h2 id="3-educational--learning-use-cases" tabindex="-1">3. Educational &amp; Learning Use Cases</h2>
+<p>Bank of Z provides a sandbox for engineers and students to gain practical experience with mainframe application development without requiring proprietary legacy application suites.</p>
+<h3 id="31-learning-ibm-z-development-workflows" tabindex="-1">3.1 Learning IBM Z Development Workflows</h3>
+<ul>
+<li><strong>Source Code Management:</strong> Managing z/OS source artifacts using Git and contemporary branching models.</li>
+<li><strong>Enterprise Languages:</strong> Understanding how procedural business logic handles high-throughput financial transactions.</li>
+<li><strong>Subsystem Fundamentals:</strong> Gaining hands-on familiarity with transaction definition, resource management, and execution in CICS and IMS TM.</li>
+</ul>
+<h3 id="32-experimentation-with-ibm-z-development-tools" tabindex="-1">3.2 Experimentation with IBM Z Development Tools</h3>
+<ul>
+<li><strong>Modern IDE Integration:</strong> Utilizing editor extensions and command-line interfaces for editing, syntax validation, and remote job submission.</li>
+<li><strong>Interactive Debugging:</strong> Stepping through active transactions running inside CICS or IMS runtime environments.</li>
+<li><strong>Environment Automation:</strong> Provisioning sandboxes and runtime definitions automatically.</li>
+</ul>
+<hr>
+<h2 id="4-modernization--architecture-evaluation-use-cases" tabindex="-1">4. Modernization &amp; Architecture Evaluation Use Cases</h2>
+<p>Enterprises use Bank of Z as a baseline to explore and de-risk mainframe modernization strategies before applying them to mission-critical systems.</p>
+<h3 id="41-application-modernization-approaches" tabindex="-1">4.1 Application Modernization Approaches</h3>
+<ul>
+<li><strong>API Enablement:</strong> Exposing existing CICS and IMS transactions as RESTful services for external consumption.</li>
+<li><strong>Hybrid Transaction Processing:</strong> Evaluating application architectures that share data models between CICS and IMS TM via Db2 for z/OS.</li>
+<li><strong>Modular Refactoring:</strong> Isolating presentation, business logic, and persistence layers for incremental enhancement.</li>
+</ul>
+<h3 id="42-build-and-deployment-automation" tabindex="-1">4.2 Build and Deployment Automation</h3>
+<ul>
+<li><strong>Automated Dependency Resolution:</strong> Leveraging modern dependency-based build engines to compile and link-edit source code upon change detection.</li>
+<li><strong>CI/CD Pipeline Integration:</strong> Establishing end-to-end pipelines that automate packaging, deploying binaries to z/OS data sets, and refreshing CICS or IMS programs.</li>
+<li><strong>Configuration as Code:</strong> Standardizing environment and deployment scripts across development, testing, and staging environments.</li>
+</ul>
+<hr>
+<h2 id="5-demonstration--proof-of-concept-use-cases" tabindex="-1">5. Demonstration &amp; Proof-of-Concept Use Cases</h2>
+<p>Bank of Z serves as a ready-to-run showcase for illustrating enterprise mainframe capabilities to technical teams, architects, and decision-makers.</p>
+<h3 id="51-enterprise-banking-capability-demonstrations" tabindex="-1">5.1 Enterprise Banking Capability Demonstrations</h3>
+<p>Bank of Z can be leveraged to demonstrate core banking capabilities:</p>
+<ul>
+<li>Account creation and customer profile management.</li>
+<li>Real-time balance inquiries and transaction history lookup.</li>
+<li>Fund transfers between accounts across different transaction managers.</li>
+<li>Concurrent data access and isolation under Db2 for z/OS.</li>
+</ul>
+<h3 id="52-application-extension-and-customization" tabindex="-1">5.2 Application Extension and Customization</h3>
+<p>Developers and architects can extend Bank of Z to evaluate new technologies:</p>
+<ul>
+<li>Adding new business modules and banking services.</li>
+<li>Integrating external authentication and security services.</li>
+<li>Implementing message-based asynchronous processing.</li>
+<li>Benchmarking deployment scripts and build optimizations.</li>
+</ul>
+<h3 id="53-sample-banking-transaction-configuration" tabindex="-1">5.3 Sample Banking Transaction Configuration</h3>
+<p>To demonstrate how transactions and application components are structured, Bank of Z maps standard operational endpoints to specific transaction handlers and shared data schemas:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">YAML</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-yaml"># Sample Bank of Z Transaction Configuration
+application:
+  name: &quot;Bank of Z&quot;
+  description: &quot;Enterprise Sample Banking System&quot;
+  subsystems:
+    cics:
+      enabled: true
+      region: &quot;CICSRGN1&quot;
+      transactions:
+        - id: &quot;INQ1&quot;
+          program: &quot;BANKINQ&quot;
+          description: &quot;Account Balance Inquiry&quot;
+        - id: &quot;TRN1&quot;
+          program: &quot;BANKTRN&quot;
+          description: &quot;Fund Transfer Processing&quot;
+    ims:
+      enabled: true
+      transaction_manager: &quot;IMSTM01&quot;
+      transactions:
+        - code: &quot;IMSINQ&quot;
+          program: &quot;IMSBAL01&quot;
+          description: &quot;IMS Account Inquiry&quot;
+    database:
+      type: &quot;Db2 for z/OS&quot;
+      subsystem: &quot;DB2A&quot;
+      tables:
+        - &quot;BANK_CUSTOMER&quot;
+        - &quot;BANK_ACCOUNT&quot;
+        - &quot;BANK_TRANSACTION&quot;</code></pre>
+</div>
+<p>The sample configuration above illustrates the architectural alignment where distinct transaction groups in CICS and IMS coordinate to execute core banking services against common Db2 tables.</p>
+
+                        <div class="related-pages">
+                            <p class="related-pages-title">Related Pages</p>
+                            <div class="card-grid">
+                                
+            <a href="about-overview.html" class="card">
+                <span class="card-title">What is Bank of Z?</span>
+                <span class="card-description">High-level introduction to the Bank of Z project, its goals, and intended audiences.</span>
+            </a>
+            <a href="about-capabilities.html" class="card">
+                <span class="card-title">Key Capabilities</span>
+                <span class="card-description">Core technical capabilities and features showcased by Bank of Z.</span>
+            </a>
+                            </div>
+                        </div>
+                    </div>
+                    <nav class="toc-panel" aria-label="On this page">
+  <span class="toc-panel-label">On this page</span>
+  <ul class="toc-list">
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a>
+<ul>
+<li class="toc-level-3"><a href="#11-core-mission">1.1 Core Mission</a></li>
+<li class="toc-level-3"><a href="#12-target-audience-and-intent">1.2 Target Audience and Intent</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
+<ul>
+<li class="toc-level-3"><a href="#21-hybrid-transaction-processing-model">2.1 Hybrid Transaction Processing Model</a></li>
+<li class="toc-level-3"><a href="#22-transaction-lifecycle-and-data-flow">2.2 Transaction Lifecycle and Data Flow</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#3-educational--learning-use-cases">3. Educational &amp;amp; Learning Use Cases</a>
+<ul>
+<li class="toc-level-3"><a href="#31-learning-ibm-z-development-workflows">3.1 Learning IBM Z Development Workflows</a></li>
+<li class="toc-level-3"><a href="#32-experimentation-with-ibm-z-development-tools">3.2 Experimentation with IBM Z Development Tools</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#4-modernization--architecture-evaluation-use-cases">4. Modernization &amp;amp; Architecture Evaluation Use Cases</a>
+<ul>
+<li class="toc-level-3"><a href="#41-application-modernization-approaches">4.1 Application Modernization Approaches</a></li>
+<li class="toc-level-3"><a href="#42-build-and-deployment-automation">4.2 Build and Deployment Automation</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#5-demonstration--proof-of-concept-use-cases">5. Demonstration &amp;amp; Proof-of-Concept Use Cases</a>
+<ul>
+<li class="toc-level-3"><a href="#51-enterprise-banking-capability-demonstrations">5.1 Enterprise Banking Capability Demonstrations</a></li>
+<li class="toc-level-3"><a href="#52-application-extension-and-customization">5.2 Application Extension and Customization</a></li>
+<li class="toc-level-3"><a href="#53-sample-banking-transaction-configuration">5.3 Sample Banking Transaction Configuration</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+    /* toc-spy.js — highlights the active heading in the TOC panel on scroll */
+    (function () {
+      function init() {
+        var panel = document.querySelector('.toc-panel');
+        if (!panel) return;
+        var links = Array.prototype.slice.call(panel.querySelectorAll('a[href^="#"]'));
+        if (!links.length) return;
+
+        var headingIds = links.map(function (a) { return a.getAttribute('href').slice(1); });
+        var headings = headingIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+        function clearActive() {
+          panel.querySelectorAll('.toc-active').forEach(function (el) { el.classList.remove('toc-active'); });
+          panel.querySelectorAll('.toc-parent-active').forEach(function (el) { el.classList.remove('toc-parent-active'); });
+        }
+
+        function setActive(id) {
+          clearActive();
+          var link = panel.querySelector('a[href="#' + id + '"]');
+          if (!link) return;
+          link.classList.add('toc-active');
+          var li = link.closest('li');
+          if (li) {
+            var parentLi = li.parentElement && li.parentElement.closest('li');
+            if (parentLi) parentLi.classList.add('toc-parent-active');
+          }
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+            }
+          });
+        }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+    </script>
+    <script>
+    /* sidebar-toggle.js — persists open/closed state across navigation */
+    (function () {
+
+      var STORAGE_KEY = 'sb_open';
+
+      function getOpenSet() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function saveOpenSet(set) {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(set)); } catch (e) {}
+      }
+
+      function findItems(toggle) {
+        var node = toggle.nextSibling;
+        while (node) {
+          if (node.nodeType === 1 && node.classList.contains('nav-section-items'))
+            return node;
+          node = node.nextSibling;
+        }
+        return null;
+      }
+
+      function toggleKey(toggle, index) {
+        var label = (toggle.querySelector('.nav-toggle-text') || toggle).textContent.trim().replace(/\s+/g, ' ');
+        return index + ':' + label;
+      }
+
+      function openSection(toggle, items, key, set) {
+        toggle.classList.add('open');
+        items.classList.add('open');
+        if (set) set[key] = true;
+      }
+
+      function closeSection(toggle, items, key, set) {
+        toggle.classList.remove('open');
+        items.classList.remove('open');
+        if (set) set[key] = false;
+      }
+
+      function init() {
+        var sidebar = document.getElementById('wiki-sidebar');
+        var toggles = Array.prototype.slice.call(
+          document.querySelectorAll('.nav-section-toggle')
+        );
+
+        var activeIdx = -1;
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+          if (items.querySelector('.nav-link.active')) {
+            activeIdx = idx;
+          }
+        });
+
+        var savedSet = getOpenSet();
+        var openSet = savedSet || {};
+
+        if (activeIdx !== -1) {
+          openSet[toggleKey(toggles[activeIdx], activeIdx)] = true;
+        }
+
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+
+          var key = toggleKey(toggle, idx);
+          var shouldOpen = openSet[key] === true;
+
+          if (shouldOpen) {
+            toggle.classList.add('open');
+            items.classList.add('open');
+          }
+
+          toggle.addEventListener('click', function () {
+            var nowOpen = toggle.classList.contains('open');
+            if (nowOpen) {
+              closeSection(toggle, items, key, openSet);
+            } else {
+              openSection(toggle, items, key, openSet);
+            }
+            saveOpenSet(openSet);
+          });
+        });
+
+        saveOpenSet(openSet);
+
+        /* Restore sidebar scroll position after sections are expanded so the
+           scroll height is correct when we apply scrollTop. */
+        if (sidebar) {
+          try {
+            var savedScroll = sessionStorage.getItem('sb_scroll');
+            if (savedScroll !== null) { sidebar.scrollTop = parseInt(savedScroll, 10) || 0; }
+          } catch (_e) {}
+        }
+
+        window.addEventListener('pagehide', function () {
+          saveOpenSet(openSet);
+          if (sidebar) {
+            try { sessionStorage.setItem('sb_scroll', String(sidebar.scrollTop)); } catch (_e) {}
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+    </script>
+    <script>
+    /* nav-tracking.js — only stamps sessionStorage when clicking a source-file link
+       that lives inside the "Source Files" disclosure section, not from sidebar or cards. */
+    (function () {
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href.indexOf('sources/') === -1) return;
+        /* Only set referrer when the click originates from inside the Source Files
+           disclosure (.source-files-disclosure). Any other path — sidebar, cards,
+           direct navigation — must not set a referrer. */
+        if (!link.closest('.source-files-disclosure')) return;
+        try {
+          sessionStorage.setItem('wiki_referrer', JSON.stringify({
+            href: location.href,
+            title: document.title,
+            file: location.pathname.split('/').pop()
+          }));
+        } catch (_e) {}
+      });
+    })();
+    </script>
+    <footer class="wiki-footer">Made by IBM Bob Premium Package for Z</footer>
+</body>
+</html>

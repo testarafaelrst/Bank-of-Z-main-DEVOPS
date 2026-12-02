@@ -1,0 +1,1365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CICS Service & Backend Programs - Bank of Z — IBM Z Banking Application</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <script src="../assets/mermaid.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            flowchart: { useMaxWidth: true }
+        });
+    </script>
+
+    <!-- Prism.js for syntax highlighting (bundled — no CDN required) -->
+    <link rel="stylesheet" href="../assets/prism-tomorrow.css">
+    <script src="../assets/prism-core.js"></script>
+    <script src="../assets/prism-languages.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Banking Application</a></span>
+        </div>
+        <div class="header-right">
+        </div>
+    </header>
+    <div class="shell">
+        <aside class="sidebar" id="wiki-sidebar">
+            <nav>
+                
+        <div class="nav-home-wrap">
+            <a href="../../index.html" class="nav-home">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6.5L8 2l6 4.5V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6.5z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M6 15V9h4v6" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Application Documentation</div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">About Bank of Z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="about-overview.html" class="nav-link" data-page-id="about-overview">What is Bank of Z?</a>
+                <a href="about-purpose.html" class="nav-link" data-page-id="about-purpose">Purpose &amp; Use Cases</a>
+                <a href="about-capabilities.html" class="nav-link" data-page-id="about-capabilities">Key Capabilities</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Getting Started</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
+                <a href="installation-setup.html" class="nav-link" data-page-id="installation-setup">Installation &amp; Deployment</a>
+                <a href="local-tools.html" class="nav-link" data-page-id="local-tools">Local Tools Setup</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verification &amp; Smoke Testing</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Architecture</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
+                <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
+                <a href="build-deployment.html" class="nav-link" data-page-id="build-deployment">Build &amp; Deployment Pipeline</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle open" type="button">
+                <span class="nav-toggle-text">Program Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items open">
+                <a href="cics-ui-programs.html" class="nav-link" data-page-id="cics-ui-programs">CICS Online (UI) Programs</a>
+                <a href="cics-service-programs.html" class="nav-link active" data-page-id="cics-service-programs">CICS Service &amp; Backend Programs</a>
+                <a href="cics-credit-agency.html" class="nav-link" data-page-id="cics-credit-agency">Credit Agency Integration</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Development Workflows</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflow Overview</a>
+                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
+                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
+                <a href="best-practices.html" class="nav-link" data-page-id="best-practices">Development Best Practices</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Tutorials</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="tutorial-deploy.html" class="nav-link" data-page-id="tutorial-deploy">Tutorial: Deploy Bank of Z</a>
+                <a href="tutorial-cics-enhancement.html" class="nav-link" data-page-id="tutorial-cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
+                <a href="tutorial-incremental-build.html" class="nav-link" data-page-id="tutorial-incremental-build">Tutorial: Incremental Build</a>
+                <a href="tutorial-debug.html" class="nav-link" data-page-id="tutorial-debug">Tutorial: Debug a CICS Transaction</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
+                <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
+            </div>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Program Documentation</div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">program</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">src</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+            <div class="nav-section">
+                <button class="nav-section-toggle" type="button">
+                    <span class="nav-toggle-text">base</span>
+                    <span class="nav-section-chevron">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+                <div class="nav-section-items">
+                <div class="nav-section">
+                    <button class="nav-section-toggle" type="button">
+                        <span class="nav-toggle-text">cics</span>
+                        <span class="nav-section-chevron">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="nav-section-items">
+                    <div class="nav-section">
+                        <button class="nav-section-toggle" type="button">
+                            <span class="nav-toggle-text">cobol</span>
+                            <span class="nav-section-chevron">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="nav-section-items">
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
+            </div>
+        </div>
+        </div>
+    </div>
+            </nav>
+        </aside>
+        <main class="main">
+            <div class="page-container">
+                <div class="content-layout">
+                    <div class="prose">
+                        <details class="source-files-disclosure">
+            <summary>
+                <svg class="sf-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Source Files
+                <span style="margin-left:4px;font-size:11px;color:var(--fg-subtle)">(1)</span>
+            </summary>
+            <div class="source-files-body">
+                <ul class="source-files-list">
+            <li><a href="../sources/program/src/base/cics/cobol/DELACC.html">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+                    <path d="M4 2h6l4 4v8a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M10 2v4h4" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                DELACC
+            </a></li>
+                </ul>
+            </div>
+        </details>
+                        <h1 id="cics-service--backend-programs" tabindex="-1">CICS Service &amp; Backend Programs</h1>
+<h2 id="1-viso-geral" tabindex="-1">1. Visão Geral</h2>
+<p>Esta página documenta, no nível da aplicação, os programas de serviço e backend CICS COBOL do Bank of Z. O programa de referência é o <strong>DELACC</strong>, que exclui contas bancárias com segurança RACF e auditoria em DB2.</p>
+<p>O DELACC é chamado por um programa de front-end por <code>EXEC CICS LINK</code>. Ele recebe o número da conta por <code>DFHCOMMAREA</code> e devolve o resultado e o perfil da conta excluída pela mesma área.</p>
+<p>O programa segue estes princípios:</p>
+<ul>
+<li><strong>Segurança fail-closed:</strong> nenhum dado é lido ou alterado sem autorização explícita do <code>BNKSECCK</code>.</li>
+<li><strong>Leitura antes da exclusão:</strong> o registro completo da conta é recuperado do DB2 e devolvido ao chamador antes do <code>DELETE</code>.</li>
+<li><strong>Trilha de auditoria obrigatória:</strong> toda exclusão bem-sucedida gera uma linha na tabela <code>PROCTRAN</code> (tipo <code>ODA</code>). Se essa gravação falhar, a transação sofre abend.</li>
+<li><strong>Contrato simples com o chamador:</strong> o resultado volta nos campos <code>DELACC-DEL-SUCCESS</code> (<code>Y</code>/<code>N</code>) e <code>DELACC-DEL-FAIL-CD</code>.</li>
+</ul>
+<h3 id="11-resumo-dos-cdigos-de-resultado" tabindex="-1">1.1 Resumo dos Códigos de Resultado</h3>
+<table>
+<thead>
+<tr>
+<th><code>DELACC-DEL-SUCCESS</code></th>
+<th><code>DELACC-DEL-FAIL-CD</code></th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Y</code></td>
+<td><em>(espaço)</em></td>
+<td>Conta encontrada, excluída e auditada</td>
+</tr>
+<tr>
+<td><code>N</code></td>
+<td><code>1</code></td>
+<td>Conta não encontrada (SQLCODE <code>+100</code>)</td>
+</tr>
+<tr>
+<td><code>N</code></td>
+<td><code>3</code></td>
+<td>Erro no <code>DELETE</code> do DB2 (SQLCODE diferente de 0)</td>
+</tr>
+<tr>
+<td><code>N</code></td>
+<td><code>S</code></td>
+<td>Segurança negada pelo <code>BNKSECCK</code></td>
+</tr>
+<tr>
+<td><code>N</code></td>
+<td><code>X</code></td>
+<td>Falha no <code>LINK</code> de segurança ou resultado inesperado</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-abends-possveis" tabindex="-1">1.2 Abends Possíveis</h3>
+<table>
+<thead>
+<tr>
+<th>Abend</th>
+<th>Condição</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HRAC</code></td>
+<td><code>SELECT</code> em <code>ACCOUNT</code> com SQLCODE diferente de 0 e de <code>+100</code></td>
+<td>Emitido com <code>NODUMP</code></td>
+</tr>
+<tr>
+<td><code>HWPT</code></td>
+<td><code>INSERT</code> em <code>PROCTRAN</code> com SQLCODE diferente de 0</td>
+<td>Antes do abend, há <code>LINK</code> para <code>ABNDPROC</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-arquitetura-do-sistema" tabindex="-1">2. Arquitetura do Sistema</h2>
+<h3 id="21-componentes-e-dependncias" tabindex="-1">2.1 Componentes e Dependências</h3>
+<p>O DELACC é o orquestrador central. Ele depende de dois programas CICS (<code>BNKSECCK</code> e <code>ABNDPROC</code>), de duas tabelas DB2 (<code>ACCOUNT</code> e <code>PROCTRAN</code>), de serviços CICS de data e hora e de vários copybooks.</p>
+<div class="mermaid">
+graph TD
+    CALLER[Programa Chamador / Front-end] -->|CICS LINK + DFHCOMMAREA DELACC| DELACC[DELACC - Exclusão de Conta]
+
+    DELACC -->|CICS LINK BNKSEC-COMMAREA| BNKSECCK[BNKSECCK - Verificação de Segurança RACF]
+    DELACC -->|SQL SELECT / DELETE| ACCOUNT[(DB2 - ACCOUNT)]
+    DELACC -->|SQL INSERT| PROCTRAN[(DB2 - PROCTRAN)]
+    DELACC -->|CICS LINK ABNDINFO-REC| ABNDPROC[ABNDPROC - Tratador de Abend]
+    DELACC -->|ASKTIME / FORMATTIME / ASSIGN| CICSRT[Serviços CICS]
+
+    subgraph Copybooks
+        C1[DELACC]
+        C2[BNKSEC]
+        C3[ACCDB2]
+        C4[PROCDB2]
+        C5[ACCOUNT]
+        C6[PROCTRAN]
+        C7[ACCTCTRL]
+        C8[ABNDINFO]
+        C9[SORTCODE]
+    end
+
+    DELACC -.usa.-> Copybooks
+</div>
+<h3 id="22-copybooks-utilizados" tabindex="-1">2.2 Copybooks Utilizados</h3>
+<table>
+<thead>
+<tr>
+<th>Copybook</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SORTCODE</code></td>
+<td>Constante do código de agência (<code>987654</code>)</td>
+</tr>
+<tr>
+<td><code>BNKSEC</code></td>
+<td>Layout de <code>BNKSEC-COMMAREA</code> para o <code>BNKSECCK</code></td>
+</tr>
+<tr>
+<td><code>ACCDB2</code></td>
+<td><code>DECLARE</code> da tabela <code>ACCOUNT</code> e variáveis de host <code>HOST-ACCOUNT-ROW</code></td>
+</tr>
+<tr>
+<td><code>PROCDB2</code></td>
+<td><code>DECLARE</code> da tabela <code>PROCTRAN</code> e variáveis de host <code>HOST-PROCTRAN-ROW</code></td>
+</tr>
+<tr>
+<td><code>ACCOUNT</code></td>
+<td>Layout de working-storage <code>OUTPUT-DATA</code> / <code>ACCOUNT-DATA</code></td>
+</tr>
+<tr>
+<td><code>PROCTRAN</code></td>
+<td>Layout <code>PROCTRAN-AREA</code> e condições de nível 88 de tipo de transação</td>
+</tr>
+<tr>
+<td><code>ACCTCTRL</code></td>
+<td>Registro de controle de conta (<code>ACCOUNT-CONTROL</code>)</td>
+</tr>
+<tr>
+<td><code>ABNDINFO</code></td>
+<td>Registro <code>ABNDINFO-REC</code> enviado ao <code>ABNDPROC</code></td>
+</tr>
+<tr>
+<td><code>DELACC</code></td>
+<td>Layout da <code>DFHCOMMAREA</code> voltada ao chamador</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-servios-cics-utilizados" tabindex="-1">2.3 Serviços CICS Utilizados</h3>
+<table>
+<thead>
+<tr>
+<th>Serviço</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EXEC CICS LINK</code></td>
+<td>Chamada a <code>BNKSECCK</code> e <code>ABNDPROC</code></td>
+</tr>
+<tr>
+<td><code>EXEC CICS ASKTIME</code> / <code>FORMATTIME</code></td>
+<td>Data e hora da linha <code>PROCTRAN</code> e dos registros de abend</td>
+</tr>
+<tr>
+<td><code>EXEC CICS ASSIGN APPLID</code> / <code>PROGRAM</code></td>
+<td>Identificação para diagnósticos de abend</td>
+</tr>
+<tr>
+<td><code>EXEC CICS ABEND</code></td>
+<td>Abends <code>HRAC</code> e <code>HWPT</code></td>
+</tr>
+<tr>
+<td><code>DFHRESP(NORMAL)</code></td>
+<td>Validação do <code>LINK</code> para <code>BNKSECCK</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-opes-de-compilao-e-configurao" tabindex="-1">2.4 Opções de Compilação e Configuração</h3>
+<ul>
+<li>O fonte usa as diretivas <code>CBL CICS('SP,EDF')</code> e <code>CBL SQL</code>, que exigem os pré-processadores CICS e DB2.</li>
+<li>O código de agência <code>987654</code> vem do copybook <code>SORTCODE</code>. Ele é fixo em tempo de compilação, e o programa atende apenas uma instituição.</li>
+<li><code>SQLCA</code> é incluída por <code>INCLUDE SQLCA</code>.</li>
+</ul>
+<h2 id="3-entradas-e-sadas" tabindex="-1">3. Entradas e Saídas</h2>
+<h3 id="31-contrato-da-dfhcommarea-copybook-delacc" tabindex="-1">3.1 Contrato da DFHCOMMAREA (copybook DELACC)</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Direção</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DELACC-ACCNO</code></td>
+<td>Entrada / Saída</td>
+<td>Número da conta (8 dígitos), usado como chave no <code>SELECT</code> e no <code>DELETE</code></td>
+</tr>
+<tr>
+<td><code>DELACC-DEL-SUCCESS</code></td>
+<td>Saída</td>
+<td><code>Y</code> = sucesso, <code>N</code> = falha</td>
+</tr>
+<tr>
+<td><code>DELACC-DEL-FAIL-CD</code></td>
+<td>Saída</td>
+<td>Código do motivo da falha (<code>1</code>, <code>3</code>, <code>S</code>, <code>X</code>)</td>
+</tr>
+<tr>
+<td><code>DELACC-DEL-APPLID</code></td>
+<td>Saída</td>
+<td>APPLID da região CICS</td>
+</tr>
+<tr>
+<td><code>DELACC-EYE</code>, <code>DELACC-CUSTNO</code>, <code>DELACC-SCODE</code>, <code>DELACC-ACC-TYPE</code></td>
+<td>Saída</td>
+<td>Identificação e classificação da conta excluída</td>
+</tr>
+<tr>
+<td><code>DELACC-INT-RATE</code>, <code>DELACC-OPENED</code>, <code>DELACC-OVERDRAFT</code></td>
+<td>Saída</td>
+<td>Taxa de juros, data de abertura (DDMMAAAA) e limite de cheque especial</td>
+</tr>
+<tr>
+<td><code>DELACC-LAST-STMT-DT</code>, <code>DELACC-NEXT-STMT-DT</code></td>
+<td>Saída</td>
+<td>Datas dos extratos</td>
+</tr>
+<tr>
+<td><code>DELACC-AVAIL-BAL</code>, <code>DELACC-ACTUAL-BAL</code></td>
+<td>Saída</td>
+<td>Saldos no momento da exclusão</td>
+</tr>
+</tbody>
+</table>
+<p>O código de agência não é informado pelo chamador. Qualquer valor em <code>DELACC-SCODE</code> na entrada é ignorado, e o programa usa sempre a constante <code>SORTCODE</code>.</p>
+<h3 id="32-interface-com-o-bnksecck" tabindex="-1">3.2 Interface com o BNKSECCK</h3>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BNKSEC-OPERATION</code></td>
+<td>Recebe <code>'DELACC  '</code></td>
+</tr>
+<tr>
+<td><code>BNKSEC-FOR-USERID</code> / <code>BNKSEC-USERID</code></td>
+<td>Identidade do usuário avaliada pelo <code>BNKSECCK</code></td>
+</tr>
+<tr>
+<td><code>BNKSEC-RESULT</code></td>
+<td><code>A</code> (permitido), <code>D</code> (negado) ou <code>E</code> (erro)</td>
+</tr>
+<tr>
+<td><code>BNKSEC-RESP</code> / <code>BNKSEC-RESP2</code></td>
+<td>Códigos de resposta CICS do <code>LINK</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-mensagens-de-console-display" tabindex="-1">3.3 Mensagens de Console (<code>DISPLAY</code>)</h3>
+<ul>
+<li><code>Issue with ACCOUNT row select...</code>: emitida quando o <code>SELECT</code> retorna SQLCODE inesperado.</li>
+<li><code>In DELACC (WPD010) UNABLE TO WRITE TO PROCTRAN ROW DATASTORE...</code>: emitida quando o <code>INSERT</code> em <code>PROCTRAN</code> falha.</li>
+</ul>
+<h2 id="4-lgica-de-processamento" tabindex="-1">4. Lógica de Processamento</h2>
+<h3 id="41-fluxo-geral" tabindex="-1">4.1 Fluxo Geral</h3>
+<p>O diagrama mostra todas as decisões do programa, da verificação de segurança ao retorno.</p>
+<div class="mermaid">
+graph TD
+    A([DELACC chamado via CICS LINK]) --> B[SECURITY-CHECK: CICS LINK para BNKSECCK]
+    B --> C{CICS RESP = NORMAL?}
+    C -- Não --> D[DEL-SUCCESS = N, FAIL-CD = X]
+    C -- Sim --> E{BNKSEC-RESULT}
+    E -- Permitido A --> F[SEC-OK = Y]
+    E -- Negado D --> G[DEL-SUCCESS = N, FAIL-CD = S]
+    E -- Outro --> H[DEL-SUCCESS = N, FAIL-CD = X]
+    F --> I[READ-ACCOUNT-DB2: SELECT em ACCOUNT]
+    I --> J{SQLCODE}
+    J -- Diferente de 0 e +100 --> K[ABNDINFO-REC + CICS ABEND HRAC]
+    J -- +100 --> L[DEL-SUCCESS = N, FAIL-CD = 1]
+    J -- 0 --> M[DEL-SUCCESS = Y, mapeia campos para COMMAREA]
+    M --> N[DEL-ACCOUNT-DB2: DELETE em ACCOUNT]
+    N --> O{SQLCODE = 0?}
+    O -- Não --> P[DEL-SUCCESS = N, FAIL-CD = 3]
+    O -- Sim --> Q[WRITE-PROCTRAN-DB2: INSERT em PROCTRAN tipo ODA]
+    Q --> R{SQLCODE = 0?}
+    R -- Não --> S[LINK ABNDPROC + CICS ABEND HWPT]
+    R -- Sim --> T[GET-ME-OUT-OF-HERE: GOBACK]
+    D --> T
+    G --> T
+    H --> T
+    L --> T
+    P --> T
+</div>
+<h3 id="42-sequncia-de-operaes-excluso-bem-sucedida" tabindex="-1">4.2 Sequência de Operações (Exclusão Bem-sucedida)</h3>
+<div class="mermaid">
+sequenceDiagram
+    participant Chamador
+    participant DELACC
+    participant BNKSECCK
+    participant DB2 as DB2 (ACCOUNT / PROCTRAN)
+    participant CICS as Serviços CICS
+
+    Chamador->>DELACC: LINK com DFHCOMMAREA (DELACC-ACCNO)
+    DELACC->>BNKSECCK: LINK BNKSEC-COMMAREA (operação DELACC)
+    BNKSECCK-->>DELACC: BNKSEC-RESULT = A
+    DELACC->>DB2: SELECT ACCOUNT (número + sortcode)
+    DB2-->>DELACC: SQLCODE 0 + linha completa
+    DELACC->>DB2: DELETE FROM ACCOUNT
+    DB2-->>DELACC: SQLCODE 0
+    DELACC->>CICS: ASKTIME / FORMATTIME
+    CICS-->>DELACC: Data DDMMYYYY e hora HHMMSS
+    DELACC->>DB2: INSERT INTO PROCTRAN (tipo ODA)
+    DB2-->>DELACC: SQLCODE 0
+    DELACC-->>Chamador: GOBACK (DEL-SUCCESS = Y + perfil da conta)
+</div>
+<h3 id="43-sequncia-de-falha-na-auditoria" tabindex="-1">4.3 Sequência de Falha na Auditoria</h3>
+<p>Se o <code>INSERT</code> em <code>PROCTRAN</code> falhar, o programa registra o diagnóstico de forma centralizada e encerra a transação com abend.</p>
+<div class="mermaid">
+sequenceDiagram
+    participant DELACC
+    participant DB2 as DB2 (PROCTRAN)
+    participant ABNDPROC
+    participant CICS
+
+    DELACC->>DB2: INSERT INTO PROCTRAN
+    DB2-->>DELACC: SQLCODE diferente de 0
+    DELACC->>DELACC: Preenche ABNDINFO-REC e executa DISPLAY
+    DELACC->>ABNDPROC: LINK com ABNDINFO-REC
+    ABNDPROC-->>DELACC: Retorno
+    DELACC->>CICS: ABEND ABCODE HWPT
+</div>
+<h3 id="44-etapas-do-processamento" tabindex="-1">4.4 Etapas do Processamento</h3>
+<ol>
+<li><strong>Verificação de segurança (<code>SECURITY-CHECK</code>):</strong> <code>WS-SEC-SW</code> é iniciado como <code>N</code>. O programa faz <code>LINK</code> para o <code>BNKSECCK</code> e só promove <code>SEC-OK</code> quando a resposta CICS é <code>NORMAL</code> e o resultado é <code>BNKSEC-ALLOWED</code>.</li>
+<li><strong>Leitura da conta (<code>READ-ACCOUNT-DB2</code>):</strong> um <code>SELECT</code> recupera as 12 colunas de <code>ACCOUNT</code>. As datas <code>YYYY-MM-DD</code> são reformatadas por <code>DB2-DATE-REFORMAT</code>. O saldo real é guardado em <code>ACCOUNT-ACT-BAL-STORE</code>.</li>
+<li><strong>Exclusão (<code>DEL-ACCOUNT-DB2</code>):</strong> só ocorre se a leitura teve sucesso. Uma falha gera o código <code>3</code> e não gera abend.</li>
+<li><strong>Auditoria (<code>WRITE-PROCTRAN</code> / <code>WRITE-PROCTRAN-DB2</code>):</strong> só ocorre se a exclusão teve sucesso. A linha usa o eyecatcher <code>PRTR</code>, o tipo <code>ODA</code>, o rodapé <code>DELETE</code> e o saldo real como valor.</li>
+<li><strong>Retorno (<code>GET-ME-OUT-OF-HERE</code>):</strong> executa <code>GOBACK</code> incondicionalmente.</li>
+</ol>
+<h3 id="45-interaes-externas" tabindex="-1">4.5 Interações Externas</h3>
+<table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Comando / SQL</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BNKSECCK</code></td>
+<td><code>CICS LINK</code></td>
+<td>Autorização com suporte RACF</td>
+</tr>
+<tr>
+<td>DB2 <code>ACCOUNT</code></td>
+<td><code>SELECT</code></td>
+<td>Recuperar a conta antes da exclusão</td>
+</tr>
+<tr>
+<td>DB2 <code>ACCOUNT</code></td>
+<td><code>DELETE</code></td>
+<td>Remover a conta</td>
+</tr>
+<tr>
+<td>DB2 <code>PROCTRAN</code></td>
+<td><code>INSERT</code></td>
+<td>Gravar o registro de auditoria</td>
+</tr>
+<tr>
+<td><code>ABNDPROC</code></td>
+<td><code>CICS LINK</code></td>
+<td>Tratamento centralizado de abend (falha em <code>PROCTRAN</code>)</td>
+</tr>
+<tr>
+<td>CICS</td>
+<td><code>ASKTIME</code>, <code>FORMATTIME</code>, <code>ASSIGN</code></td>
+<td>Data/hora, APPLID e programa</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-modelo-de-dados" tabindex="-1">5. Modelo de Dados</h2>
+<h3 id="51-relacionamento-entre-tabelas" tabindex="-1">5.1 Relacionamento entre Tabelas</h3>
+<p>Cada exclusão de conta gera um registro de auditoria em <code>PROCTRAN</code>.</p>
+<div class="mermaid">
+erDiagram
+    ACCOUNT {
+        string ACCOUNT_EYECATCHER "CHAR 4"
+        string ACCOUNT_CUSTOMER_NUMBER "CHAR 10"
+        string ACCOUNT_SORTCODE "CHAR 6 NOT NULL"
+        string ACCOUNT_NUMBER "CHAR 8 NOT NULL"
+        string ACCOUNT_TYPE "CHAR 8"
+        decimal ACCOUNT_INTEREST_RATE "DECIMAL 4_2"
+        date ACCOUNT_OPENED "DATE"
+        int ACCOUNT_OVERDRAFT_LIMIT "INTEGER"
+        date ACCOUNT_LAST_STATEMENT "DATE"
+        date ACCOUNT_NEXT_STATEMENT "DATE"
+        decimal ACCOUNT_AVAILABLE_BALANCE "DECIMAL 10_2"
+        decimal ACCOUNT_ACTUAL_BALANCE "DECIMAL 10_2"
+    }
+
+    PROCTRAN {
+        string PROCTRAN_EYECATCHER "CHAR 4"
+        string PROCTRAN_SORTCODE "CHAR 6 NOT NULL"
+        string PROCTRAN_NUMBER "CHAR 8 NOT NULL"
+        date PROCTRAN_DATE "DATE"
+        string PROCTRAN_TIME "CHAR 6"
+        string PROCTRAN_REF "CHAR 12"
+        string PROCTRAN_TYPE "CHAR 3"
+        string PROCTRAN_DESC "CHAR 40"
+        decimal PROCTRAN_AMOUNT "DECIMAL 12_2"
+    }
+
+    ACCOUNT ||--o{ PROCTRAN : "exclusão auditada em"
+</div>
+<h3 id="52-mapeamento-dos-dados-gravados-em-proctran" tabindex="-1">5.2 Mapeamento dos Dados Gravados em PROCTRAN</h3>
+<table>
+<thead>
+<tr>
+<th>Coluna / Variável de Host</th>
+<th>Origem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eyecatcher</td>
+<td>Literal <code>'PRTR'</code></td>
+</tr>
+<tr>
+<td>Sortcode e número da conta</td>
+<td><code>OUTPUT-DATA</code> (da conta lida)</td>
+</tr>
+<tr>
+<td>Referência (<code>HV-PROCTRAN-REF</code>)</td>
+<td><code>EIBTASKN</code>, preenchido à esquerda até 12 dígitos</td>
+</tr>
+<tr>
+<td>Data e hora</td>
+<td><code>CICS ASKTIME</code> e <code>CICS FORMATTIME</code></td>
+</tr>
+<tr>
+<td>Tipo (<code>HV-PROCTRAN-TYPE</code>)</td>
+<td><code>'ODA'</code>, por <code>SET PROC-TY-BRANCH-DELETE-ACCOUNT TO TRUE</code></td>
+</tr>
+<tr>
+<td>Descrição</td>
+<td><code>PROC-TRAN-DESC-DELACC</code>: cliente, tipo de conta, datas de extrato e rodapé <code>'DELETE'</code></td>
+</tr>
+<tr>
+<td>Valor (<code>HV-PROCTRAN-AMOUNT</code>)</td>
+<td><code>ACCOUNT-ACT-BAL-STORE</code>, o saldo real no momento da exclusão</td>
+</tr>
+</tbody>
+</table>
+<p>O saldo disponível não é gravado na auditoria.</p>
+<h2 id="6-pargrafos-e-sees-do-programa" tabindex="-1">6. Parágrafos e Seções do Programa</h2>
+<table>
+<thead>
+<tr>
+<th>Seção / Parágrafo</th>
+<th>Rótulo</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PREMIERE</code> / <code>A010</code></td>
+<td><code>A999</code></td>
+<td>Controlador principal; orquestra as etapas por <code>IF</code> aninhados</td>
+</tr>
+<tr>
+<td><code>SECURITY-CHECK</code></td>
+<td><code>SC010</code> / <code>SC999</code></td>
+<td>Barreira de segurança fail-closed via <code>BNKSECCK</code></td>
+</tr>
+<tr>
+<td><code>READ-ACCOUNT-DB2</code></td>
+<td><code>RAD010</code> / <code>RAD999</code></td>
+<td><code>SELECT</code> em <code>ACCOUNT</code> e mapeamento para a COMMAREA</td>
+</tr>
+<tr>
+<td><code>DEL-ACCOUNT-DB2</code></td>
+<td><code>DADB010</code> / <code>DADB999</code></td>
+<td><code>DELETE</code> em <code>ACCOUNT</code></td>
+</tr>
+<tr>
+<td><code>WRITE-PROCTRAN</code></td>
+<td><code>WP010</code> / <code>WP999</code></td>
+<td>Despachante que chama <code>WRITE-PROCTRAN-DB2</code></td>
+</tr>
+<tr>
+<td><code>WRITE-PROCTRAN-DB2</code></td>
+<td><code>WPD010</code> / <code>WPD999</code></td>
+<td>Monta e insere a linha de auditoria; abend <code>HWPT</code> em caso de erro</td>
+</tr>
+<tr>
+<td><code>GET-ME-OUT-OF-HERE</code></td>
+<td><code>GMOFH010</code> / <code>GMOFH999</code></td>
+<td><code>GOBACK</code></td>
+</tr>
+<tr>
+<td><code>POPULATE-TIME-DATE</code></td>
+<td><code>PTD010</code> / <code>PTD999</code></td>
+<td><code>ASKTIME</code> e <code>FORMATTIME</code> para registros de abend</td>
+</tr>
+</tbody>
+</table>
+<h3 id="61-exemplo-controle-principal" tabindex="-1">6.1 Exemplo: Controle Principal</h3>
+<p>O trecho abaixo mostra a estrutura de controle da seção <code>PREMIERE</code>.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">PREMIERE SECTION.
+       A010.
+           PERFORM SECURITY-CHECK
+
+           IF SEC-OK
+              MOVE SORTCODE TO REQUIRED-SORT-CODE
+              PERFORM READ-ACCOUNT-DB2
+
+              IF DELACC-DEL-SUCCESS = &#039;Y&#039;
+                 PERFORM DEL-ACCOUNT-DB2
+
+                 IF DELACC-DEL-SUCCESS = &#039;Y&#039;
+                    PERFORM WRITE-PROCTRAN
+                 END-IF
+              END-IF
+           END-IF
+
+           PERFORM GET-ME-OUT-OF-HERE.
+       A999.
+           EXIT.</code></pre>
+</div>
+<h3 id="62-exemplo-avaliao-do-resultado-de-segurana" tabindex="-1">6.2 Exemplo: Avaliação do Resultado de Segurança</h3>
+<p>A avaliação do <code>BNKSEC-RESULT</code> pode ser representada assim:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">EVALUATE TRUE
+              WHEN BNKSEC-ALLOWED
+                 SET SEC-OK TO TRUE
+              WHEN BNKSEC-DENIED
+                 MOVE &#039;N&#039; TO DELACC-DEL-SUCCESS
+                 MOVE &#039;S&#039; TO DELACC-DEL-FAIL-CD
+              WHEN OTHER
+                 MOVE &#039;N&#039; TO DELACC-DEL-SUCCESS
+                 MOVE &#039;X&#039; TO DELACC-DEL-FAIL-CD
+           END-EVALUATE</code></pre>
+</div>
+<h3 id="63-exemplo-excluso-com-chave-composta" tabindex="-1">6.3 Exemplo: Exclusão com Chave Composta</h3>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">SQL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-sql">EXEC SQL
+   DELETE FROM ACCOUNT
+   WHERE ACCOUNT_SORTCODE = :HV-ACCOUNT-SORTCODE
+     AND ACCOUNT_NUMBER   = :HV-ACCOUNT-ACC-NO
+END-EXEC</code></pre>
+</div>
+<h2 id="7-tratamento-de-erros" tabindex="-1">7. Tratamento de Erros</h2>
+<h3 id="71-viso-geral-da-estratgia" tabindex="-1">7.1 Visão Geral da Estratégia</h3>
+<p>Os erros se dividem em duas categorias:</p>
+<ul>
+<li><strong>Erros recuperáveis:</strong> são sinalizados ao chamador pelos campos <code>DELACC-DEL-SUCCESS</code> e <code>DELACC-DEL-FAIL-CD</code>. Incluem negação de segurança, conta não encontrada e falha no <code>DELETE</code>.</li>
+<li><strong>Erros fatais:</strong> causam abend do CICS. São o <code>SELECT</code> com SQLCODE inesperado (<code>HRAC</code>) e a falha no <code>INSERT</code> de auditoria (<code>HWPT</code>).</li>
+</ul>
+<div class="mermaid">
+graph TD
+    ERR[Condição de Erro] --> REC{Recuperável?}
+    REC -- Sim --> FLAG[Flags na COMMAREA: N + código 1, 3, S ou X]
+    REC -- Não --> TIPO{Origem}
+    TIPO -- SELECT ACCOUNT --> HRAC[DISPLAY + ABNDINFO-REC + ABEND HRAC NODUMP]
+    TIPO -- INSERT PROCTRAN --> HWPT[DISPLAY + LINK ABNDPROC + ABEND HWPT]
+</div>
+<h3 id="72-verificaes-de-segurana" tabindex="-1">7.2 Verificações de Segurança</h3>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th><code>DEL-SUCCESS</code></th>
+<th><code>DEL-FAIL-CD</code></th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LINK</code> com RESP diferente de <code>NORMAL</code></td>
+<td><code>N</code></td>
+<td><code>X</code></td>
+<td>Desvio para <code>SC999</code>; nenhum dado é tocado</td>
+</tr>
+<tr>
+<td><code>BNKSEC-DENIED</code></td>
+<td><code>N</code></td>
+<td><code>S</code></td>
+<td>Nenhum acesso a dados</td>
+</tr>
+<tr>
+<td>Qualquer outro resultado</td>
+<td><code>N</code></td>
+<td><code>X</code></td>
+<td>Tratado como falha de sistema</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-erros-de-sql" tabindex="-1">7.3 Erros de SQL</h3>
+<table>
+<thead>
+<tr>
+<th>Instrução</th>
+<th>SQLCODE</th>
+<th>Tratamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SELECT</code> em <code>ACCOUNT</code></td>
+<td><code>0</code></td>
+<td><code>DEL-SUCCESS = Y</code>; limpa o código de falha</td>
+</tr>
+<tr>
+<td><code>SELECT</code> em <code>ACCOUNT</code></td>
+<td><code>+100</code></td>
+<td><code>DEL-SUCCESS = N</code>, <code>FAIL-CD = 1</code>; <code>GO TO RAD999</code></td>
+</tr>
+<tr>
+<td><code>SELECT</code> em <code>ACCOUNT</code></td>
+<td>Outro</td>
+<td>Preenche <code>ABNDINFO-REC</code>, <code>DISPLAY</code> e <code>ABEND HRAC NODUMP</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code> em <code>ACCOUNT</code></td>
+<td>Diferente de 0</td>
+<td><code>DEL-SUCCESS = N</code>, <code>FAIL-CD = 3</code>; sem abend e sem auditoria</td>
+</tr>
+<tr>
+<td><code>INSERT</code> em <code>PROCTRAN</code></td>
+<td>Diferente de 0</td>
+<td><code>LINK</code> para <code>ABNDPROC</code>, <code>DISPLAY</code> e <code>ABEND HWPT</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="74-infraestrutura-de-abend" tabindex="-1">7.4 Infraestrutura de Abend</h3>
+<p>O registro <code>ABNDINFO-REC</code> é usado nos dois caminhos de abend. Ele reúne:</p>
+<ul>
+<li>APPLID, task number e transaction ID;</li>
+<li>data e hora, obtidas por <code>POPULATE-TIME-DATE</code>;</li>
+<li>código de abend, nome do programa e SQLCODE;</li>
+<li><code>EIBRESP</code> e <code>EIBRESP2</code>;</li>
+<li>mensagem de texto livre de 600 bytes.</li>
+</ul>
+<p>O <code>DISPLAY</code> dá visibilidade imediata no log do job. O <code>CICS ABEND</code> aciona a infraestrutura de exceções do CICS. No caminho <code>HWPT</code>, o <code>ABNDPROC</code> registra o evento de forma centralizada antes do abend.</p>
+<h2 id="8-restries" tabindex="-1">8. Restrições</h2>
+<h3 id="81-segurana" tabindex="-1">8.1 Segurança</h3>
+<ul>
+<li>O portão de segurança é fail-closed: apenas <code>BNKSEC-RESULT = 'A'</code> com <code>DFHRESP(NORMAL)</code> libera o processamento.</li>
+<li>A verificação de segurança é sempre a primeira operação executada.</li>
+</ul>
+<h3 id="82-entrada-e-chave" tabindex="-1">8.2 Entrada e Chave</h3>
+<ul>
+<li><code>DELACC-ACCNO</code> (<code>PIC 9(8)</code>) é a única entrada. O programa não valida seu conteúdo e assume que o número recebido é válido.</li>
+<li>A chave composta <code>(ACCOUNT_NUMBER, ACCOUNT_SORTCODE)</code> deve ser única. Não há cursor nem tratamento de múltiplas linhas.</li>
+<li><code>HV-ACCOUNT-ACC-NO</code> é <code>PIC X(8)</code> e <code>HV-ACCOUNT-SORTCODE</code> é <code>PIC X(6)</code>. Valores maiores são truncados silenciosamente.</li>
+</ul>
+<h3 id="83-sequenciamento" tabindex="-1">8.3 Sequenciamento</h3>
+<ul>
+<li>A segurança precede todo acesso a dados.</li>
+<li>A leitura precede a exclusão, e a exclusão bem-sucedida precede a auditoria.</li>
+<li>O saldo real é capturado em <code>ACCOUNT-ACT-BAL-STORE</code> antes do <code>DELETE</code>. Assim, a auditoria preserva o valor mesmo após a remoção da linha.</li>
+</ul>
+<h3 id="84-formato-de-dados" tabindex="-1">8.4 Formato de Dados</h3>
+<ul>
+<li>As datas do DB2 devem estar no formato <code>YYYY-MM-DD</code>.</li>
+<li>O eyecatcher de <code>PROCTRAN</code> é <code>'PRTR'</code>, o tipo é <code>'ODA'</code> e o rodapé da descrição é <code>'DELETE'</code>.</li>
+<li><code>ACCOUNT-ACT-BAL-STORE</code> é <code>PIC S9(10)V99</code>.</li>
+</ul>
+<h3 id="85-recursos-e-escopo" tabindex="-1">8.5 Recursos e Escopo</h3>
+<ul>
+<li>Não há lógica de repetição (retry) para as operações DB2. Uma falha é imediatamente terminal ou reportada por código.</li>
+<li>O sortcode <code>987654</code> é fixo na compilação, sem substituição em tempo de execução.</li>
+</ul>
+<h2 id="9-exemplos-de-execuo" tabindex="-1">9. Exemplos de Execução</h2>
+<h3 id="91-excluso-bem-sucedida" tabindex="-1">9.1 Exclusão Bem-sucedida</h3>
+<p><strong>Entrada (<code>DFHCOMMAREA</code>):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DELACC-ACCNO</code></td>
+<td><code>00000042</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fluxo:</strong></p>
+<ol>
+<li><code>BNKSECCK</code> retorna <code>A</code> com <code>DFHRESP(NORMAL)</code>, e <code>SEC-OK</code> é ativado.</li>
+<li>O <code>SELECT</code> com <code>ACCOUNT_NUMBER = '00000042'</code> e <code>ACCOUNT_SORTCODE = '987654'</code> retorna SQLCODE 0.</li>
+<li>O <code>DELETE</code> retorna SQLCODE 0.</li>
+<li>Uma linha <code>PROCTRAN</code> é inserida com tipo <code>ODA</code>.</li>
+</ol>
+<p><strong>Saída:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DELACC-CUSTNO</code></td>
+<td><code>0000000123</code></td>
+</tr>
+<tr>
+<td><code>DELACC-ACC-TYPE</code></td>
+<td><code>CURRENT </code></td>
+</tr>
+<tr>
+<td><code>DELACC-ACTUAL-BAL</code></td>
+<td><code>+0000001500.00</code></td>
+</tr>
+<tr>
+<td><code>DELACC-AVAIL-BAL</code></td>
+<td><code>+0000001500.00</code></td>
+</tr>
+<tr>
+<td><code>DELACC-DEL-SUCCESS</code></td>
+<td><code>Y</code></td>
+</tr>
+<tr>
+<td><code>DELACC-DEL-FAIL-CD</code></td>
+<td><em>(espaço)</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="92-conta-no-encontrada" tabindex="-1">9.2 Conta Não Encontrada</h3>
+<p><strong>Entrada:</strong> <code>DELACC-ACCNO</code> = <code>99999999</code>.</p>
+<p>O <code>SELECT</code> retorna SQLCODE <code>+100</code>. O programa inicializa <code>OUTPUT-DATA</code> e desvia para <code>RAD999</code>. <code>DEL-ACCOUNT-DB2</code> e <code>WRITE-PROCTRAN</code> não são executados.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DELACC-DEL-SUCCESS</code></td>
+<td><code>N</code></td>
+</tr>
+<tr>
+<td><code>DELACC-DEL-FAIL-CD</code></td>
+<td><code>1</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="93-negao-de-segurana" tabindex="-1">9.3 Negação de Segurança</h3>
+<p><strong>Entrada:</strong> <code>DELACC-ACCNO</code> = <code>00000042</code>.</p>
+<p>O <code>BNKSECCK</code> retorna <code>D</code>, e <code>WS-SEC-SW</code> permanece <code>N</code>. A condição <code>IF SEC-OK</code> é falsa, então nenhuma operação DB2 é executada.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DELACC-DEL-SUCCESS</code></td>
+<td><code>N</code></td>
+</tr>
+<tr>
+<td><code>DELACC-DEL-FAIL-CD</code></td>
+<td><code>S</code></td>
+</tr>
+<tr>
+<td>Demais campos da conta</td>
+<td>Inalterados</td>
+</tr>
+</tbody>
+</table>
+<h3 id="94-resumo-dos-cenrios" tabindex="-1">9.4 Resumo dos Cenários</h3>
+<div class="mermaid">
+graph LR
+    S1[Segurança permitida + conta existe + DELETE ok + INSERT ok] --> R1[Y - sem código de falha]
+    S2[Segurança negada] --> R2[N - código S]
+    S3[Falha de segurança ou resultado inesperado] --> R3[N - código X]
+    S4[Conta inexistente] --> R4[N - código 1]
+    S5[Falha no DELETE] --> R5[N - código 3]
+    S6[Falha no SELECT] --> R6[Abend HRAC]
+    S7[Falha no INSERT PROCTRAN] --> R7[Abend HWPT]
+</div>
+                        <div class="related-pages">
+                            <p class="related-pages-title">Related Pages</p>
+                            <div class="card-grid">
+                                
+            <a href="cics-ui-programs.html" class="card">
+                <span class="card-title">CICS Online (UI) Programs</span>
+                <span class="card-description">Reference for the CICS BMS online programs that drive the terminal UI: the main menu (BNKMENU) and the Create Account screen (BNK1CAC).</span>
+            </a>
+            <a href="cics-credit-agency.html" class="card">
+                <span class="card-title">Credit Agency Integration</span>
+                <span class="card-description">Reference for the simulated asynchronous credit agency program (CRDTAGY2), including CICS channels/containers usage, random scoring, and timeout behavior.</span>
+            </a>
+            <a href="application-components.html" class="card">
+                <span class="card-title">Application Components</span>
+                <span class="card-description">Detailed breakdown of all application components, including CICS programs, DB2 tables, BMS maps, and subprograms.</span>
+            </a>
+                            </div>
+                        </div>
+                    </div>
+                    <nav class="toc-panel" aria-label="On this page">
+  <span class="toc-panel-label">On this page</span>
+  <ul class="toc-list">
+<li class="toc-level-2"><a href="#1-viso-geral">1. Visão Geral</a>
+<ul>
+<li class="toc-level-3"><a href="#11-resumo-dos-cdigos-de-resultado">1.1 Resumo dos Códigos de Resultado</a></li>
+<li class="toc-level-3"><a href="#12-abends-possveis">1.2 Abends Possíveis</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#2-arquitetura-do-sistema">2. Arquitetura do Sistema</a>
+<ul>
+<li class="toc-level-3"><a href="#21-componentes-e-dependncias">2.1 Componentes e Dependências</a></li>
+<li class="toc-level-3"><a href="#22-copybooks-utilizados">2.2 Copybooks Utilizados</a></li>
+<li class="toc-level-3"><a href="#23-servios-cics-utilizados">2.3 Serviços CICS Utilizados</a></li>
+<li class="toc-level-3"><a href="#24-opes-de-compilao-e-configurao">2.4 Opções de Compilação e Configuração</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#3-entradas-e-sadas">3. Entradas e Saídas</a>
+<ul>
+<li class="toc-level-3"><a href="#31-contrato-da-dfhcommarea-copybook-delacc">3.1 Contrato da DFHCOMMAREA (copybook DELACC)</a></li>
+<li class="toc-level-3"><a href="#32-interface-com-o-bnksecck">3.2 Interface com o BNKSECCK</a></li>
+<li class="toc-level-3"><a href="#33-mensagens-de-console-display">3.3 Mensagens de Console (DISPLAY)</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#4-lgica-de-processamento">4. Lógica de Processamento</a>
+<ul>
+<li class="toc-level-3"><a href="#41-fluxo-geral">4.1 Fluxo Geral</a></li>
+<li class="toc-level-3"><a href="#42-sequncia-de-operaes-excluso-bem-sucedida">4.2 Sequência de Operações (Exclusão Bem-sucedida)</a></li>
+<li class="toc-level-3"><a href="#43-sequncia-de-falha-na-auditoria">4.3 Sequência de Falha na Auditoria</a></li>
+<li class="toc-level-3"><a href="#44-etapas-do-processamento">4.4 Etapas do Processamento</a></li>
+<li class="toc-level-3"><a href="#45-interaes-externas">4.5 Interações Externas</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#5-modelo-de-dados">5. Modelo de Dados</a>
+<ul>
+<li class="toc-level-3"><a href="#51-relacionamento-entre-tabelas">5.1 Relacionamento entre Tabelas</a></li>
+<li class="toc-level-3"><a href="#52-mapeamento-dos-dados-gravados-em-proctran">5.2 Mapeamento dos Dados Gravados em PROCTRAN</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#6-pargrafos-e-sees-do-programa">6. Parágrafos e Seções do Programa</a>
+<ul>
+<li class="toc-level-3"><a href="#61-exemplo-controle-principal">6.1 Exemplo: Controle Principal</a></li>
+<li class="toc-level-3"><a href="#62-exemplo-avaliao-do-resultado-de-segurana">6.2 Exemplo: Avaliação do Resultado de Segurança</a></li>
+<li class="toc-level-3"><a href="#63-exemplo-excluso-com-chave-composta">6.3 Exemplo: Exclusão com Chave Composta</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#7-tratamento-de-erros">7. Tratamento de Erros</a>
+<ul>
+<li class="toc-level-3"><a href="#71-viso-geral-da-estratgia">7.1 Visão Geral da Estratégia</a></li>
+<li class="toc-level-3"><a href="#72-verificaes-de-segurana">7.2 Verificações de Segurança</a></li>
+<li class="toc-level-3"><a href="#73-erros-de-sql">7.3 Erros de SQL</a></li>
+<li class="toc-level-3"><a href="#74-infraestrutura-de-abend">7.4 Infraestrutura de Abend</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#8-restries">8. Restrições</a>
+<ul>
+<li class="toc-level-3"><a href="#81-segurana">8.1 Segurança</a></li>
+<li class="toc-level-3"><a href="#82-entrada-e-chave">8.2 Entrada e Chave</a></li>
+<li class="toc-level-3"><a href="#83-sequenciamento">8.3 Sequenciamento</a></li>
+<li class="toc-level-3"><a href="#84-formato-de-dados">8.4 Formato de Dados</a></li>
+<li class="toc-level-3"><a href="#85-recursos-e-escopo">8.5 Recursos e Escopo</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#9-exemplos-de-execuo">9. Exemplos de Execução</a>
+<ul>
+<li class="toc-level-3"><a href="#91-excluso-bem-sucedida">9.1 Exclusão Bem-sucedida</a></li>
+<li class="toc-level-3"><a href="#92-conta-no-encontrada">9.2 Conta Não Encontrada</a></li>
+<li class="toc-level-3"><a href="#93-negao-de-segurana">9.3 Negação de Segurança</a></li>
+<li class="toc-level-3"><a href="#94-resumo-dos-cenrios">9.4 Resumo dos Cenários</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+    /* toc-spy.js — highlights the active heading in the TOC panel on scroll */
+    (function () {
+      function init() {
+        var panel = document.querySelector('.toc-panel');
+        if (!panel) return;
+        var links = Array.prototype.slice.call(panel.querySelectorAll('a[href^="#"]'));
+        if (!links.length) return;
+
+        var headingIds = links.map(function (a) { return a.getAttribute('href').slice(1); });
+        var headings = headingIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+        function clearActive() {
+          panel.querySelectorAll('.toc-active').forEach(function (el) { el.classList.remove('toc-active'); });
+          panel.querySelectorAll('.toc-parent-active').forEach(function (el) { el.classList.remove('toc-parent-active'); });
+        }
+
+        function setActive(id) {
+          clearActive();
+          var link = panel.querySelector('a[href="#' + id + '"]');
+          if (!link) return;
+          link.classList.add('toc-active');
+          var li = link.closest('li');
+          if (li) {
+            var parentLi = li.parentElement && li.parentElement.closest('li');
+            if (parentLi) parentLi.classList.add('toc-parent-active');
+          }
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+            }
+          });
+        }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+    </script>
+    <script>
+    /* sidebar-toggle.js — persists open/closed state across navigation */
+    (function () {
+
+      var STORAGE_KEY = 'sb_open';
+
+      function getOpenSet() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function saveOpenSet(set) {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(set)); } catch (e) {}
+      }
+
+      function findItems(toggle) {
+        var node = toggle.nextSibling;
+        while (node) {
+          if (node.nodeType === 1 && node.classList.contains('nav-section-items'))
+            return node;
+          node = node.nextSibling;
+        }
+        return null;
+      }
+
+      function toggleKey(toggle, index) {
+        var label = (toggle.querySelector('.nav-toggle-text') || toggle).textContent.trim().replace(/\s+/g, ' ');
+        return index + ':' + label;
+      }
+
+      function openSection(toggle, items, key, set) {
+        toggle.classList.add('open');
+        items.classList.add('open');
+        if (set) set[key] = true;
+      }
+
+      function closeSection(toggle, items, key, set) {
+        toggle.classList.remove('open');
+        items.classList.remove('open');
+        if (set) set[key] = false;
+      }
+
+      function init() {
+        var sidebar = document.getElementById('wiki-sidebar');
+        var toggles = Array.prototype.slice.call(
+          document.querySelectorAll('.nav-section-toggle')
+        );
+
+        var activeIdx = -1;
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+          if (items.querySelector('.nav-link.active')) {
+            activeIdx = idx;
+          }
+        });
+
+        var savedSet = getOpenSet();
+        var openSet = savedSet || {};
+
+        if (activeIdx !== -1) {
+          openSet[toggleKey(toggles[activeIdx], activeIdx)] = true;
+        }
+
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+
+          var key = toggleKey(toggle, idx);
+          var shouldOpen = openSet[key] === true;
+
+          if (shouldOpen) {
+            toggle.classList.add('open');
+            items.classList.add('open');
+          }
+
+          toggle.addEventListener('click', function () {
+            var nowOpen = toggle.classList.contains('open');
+            if (nowOpen) {
+              closeSection(toggle, items, key, openSet);
+            } else {
+              openSection(toggle, items, key, openSet);
+            }
+            saveOpenSet(openSet);
+          });
+        });
+
+        saveOpenSet(openSet);
+
+        /* Restore sidebar scroll position after sections are expanded so the
+           scroll height is correct when we apply scrollTop. */
+        if (sidebar) {
+          try {
+            var savedScroll = sessionStorage.getItem('sb_scroll');
+            if (savedScroll !== null) { sidebar.scrollTop = parseInt(savedScroll, 10) || 0; }
+          } catch (_e) {}
+        }
+
+        window.addEventListener('pagehide', function () {
+          saveOpenSet(openSet);
+          if (sidebar) {
+            try { sessionStorage.setItem('sb_scroll', String(sidebar.scrollTop)); } catch (_e) {}
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+    </script>
+    <script>
+    /* nav-tracking.js — only stamps sessionStorage when clicking a source-file link
+       that lives inside the "Source Files" disclosure section, not from sidebar or cards. */
+    (function () {
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href.indexOf('sources/') === -1) return;
+        /* Only set referrer when the click originates from inside the Source Files
+           disclosure (.source-files-disclosure). Any other path — sidebar, cards,
+           direct navigation — must not set a referrer. */
+        if (!link.closest('.source-files-disclosure')) return;
+        try {
+          sessionStorage.setItem('wiki_referrer', JSON.stringify({
+            href: location.href,
+            title: document.title,
+            file: location.pathname.split('/').pop()
+          }));
+        } catch (_e) {}
+      });
+    })();
+    </script>
+    <footer class="wiki-footer">Made by IBM Bob Premium Package for Z</footer>
+</body>
+</html>

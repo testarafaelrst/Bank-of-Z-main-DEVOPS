@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Installation Verification - Bank of Z — IBM Z Modern Development Demo</title>
+    <title>Verification & Smoke Testing - Bank of Z — IBM Z Banking Application</title>
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/mermaid.js"></script>
     <script>
@@ -23,7 +23,7 @@
 <body>
     <header class="header">
         <div class="header-left">
-            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Modern Development Demo</a></span>
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Banking Application</a></span>
         </div>
         <div class="header-right">
         </div>
@@ -45,7 +45,7 @@
         <div class="nav-group-label">Application Documentation</div>
         <div class="nav-section">
             <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Overview</span>
+                <span class="nav-toggle-text">About Bank of Z</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -53,9 +53,25 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="about-bank-of-z.html" class="nav-link" data-page-id="about-bank-of-z">About Bank of Z</a>
-                <a href="key-capabilities.html" class="nav-link" data-page-id="key-capabilities">Key Capabilities</a>
-                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
+                <a href="about-overview.html" class="nav-link" data-page-id="about-overview">What is Bank of Z?</a>
+                <a href="about-purpose.html" class="nav-link" data-page-id="about-purpose">Purpose &amp; Use Cases</a>
+                <a href="about-capabilities.html" class="nav-link" data-page-id="about-capabilities">Key Capabilities</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle open" type="button">
+                <span class="nav-toggle-text">Getting Started</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items open">
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
+                <a href="installation-setup.html" class="nav-link" data-page-id="installation-setup">Installation &amp; Deployment</a>
+                <a href="local-tools.html" class="nav-link" data-page-id="local-tools">Local Tools Setup</a>
+                <a href="verification.html" class="nav-link active" data-page-id="verification">Verification &amp; Smoke Testing</a>
             </div>
         </div>
         <div class="nav-section">
@@ -68,58 +84,10 @@
                 </span>
             </button>
             <div class="nav-section-items">
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
                 <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
                 <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
-                <a href="build-and-deployment.html" class="nav-link" data-page-id="build-and-deployment">Build &amp; Deployment Architecture</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle open" type="button">
-                <span class="nav-toggle-text">Installation &amp; Setup</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items open">
-                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
-                <a href="local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Tools Setup</a>
-                <a href="deploying.html" class="nav-link" data-page-id="deploying">Deploying Bank of Z</a>
-                <a href="environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
-                <a href="verification.html" class="nav-link active" data-page-id="verification">Installation Verification</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Development Workflows</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflows Overview</a>
-                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
-                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
-                <a href="development-best-practices.html" class="nav-link" data-page-id="development-best-practices">Development Best Practices</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Tutorials</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="deploy-bank-of-z.html" class="nav-link" data-page-id="deploy-bank-of-z">Tutorial: Deploy Bank of Z</a>
-                <a href="cics-enhancement-scenario.html" class="nav-link" data-page-id="cics-enhancement-scenario">Tutorial: CICS Enhancement Scenario</a>
-                <a href="incremental-build.html" class="nav-link" data-page-id="incremental-build">Tutorial: Incremental Build</a>
-                <a href="debug-cics-transaction.html" class="nav-link" data-page-id="debug-cics-transaction">Tutorial: Debug a CICS Transaction</a>
+                <a href="build-deployment.html" class="nav-link" data-page-id="build-deployment">Build &amp; Deployment Pipeline</a>
             </div>
         </div>
         <div class="nav-section">
@@ -132,8 +100,41 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="cics-cobol-programs.html" class="nav-link" data-page-id="cics-cobol-programs">CICS COBOL Programs</a>
-                <a href="devops-pipeline.html" class="nav-link" data-page-id="devops-pipeline">DevOps Pipeline</a>
+                <a href="cics-ui-programs.html" class="nav-link" data-page-id="cics-ui-programs">CICS Online (UI) Programs</a>
+                <a href="cics-service-programs.html" class="nav-link" data-page-id="cics-service-programs">CICS Service &amp; Backend Programs</a>
+                <a href="cics-credit-agency.html" class="nav-link" data-page-id="cics-credit-agency">Credit Agency Integration</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Development Workflows</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflow Overview</a>
+                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
+                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
+                <a href="best-practices.html" class="nav-link" data-page-id="best-practices">Development Best Practices</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Tutorials</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="tutorial-deploy.html" class="nav-link" data-page-id="tutorial-deploy">Tutorial: Deploy Bank of Z</a>
+                <a href="tutorial-cics-enhancement.html" class="nav-link" data-page-id="tutorial-cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
+                <a href="tutorial-incremental-build.html" class="nav-link" data-page-id="tutorial-incremental-build">Tutorial: Incremental Build</a>
+                <a href="tutorial-debug.html" class="nav-link" data-page-id="tutorial-debug">Tutorial: Debug a CICS Transaction</a>
             </div>
         </div>
         <div class="nav-section">
@@ -148,37 +149,12 @@
             <div class="nav-section-items">
                 <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
                 <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
-                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
                 <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
             </div>
         </div>
         <div class="nav-divider"></div>
         <div class="nav-group-label">Program Documentation</div>
-    <div class="nav-section">
-        <button class="nav-section-toggle" type="button">
-            <span class="nav-toggle-text">docs</span>
-            <span class="nav-section-chevron">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </span>
-        </button>
-        <div class="nav-section-items">
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">about-bank-of-z</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
-            </div>
-        </div>
-        </div>
-    </div>
     <div class="nav-section">
         <button class="nav-section-toggle" type="button">
             <span class="nav-toggle-text">program</span>
@@ -229,15 +205,41 @@
                             </span>
                         </button>
                         <div class="nav-section-items">
-                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
-                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
                             <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
                         </div>
                     </div>
                     </div>
                 </div>
                 </div>
             </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
             </div>
         </div>
         </div>
@@ -249,97 +251,158 @@
                 <div class="content-layout">
                     <div class="prose">
                         
-                        <h1 id="installation-verification" tabindex="-1">Installation Verification</h1>
+                        <h1 id="1-verification--smoke-testing" tabindex="-1">1. Verification &amp; Smoke Testing</h1>
+<p>This page explains how to verify a successful Bank of Z deployment and run initial smoke tests. It covers the workstation toolchain, connectivity to z/OS, the IBM Z subsystems, the deployed application artifacts, and end-to-end application access.</p>
 <h2 id="1-overview" tabindex="-1">1. Overview</h2>
-<p>The Installation Verification process ensures that the <strong>Bank of Z</strong> environment has been correctly deployed and that all platform components, middleware services, and application resources are fully operational. This verification should be completed after every deployment before proceeding with any development or testing activities.</p>
-<p>The checklist-driven approach covers every layer of the stack — from local development tooling through to the IBM Z middleware subsystems and the Bank of Z application APIs — giving teams confidence that the environment is ready for use.</p>
-<hr>
-<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
-<p>The Bank of Z application is a multi-tier solution spanning a developer workstation, an IBM Z mainframe platform, and a set of middleware subsystems. The diagram below illustrates the high-level architecture and the relationships between its components.</p>
-<div class="mermaid">
-graph TD
-    subgraph Workstation["👩‍💻 Developer Workstation"]
-        A[Java SDK]
-        B[Git]
-        C[Zowe CLI]
-    end
-
-    subgraph zOS["🖥️ z/OS Platform (3.1+)"]
-        D[z/OS Connect EE]
-        E[CICS]
-        F[IMS TM]
-        G[IMS DB]
-        H[Db2 for z/OS]
-        I[IBM MQ]
-        J[Application Load Modules]
-    end
-
-    subgraph Client["🌐 Client / Consumer"]
-        K[Bank of Z UI]
-        L[REST API Consumers]
-    end
-
-    C -- "zosmf / zowe" --> D
-    K --> D
-    L --> D
-    D --> E
-    D --> F
-    E --> J
-    F --> J
-    J --> H
-    J --> G
-    J --> I
-</div>
-<p>The developer workstation connects to the z/OS platform via <strong>Zowe CLI</strong> and <strong>z/OSMF</strong>. All inbound API traffic is routed through <strong>z/OS Connect Enterprise Edition</strong>, which dispatches requests to either <strong>CICS</strong> or <strong>IMS TM</strong>. The application load modules running within those subsystems interact with <strong>Db2</strong>, <strong>IMS DB</strong>, and <strong>IBM MQ</strong> as required.</p>
-<hr>
-<h2 id="3-verification-checklist" tabindex="-1">3. Verification Checklist</h2>
-<p>Before executing individual verification steps, confirm that all of the following items are in scope:</p>
+<p>Complete these verification steps after deployment and before you start development work. They confirm that the following are available and working:</p>
+<ul>
+<li>The platform components.</li>
+<li>The application resources.</li>
+<li>The services.</li>
+</ul>
+<h3 id="11-purpose" tabindex="-1">1.1 Purpose</h3>
+<p>Verification confirms that:</p>
+<ul>
+<li>Development tools are installed and accessible on the workstation.</li>
+<li>The workstation can connect to the target z/OS environment.</li>
+<li>The required middleware subsystems are available.</li>
+<li>Application artifacts have been deployed successfully.</li>
+<li>Runtime resources are active.</li>
+<li>Bank of Z services and APIs are operational.</li>
+</ul>
+<h3 id="12-verification-checklist" tabindex="-1">1.2 Verification Checklist</h3>
 <table>
 <thead>
 <tr>
 <th>#</th>
-<th>Category</th>
-<th>Item</th>
+<th>Area</th>
+<th>What to confirm</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>Development Tools</td>
-<td>Java, Git, and Zowe CLI installed and accessible</td>
+<td>Development tools</td>
+<td>Java, git, and Zowe CLI are installed and accessible</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Connectivity</td>
-<td>Workstation can reach the target z/OS environment</td>
+<td>The workstation can reach the z/OS environment (z/OSMF)</td>
 </tr>
 <tr>
 <td>3</td>
-<td>Middleware</td>
-<td>All required z/OS subsystems are available</td>
+<td>Target platform</td>
+<td>z/OS and the middleware subsystems are available</td>
 </tr>
 <tr>
 <td>4</td>
-<td>Application Artifacts</td>
-<td>Load modules, Db2 plans, IMS and CICS resources deployed</td>
+<td>Application deployment</td>
+<td>Load modules, Db2 objects, IMS and CICS resources, and z/OS Connect APIs are deployed</td>
 </tr>
 <tr>
 <td>5</td>
-<td>Runtime Resources</td>
-<td>All runtime resources are active</td>
-</tr>
-<tr>
-<td>6</td>
-<td>Services &amp; APIs</td>
-<td>Bank of Z services and z/OS Connect APIs are operational</td>
+<td>Application access</td>
+<td>UI, user retrieval, account views, transactions, and APIs respond</td>
 </tr>
 </tbody>
 </table>
-<hr>
-<h2 id="4-verify-development-environment" tabindex="-1">4. Verify Development Environment</h2>
-<p>Confirm that the required development tools are installed and accessible on the workstation before attempting to connect to the target z/OS environment.</p>
-<h3 id="41-verify-java" tabindex="-1">4.1 Verify Java</h3>
-<p>Run the following command to confirm that the Java SDK is installed:</p>
+<h3 id="13-verification-flow" tabindex="-1">1.3 Verification Flow</h3>
+<div class="mermaid">
+graph TD
+    A[Start Verification] --> B[Verify Development Environment]
+    B --> C[Verify Connectivity to z/OS]
+    C --> D[Verify Target Environment]
+    D --> E[Verify Application Deployment]
+    E --> F[Verify Application Access]
+    F --> G{All checks passed?}
+    G -->|Yes| H[Proceed to Tutorials]
+    G -->|No| I[Resolve issues / Contact system administrator]
+    I --> B
+</div>
+<p>Run the checks in this order. Each stage depends on the one before it. For example, you can’t verify deployed resources if the workstation can’t reach z/OS.</p>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<p>Bank of Z runs on IBM Z. It uses several middleware subsystems, and a developer workstation reaches them through Zowe CLI and z/OSMF.</p>
+<h3 id="21-components-under-verification" tabindex="-1">2.1 Components Under Verification</h3>
+<div class="mermaid">
+graph TD
+    subgraph Workstation
+        J[Java]
+        G[git]
+        Z[Zowe CLI]
+    end
+
+    subgraph zOS[z/OS 3.1 or later]
+        ZOSMF[z/OSMF]
+        CICS[CICS]
+        IMSTM[IMS TM]
+        IMSDB[IMS DB]
+        DB2[Db2 for z/OS]
+        MQ[IBM MQ]
+        ZCEE[z/OS Connect EE]
+    end
+
+    Z --> ZOSMF
+    ZOSMF --> CICS
+    ZOSMF --> IMSTM
+    ZOSMF --> DB2
+    ZCEE --> CICS
+    ZCEE --> IMSTM
+    IMSTM --> IMSDB
+    CICS --> DB2
+    CICS --> MQ
+</div>
+<p>The diagram shows the following:</p>
+<ul>
+<li>The workstation tools (Java, git, Zowe CLI) are the developer entry point.</li>
+<li>Zowe CLI communicates with the z/OS environment through z/OSMF.</li>
+<li>The target platform consists of CICS, IMS TM, IMS DB, Db2 for z/OS, IBM MQ, and z/OS Connect Enterprise Edition. These run on z/OS 3.1 or later.</li>
+<li>Bank of Z services and APIs are exposed through z/OS Connect and backed by these subsystems.</li>
+</ul>
+<p>The links between subsystems are shown for orientation. Your deployment may wire them differently.</p>
+<h3 id="22-platform-components-reference" tabindex="-1">2.2 Platform Components Reference</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role in verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>z/OS 3.1 or later</td>
+<td>Base operating system for the deployment</td>
+</tr>
+<tr>
+<td>CICS</td>
+<td>Transaction processing; CICS resources must be active</td>
+</tr>
+<tr>
+<td>IMS TM</td>
+<td>Transaction manager; IMS application resources must be installed</td>
+</tr>
+<tr>
+<td>IMS DB</td>
+<td>Hierarchical database support for the IMS application</td>
+</tr>
+<tr>
+<td>Db2 for z/OS</td>
+<td>Relational data; tables and plans must exist</td>
+</tr>
+<tr>
+<td>z/OS Connect EE</td>
+<td>Hosts the deployed API artifacts</td>
+</tr>
+<tr>
+<td>IBM MQ</td>
+<td>Messaging middleware that must be available</td>
+</tr>
+</tbody>
+</table>
+<p>If any required subsystem is unavailable, contact your system administrator before you continue.</p>
+<h2 id="3-verifying-the-development-environment" tabindex="-1">3. Verifying the Development Environment</h2>
+<p>Confirm that the required development tools are installed and accessible from your workstation.</p>
+<h3 id="31-verify-java" tabindex="-1">3.1 Verify Java</h3>
 <div class="code-block">
   <div class="code-block-header">
     <span class="code-block-lang">BASH</span>
@@ -347,9 +410,7 @@ graph TD
   </div>
   <pre><code class="language-bash">java --version</code></pre>
 </div>
-<p>A valid version string (for example, <code>openjdk 17.0.x</code>) confirms a working Java installation.</p>
-<h3 id="42-verify-git" tabindex="-1">4.2 Verify Git</h3>
-<p>Run the following command to confirm that Git is installed:</p>
+<h3 id="32-verify-git" tabindex="-1">3.2 Verify git</h3>
 <div class="code-block">
   <div class="code-block-header">
     <span class="code-block-lang">BASH</span>
@@ -357,8 +418,7 @@ graph TD
   </div>
   <pre><code class="language-bash">git --version</code></pre>
 </div>
-<h3 id="43-verify-zowe-cli" tabindex="-1">4.3 Verify Zowe CLI</h3>
-<p>Run the following command to confirm that the Zowe CLI is installed:</p>
+<h3 id="33-verify-zowe-cli" tabindex="-1">3.3 Verify Zowe CLI</h3>
 <div class="code-block">
   <div class="code-block-header">
     <span class="code-block-lang">BASH</span>
@@ -366,8 +426,8 @@ graph TD
   </div>
   <pre><code class="language-bash">zowe --version</code></pre>
 </div>
-<h3 id="44-verify-connectivity-to-zos" tabindex="-1">4.4 Verify Connectivity to z/OS</h3>
-<p>Run the following command to verify that the workstation can communicate with the target z/OS environment via z/OSMF:</p>
+<p>Each command should print a version number. If a command isn’t found, install the tool or fix your <code>PATH</code> before you continue.</p>
+<h3 id="34-verify-connectivity" tabindex="-1">3.4 Verify Connectivity</h3>
 <div class="code-block">
   <div class="code-block-header">
     <span class="code-block-lang">BASH</span>
@@ -375,167 +435,180 @@ graph TD
   </div>
   <pre><code class="language-bash">zowe zosmf check status</code></pre>
 </div>
-<p>A successful response confirms that the workstation can communicate with the target z/OS environment. If this command fails, review your Zowe CLI profile configuration and network access before proceeding.</p>
-<hr>
-<h2 id="5-verify-target-environment" tabindex="-1">5. Verify Target Environment</h2>
-<p>Confirm that the required IBM Z platform components and middleware subsystems are available.</p>
-<p>The following subsystems must be active on the target z/OS system:</p>
+<p>A successful response confirms that the workstation can communicate with the target z/OS environment.</p>
+<div class="mermaid">
+sequenceDiagram
+    participant Dev as Developer
+    participant CLI as Zowe CLI
+    participant ZOSMF as z/OSMF on z/OS
+    Dev->>CLI: zowe zosmf check status
+    CLI->>ZOSMF: Status request
+    ZOSMF-->>CLI: Status response
+    CLI-->>Dev: Connection confirmed
+</div>
+<h2 id="4-verifying-the-target-environment" tabindex="-1">4. Verifying the Target Environment</h2>
+<p>Confirm that the required IBM Z platform components are available:</p>
+<ul>
+<li>z/OS 3.1 or later</li>
+<li>CICS</li>
+<li>IMS Transaction Manager (IMS TM)</li>
+<li>IMS DB</li>
+<li>Db2 for z/OS</li>
+<li>z/OS Connect Enterprise Edition</li>
+<li>IBM MQ</li>
+</ul>
+<p>If any of these is unavailable, contact your system administrator before you continue.</p>
+<h2 id="5-verifying-application-deployment" tabindex="-1">5. Verifying Application Deployment</h2>
+<p>Confirm that the Bank of Z application resources were deployed successfully.</p>
+<h3 id="51-deployment-checklist" tabindex="-1">5.1 Deployment Checklist</h3>
 <table>
 <thead>
 <tr>
-<th>Subsystem</th>
-<th>Minimum Version / Notes</th>
+<th>Resource category</th>
+<th>Verification item</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>z/OS</td>
-<td>3.1 or later</td>
+<td>Load modules</td>
+<td>Application load modules are available</td>
+</tr>
+<tr>
+<td>Db2</td>
+<td>Tables and plans have been created</td>
+</tr>
+<tr>
+<td>IMS</td>
+<td>Application resources are installed</td>
 </tr>
 <tr>
 <td>CICS</td>
-<td>Active and accepting transactions</td>
+<td>Resources are active</td>
 </tr>
 <tr>
-<td>IMS Transaction Manager (IMS TM)</td>
-<td>Active</td>
+<td>z/OS Connect</td>
+<td>API artifacts have been deployed</td>
 </tr>
 <tr>
-<td>IMS DB</td>
-<td>Active</td>
-</tr>
-<tr>
-<td>Db2 for z/OS</td>
-<td>Active and accessible</td>
-</tr>
-<tr>
-<td>z/OS Connect Enterprise Edition</td>
-<td>Deployed and started</td>
-</tr>
-<tr>
-<td>IBM MQ</td>
-<td>Active and accessible</td>
+<td>Configuration</td>
+<td>Required configuration resources are available</td>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>⚠️ If any required subsystem is unavailable, contact your system administrator before proceeding with application deployment or verification.</p>
-</blockquote>
-<hr>
-<h2 id="6-verify-application-deployment" tabindex="-1">6. Verify Application Deployment</h2>
-<p>Confirm that all Bank of Z application artifacts have been deployed successfully to the target environment.</p>
+<h3 id="52-deployment-artifact-relationships" tabindex="-1">5.2 Deployment Artifact Relationships</h3>
 <div class="mermaid">
 graph LR
-    subgraph Deployment["Application Deployment Artifacts"]
-        A[Load Modules] --> B{Deployment Check}
-        C[Db2 Tables & Plans] --> B
-        D[IMS App Resources] --> B
-        E[CICS Resources] --> B
-        F[z/OS Connect API Artifacts] --> B
-        G[Configuration Resources] --> B
-    end
-    B -- "All Present" --> H[✅ Deployment Verified]
-    B -- "Missing Items" --> I[❌ Contact System Administrator]
+    LM[Application Load Modules] --> CICSR[CICS Resources]
+    LM --> IMSR[IMS Application Resources]
+    DB2T[Db2 Tables and Plans] --> LM
+    CFG[Configuration Resources] --> LM
+    CICSR --> API[z/OS Connect API Artifacts]
+    IMSR --> API
+    API --> APP[Bank of Z Application]
 </div>
-<p>Verify that each of the following application resources has been deployed successfully:</p>
-<ul>
-<li><strong>Application load modules</strong> — binaries are available in the designated load library</li>
-<li><strong>Db2 tables and plans</strong> — database objects and application plans have been created and bound</li>
-<li><strong>IMS application resources</strong> — program and transaction definitions are installed</li>
-<li><strong>CICS resources</strong> — program, transaction, and file definitions are installed and enabled</li>
-<li><strong>z/OS Connect API artifacts</strong> — API definitions and service provider configurations are deployed</li>
-<li><strong>Required configuration resources</strong> — all parameter, properties, and configuration data sets are available</li>
-</ul>
-<hr>
-<h2 id="7-verify-application-access" tabindex="-1">7. Verify Application Access</h2>
-<p>Confirm that the deployed application can process end-to-end requests successfully. The sequence diagram below illustrates the flow of a typical validation activity.</p>
-<div class="mermaid">
-sequenceDiagram
-    participant Dev as Developer / Tester
-    participant UI as Bank of Z UI
-    participant API as z/OS Connect EE
-    participant CICS as CICS / IMS TM
-    participant DB as Db2 / IMS DB
-
-    Dev->>UI: Open Bank of Z user interface
-    UI->>API: REST API request
-    API->>CICS: Dispatch to application program
-    CICS->>DB: Query / update data
-    DB-->>CICS: Return data
-    CICS-->>API: Application response
-    API-->>UI: JSON response
-    UI-->>Dev: Display result
-</div>
-<p>Typical validation activities include:</p>
-<ol>
-<li><strong>Access the Bank of Z user interface</strong> — confirm the UI loads without errors</li>
-<li><strong>Retrieve user information</strong> — submit a request to fetch a user profile and verify the response</li>
-<li><strong>View account details</strong> — query one or more accounts and confirm data is returned</li>
-<li><strong>Execute account transactions</strong> — perform a debit or credit operation and verify it completes successfully</li>
-<li><strong>Invoke deployed z/OS Connect APIs</strong> — call the REST endpoints directly and confirm valid responses</li>
-</ol>
-<p>A successful end-to-end run confirms that all deployed components are communicating correctly across every tier of the stack.</p>
-<hr>
-<h2 id="8-verification-results" tabindex="-1">8. Verification Results</h2>
-<p>A fully verified Bank of Z installation should provide all of the following:</p>
+<p>The load modules depend on the Db2 objects and configuration resources. The CICS and IMS resources run those load modules. The z/OS Connect API artifacts expose the services to consumers. A failure in any lower layer shows up as a failure in the layers above it.</p>
+<h2 id="6-verifying-application-access-smoke-tests" tabindex="-1">6. Verifying Application Access (Smoke Tests)</h2>
+<p>These smoke tests confirm that the application can process requests end to end.</p>
+<h3 id="61-smoke-test-activities" tabindex="-1">6.1 Smoke Test Activities</h3>
 <table>
 <thead>
 <tr>
-<th>✅ Expected Outcome</th>
-<th>Description</th>
+<th>Step</th>
+<th>Activity</th>
+<th>Expected outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Configured development environment</td>
-<td>Java, Git, and Zowe CLI are operational on the workstation</td>
+<td>1</td>
+<td>Access the Bank of Z user interface</td>
+<td>The UI loads and responds</td>
 </tr>
 <tr>
-<td>Access to the target z/OS platform</td>
-<td>Zowe CLI connectivity to z/OSMF confirmed</td>
+<td>2</td>
+<td>Retrieve user information</td>
+<td>User data is returned</td>
 </tr>
 <tr>
-<td>Deployed application artifacts</td>
-<td>Load modules, Db2 plans, CICS, and IMS resources are present</td>
+<td>3</td>
+<td>View account details</td>
+<td>Account data is displayed</td>
 </tr>
 <tr>
-<td>Available middleware resources</td>
-<td>All subsystems (CICS, IMS, Db2, MQ, z/OS Connect) are active</td>
+<td>4</td>
+<td>Execute account transactions</td>
+<td>Transactions complete successfully</td>
 </tr>
 <tr>
-<td>Operational APIs and services</td>
-<td>z/OS Connect REST APIs return valid responses</td>
-</tr>
-<tr>
-<td>Functioning Bank of Z application</td>
-<td>End-to-end transactions process successfully</td>
+<td>5</td>
+<td>Invoke deployed z/OS Connect APIs</td>
+<td>APIs return valid responses</td>
 </tr>
 </tbody>
 </table>
-<hr>
-<h2 id="9-next-steps" tabindex="-1">9. Next Steps</h2>
-<p>After verification is complete, continue to the <strong>Tutorials</strong> section to learn how to build, deploy, and enhance Bank of Z application components. The tutorials cover topics such as:</p>
+<h3 id="62-smoke-test-sequence" tabindex="-1">6.2 Smoke Test Sequence</h3>
+<div class="mermaid">
+sequenceDiagram
+    actor Tester
+    participant UI as Bank of Z UI
+    participant API as z/OS Connect APIs
+    participant MW as CICS / IMS
+    participant DB as Db2 / IMS DB
+    Tester->>UI: Open application
+    UI-->>Tester: UI displayed
+    Tester->>UI: Retrieve user information
+    UI->>API: User request
+    API->>MW: Invoke transaction
+    MW->>DB: Read data
+    DB-->>MW: User data
+    MW-->>API: Response
+    API-->>UI: User details
+    UI-->>Tester: Display user information
+    Tester->>UI: View account details and run a transaction
+    UI->>API: Account request
+    API->>MW: Process transaction
+    MW->>DB: Read / update data
+    DB-->>MW: Result
+    MW-->>API: Response
+    API-->>UI: Account result
+    UI-->>Tester: Display result
+</div>
+<p>A successful run confirms that the deployed components are communicating correctly.</p>
+<h2 id="7-verification-results" tabindex="-1">7. Verification Results</h2>
+<p>A successful installation provides:</p>
 <ul>
-<li>Building and compiling application programs</li>
-<li>Deploying updated artifacts to the z/OS environment</li>
-<li>Extending Bank of Z functionality with new transactions and APIs</li>
+<li>A configured development environment</li>
+<li>Access to the target z/OS platform</li>
+<li>Deployed application artifacts</li>
+<li>Available middleware resources</li>
+<li>Operational APIs and services</li>
+<li>A functioning Bank of Z application environment</li>
 </ul>
+<h3 id="71-quick-command-summary" tabindex="-1">7.1 Quick Command Summary</h3>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">java --version
+git --version
+zowe --version
+zowe zosmf check status</code></pre>
+</div>
+<h2 id="8-next-steps" tabindex="-1">8. Next Steps</h2>
+<p>After verification is complete, continue to the <a href="../tutorials/">Tutorials</a> section. It shows how to build, deploy, and enhance Bank of Z application components.</p>
 
                         <div class="related-pages">
                             <p class="related-pages-title">Related Pages</p>
                             <div class="card-grid">
                                 
-            <a href="deploying.html" class="card">
-                <span class="card-title">Deploying Bank of Z</span>
-                <span class="card-description">All available deployment methods — direct deployment, Zowe CLI-based deployment, and GRUB-based deployment — with guidance on choosing the right approach.</span>
+            <a href="installation-setup.html" class="card">
+                <span class="card-title">Installation &amp; Deployment</span>
+                <span class="card-description">Step-by-step instructions for deploying Bank of Z, including direct, Zowe CLI, and GRUB deployment methods.</span>
             </a>
-            <a href="environment-configuration.html" class="card">
-                <span class="card-title">Environment Configuration</span>
-                <span class="card-description">Configuration parameters, environment variables, and customisation options required to adapt Bank of Z to a specific z/OS environment.</span>
-            </a>
-            <a href="debug-cics-transaction.html" class="card">
-                <span class="card-title">Tutorial: Debug a CICS Transaction</span>
-                <span class="card-description">Walkthrough for debugging a failing CICS transaction in Bank of Z, including abend analysis and use of debugging tools.</span>
+            <a href="tutorial-deploy.html" class="card">
+                <span class="card-title">Tutorial: Deploy Bank of Z</span>
+                <span class="card-description">Hands-on walkthrough for deploying the full Bank of Z application to an IBM Z environment.</span>
             </a>
                             </div>
                         </div>
@@ -543,22 +616,46 @@ sequenceDiagram
                     <nav class="toc-panel" aria-label="On this page">
   <span class="toc-panel-label">On this page</span>
   <ul class="toc-list">
-<li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
-<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a></li>
-<li class="toc-level-2"><a href="#3-verification-checklist">3. Verification Checklist</a></li>
-<li class="toc-level-2"><a href="#4-verify-development-environment">4. Verify Development Environment</a>
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a>
 <ul>
-<li class="toc-level-3"><a href="#41-verify-java">4.1 Verify Java</a></li>
-<li class="toc-level-3"><a href="#42-verify-git">4.2 Verify Git</a></li>
-<li class="toc-level-3"><a href="#43-verify-zowe-cli">4.3 Verify Zowe CLI</a></li>
-<li class="toc-level-3"><a href="#44-verify-connectivity-to-zos">4.4 Verify Connectivity to z/OS</a></li>
+<li class="toc-level-3"><a href="#11-purpose">1.1 Purpose</a></li>
+<li class="toc-level-3"><a href="#12-verification-checklist">1.2 Verification Checklist</a></li>
+<li class="toc-level-3"><a href="#13-verification-flow">1.3 Verification Flow</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#5-verify-target-environment">5. Verify Target Environment</a></li>
-<li class="toc-level-2"><a href="#6-verify-application-deployment">6. Verify Application Deployment</a></li>
-<li class="toc-level-2"><a href="#7-verify-application-access">7. Verify Application Access</a></li>
-<li class="toc-level-2"><a href="#8-verification-results">8. Verification Results</a></li>
-<li class="toc-level-2"><a href="#9-next-steps">9. Next Steps</a></li>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
+<ul>
+<li class="toc-level-3"><a href="#21-components-under-verification">2.1 Components Under Verification</a></li>
+<li class="toc-level-3"><a href="#22-platform-components-reference">2.2 Platform Components Reference</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#3-verifying-the-development-environment">3. Verifying the Development Environment</a>
+<ul>
+<li class="toc-level-3"><a href="#31-verify-java">3.1 Verify Java</a></li>
+<li class="toc-level-3"><a href="#32-verify-git">3.2 Verify git</a></li>
+<li class="toc-level-3"><a href="#33-verify-zowe-cli">3.3 Verify Zowe CLI</a></li>
+<li class="toc-level-3"><a href="#34-verify-connectivity">3.4 Verify Connectivity</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#4-verifying-the-target-environment">4. Verifying the Target Environment</a></li>
+<li class="toc-level-2"><a href="#5-verifying-application-deployment">5. Verifying Application Deployment</a>
+<ul>
+<li class="toc-level-3"><a href="#51-deployment-checklist">5.1 Deployment Checklist</a></li>
+<li class="toc-level-3"><a href="#52-deployment-artifact-relationships">5.2 Deployment Artifact Relationships</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#6-verifying-application-access-smoke-tests">6. Verifying Application Access (Smoke Tests)</a>
+<ul>
+<li class="toc-level-3"><a href="#61-smoke-test-activities">6.1 Smoke Test Activities</a></li>
+<li class="toc-level-3"><a href="#62-smoke-test-sequence">6.2 Smoke Test Sequence</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#7-verification-results">7. Verification Results</a>
+<ul>
+<li class="toc-level-3"><a href="#71-quick-command-summary">7.1 Quick Command Summary</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#8-next-steps">8. Next Steps</a></li>
 </ul>
 
 </nav>

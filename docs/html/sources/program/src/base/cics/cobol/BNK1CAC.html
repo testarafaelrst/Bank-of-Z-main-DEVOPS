@@ -1,0 +1,1906 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BNK1CAC</title>
+    <link rel="stylesheet" href="../../../../../../assets/style.css">
+    <script src="../../../../../../assets/mermaid.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            flowchart: { useMaxWidth: true }
+        });
+    </script>
+
+    <!-- Prism.js for syntax highlighting (bundled — no CDN required) -->
+    <link rel="stylesheet" href="../../../../../../assets/prism-tomorrow.css">
+    <script src="../../../../../../assets/prism-core.js"></script>
+    <script src="../../../../../../assets/prism-languages.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="header-app-name"><a href="../../../../../../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Banking Application</a></span>
+        </div>
+        <div class="header-right">
+        </div>
+    </header>
+    <div class="shell">
+        <aside class="sidebar" id="wiki-sidebar">
+            <nav>
+                
+        <div class="nav-home-wrap">
+            <a href="../../../../../../../index.html" class="nav-home">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6.5L8 2l6 4.5V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6.5z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M6 15V9h4v6" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Application Documentation</div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">About Bank of Z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../../../../../../pages/about-overview.html" class="nav-link" data-page-id="about-overview">What is Bank of Z?</a>
+                <a href="../../../../../../pages/about-purpose.html" class="nav-link" data-page-id="about-purpose">Purpose &amp; Use Cases</a>
+                <a href="../../../../../../pages/about-capabilities.html" class="nav-link" data-page-id="about-capabilities">Key Capabilities</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Getting Started</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../../../../../../pages/prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
+                <a href="../../../../../../pages/installation-setup.html" class="nav-link" data-page-id="installation-setup">Installation &amp; Deployment</a>
+                <a href="../../../../../../pages/local-tools.html" class="nav-link" data-page-id="local-tools">Local Tools Setup</a>
+                <a href="../../../../../../pages/verification.html" class="nav-link" data-page-id="verification">Verification &amp; Smoke Testing</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Architecture</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../../../../../../pages/architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
+                <a href="../../../../../../pages/application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
+                <a href="../../../../../../pages/application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
+                <a href="../../../../../../pages/build-deployment.html" class="nav-link" data-page-id="build-deployment">Build &amp; Deployment Pipeline</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Program Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../../../../../../pages/cics-ui-programs.html" class="nav-link" data-page-id="cics-ui-programs">CICS Online (UI) Programs</a>
+                <a href="../../../../../../pages/cics-service-programs.html" class="nav-link" data-page-id="cics-service-programs">CICS Service &amp; Backend Programs</a>
+                <a href="../../../../../../pages/cics-credit-agency.html" class="nav-link" data-page-id="cics-credit-agency">Credit Agency Integration</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Development Workflows</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../../../../../../pages/workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflow Overview</a>
+                <a href="../../../../../../pages/zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
+                <a href="../../../../../../pages/grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
+                <a href="../../../../../../pages/best-practices.html" class="nav-link" data-page-id="best-practices">Development Best Practices</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Tutorials</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../../../../../../pages/tutorial-deploy.html" class="nav-link" data-page-id="tutorial-deploy">Tutorial: Deploy Bank of Z</a>
+                <a href="../../../../../../pages/tutorial-cics-enhancement.html" class="nav-link" data-page-id="tutorial-cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
+                <a href="../../../../../../pages/tutorial-incremental-build.html" class="nav-link" data-page-id="tutorial-incremental-build">Tutorial: Incremental Build</a>
+                <a href="../../../../../../pages/tutorial-debug.html" class="nav-link" data-page-id="tutorial-debug">Tutorial: Debug a CICS Transaction</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../../../../../../pages/configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
+                <a href="../../../../../../pages/commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="../../../../../../pages/glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+                <a href="../../../../../../pages/repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
+            </div>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Program Documentation</div>
+    <div class="nav-section">
+        <button class="nav-section-toggle open" type="button">
+            <span class="nav-toggle-text">program</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items open">
+        <div class="nav-section">
+            <button class="nav-section-toggle open" type="button">
+                <span class="nav-toggle-text">src</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items open">
+            <div class="nav-section">
+                <button class="nav-section-toggle open" type="button">
+                    <span class="nav-toggle-text">base</span>
+                    <span class="nav-section-chevron">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+                <div class="nav-section-items open">
+                <div class="nav-section">
+                    <button class="nav-section-toggle open" type="button">
+                        <span class="nav-toggle-text">cics</span>
+                        <span class="nav-section-chevron">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="nav-section-items open">
+                    <div class="nav-section">
+                        <button class="nav-section-toggle open" type="button">
+                            <span class="nav-toggle-text">cobol</span>
+                            <span class="nav-section-chevron">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="nav-section-items open">
+                            <a href="../../../../../../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link active">BNK1CAC</a>
+                            <a href="../../../../../../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../../../../../../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="../../../../../../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../../../../../../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
+            </div>
+        </div>
+        </div>
+    </div>
+            </nav>
+        </aside>
+        <main class="main">
+            <div class="prog-container">
+                <div id="wiki-breadcrumb"></div>
+                <div class="content-layout">
+                    <article class="prose">
+                        <h2 id="1-purpose" tabindex="-1">1. Purpose</h2>
+<p>BNK1CAC é um programa online CICS da tela “Criar Conta” do banco. Ele é pseudoconversacional e é executado na transação OCAC. Um operador do banco o utiliza para abrir uma nova conta para um cliente existente.</p>
+<p>O operador informa um número de cliente, um tipo de conta (ISA, CURRENT, LOAN, SAVING ou MORTGAGE), uma taxa de juros e um limite de cheque especial opcional. O programa valida cada campo:</p>
+<ul>
+<li>O número do cliente deve ser numérico.</li>
+<li>O tipo de conta deve ser um dos tipos aceitos. Maiúsculas e minúsculas são aceitas, e o valor é normalizado.</li>
+<li>A taxa de juros deve ser numérica. Ela deve ser maior ou igual a zero e no máximo 9999.99, com no máximo duas casas decimais.</li>
+<li>O limite de cheque especial deve ser um número inteiro não negativo. Se for deixado em branco, o padrão é zero.</li>
+</ul>
+<p>Se a entrada for válida, o programa faz um link para o subprograma CREACC, que cria o registro da conta.</p>
+<ul>
+<li><strong>Sucesso:</strong> a tela exibe os detalhes da nova conta: código de agência (sort code), número da conta, data de abertura, datas de extrato e saldos disponível e atual.</li>
+<li><strong>Falha:</strong> o programa converte o código de falha retornado por CREACC em uma mensagem específica para o usuário. As causas de falha incluem cliente não encontrado, dados do cliente inacessíveis, falhas na criação do registro da conta, tipo de conta não suportado, falta de autorização e verificação de segurança indisponível.</li>
+</ul>
+<p>O programa também trata as teclas do terminal:</p>
+<ul>
+<li><strong>Primeira entrada:</strong> exibe uma tela em branco.</li>
+<li><strong>Enter:</strong> processa a entrada.</li>
+<li><strong>PF3:</strong> retorna ao menu principal (transação OMEN).</li>
+<li><strong>PF12:</strong> encerra a sessão.</li>
+<li><strong>CLEAR:</strong> limpa a tela.</li>
+<li><strong>Qualquer outra tecla:</strong> exibe um aviso de tecla inválida.</li>
+</ul>
+<p>Se uma chamada CICS falhar, o programa registra os detalhes de diagnóstico e faz um link para o tratador de abend comum (ABNDPROC) antes de finalizar a tarefa com abend.</p>
+<h2 id="2-inputs" tabindex="-1">2. Inputs</h2>
+<h3 id="21-entradas-de-terminal-e-tela-mapa-bms-bnk1ca-no-mapset-bnk1cam" tabindex="-1">2.1 Entradas de terminal e tela (mapa BMS BNK1CA no mapset BNK1CAM)</h3>
+<ul>
+<li>Dados recebidos com <code>EXEC CICS RECEIVE MAP</code> em BNK1CAI. O programa valida estes campos antes de utilizá-los.
+<ul>
+<li>CUSTNOI (com comprimento CUSTNOL)
+<ul>
+<li>O número do cliente digitado pelo usuário.</li>
+<li>Deve estar presente, ser numérico e ter 10 dígitos. Ele identifica o cliente que será o titular da nova conta.</li>
+<li>É repassado como SUBPGM-CUSTNO.</li>
+</ul>
+</li>
+<li>ACCTYPI (com comprimento ACCTYPL)
+<ul>
+<li>O tipo de conta solicitado.</li>
+<li>Deve ser ISA, CURRENT, LOAN, SAVING ou MORTGAGE, em maiúsculas ou minúsculas.</li>
+<li>É normalizado para um valor de 8 caracteres e repassado como SUBPGM-ACC-TYPE.</li>
+</ul>
+</li>
+<li>INTRTI (com comprimento INTRTL)
+<ul>
+<li>A taxa de juros, digitada como texto livre.</li>
+<li>Deve ser numérica, conter no máximo um ponto decimal e no máximo duas casas decimais, e não ser menor que 0 nem maior que 9999.99.</li>
+<li>É convertida por meio de INTRTI-COMP-1 e repassada como SUBPGM-INT-RT.</li>
+</ul>
+</li>
+<li>OVERDRI (com comprimento OVERDRL)
+<ul>
+<li>O limite de cheque especial, digitado como texto.</li>
+<li>Deve ser um número inteiro positivo. Se estiver em branco, o valor padrão é zero.</li>
+<li>É repassado como SUBPGM-OVERDR-LIM.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Identificador de atenção (EIBAID) do terminal, que seleciona o fluxo de processamento:
+<ul>
+<li>ENTER processa o mapa.</li>
+<li>PF3 retorna para a transação de menu principal OMEN.</li>
+<li>PF12 envia uma mensagem de encerramento e finaliza a sessão.</li>
+<li>CLEAR limpa a tela e retorna.</li>
+<li>PA1, PA2 e PA3 são ignorados.</li>
+<li>Qualquer outra tecla envia uma mensagem de “Invalid key pressed”.</li>
+</ul>
+</li>
+</ul>
+<h3 id="22-entradas-de-invocao-do-programa-cics" tabindex="-1">2.2 Entradas de invocação do programa (CICS)</h3>
+<ul>
+<li>DFHCOMMAREA (linkage section), transmitida a partir da iteração pseudo-conversacional anterior.
+<ul>
+<li>COMM-CUSTNO, COMM-ACCTYPE, COMM-INTRT e COMM-OVERDR contêm o número do cliente, o tipo de conta, a taxa de juros e o limite de cheque especial da interação anterior.</li>
+<li>O programa não lê esses campos diretamente. Ele apenas testa se uma commarea existe.</li>
+</ul>
+</li>
+<li>EIBCALEN (EXEC interface block) informa ao programa se esta é a primeira entrada.
+<ul>
+<li>Se for zero, o programa envia um mapa vazio e inicializa WS-COMM-AREA.</li>
+<li>Se não for zero, o programa processa a entrada do usuário.</li>
+</ul>
+</li>
+<li>Outros campos EIB (EIBRESP, EIBRESP2, EIBTASKN, EIBTRNID) são lidos somente quando as informações de abend são construídas após uma falha do CICS.</li>
+</ul>
+<h3 id="23-dados-retornados-por-programas-chamados" tabindex="-1">2.3 Dados retornados por programas chamados</h3>
+<ul>
+<li>Resultados da criação de conta a partir do LINK para CREACC, retornados na commarea SUBPGM-PARMS.
+<ul>
+<li>SUBPGM-SUCCESS é o indicador de sucesso. ‘N’ significa falha.</li>
+<li>SUBPGM-FAIL-CODE é o código de motivo da falha. Ele seleciona a mensagem exibida ao usuário.</li>
+<li>SUBPGM-SORTCODE e SUBPGM-NUMBER são o sort code e o número da nova conta.</li>
+<li>SUBPGM-OPENED, SUBPGM-NEXT-STMT-DT e SUBPGM-LAST-STMT-DT são as datas de abertura, do próximo extrato e do último extrato, no formato DDMMYYYY.</li>
+<li>SUBPGM-AVAIL-BAL e SUBPGM-ACT-BAL são os saldos disponível e real.</li>
+</ul>
+</li>
+</ul>
+<h3 id="24-informaes-do-sistema-cics" tabindex="-1">2.4 Informações do sistema CICS</h3>
+<ul>
+<li>APPLID e o nome do programa atual, obtidos com <code>EXEC CICS ASSIGN</code>.</li>
+<li>A data e hora atuais, obtidas em POPULATE-TIME-DATE. Este é o relógio do sistema, lido quando o registro de abend é construído.</li>
+<li>Ambos são usados apenas para construir o registro de abend transmitido para ABNDPROC após uma falha do CICS.</li>
+</ul>
+<h2 id="3-outputs" tabindex="-1">3. Outputs</h2>
+<ul>
+<li><strong>Saída de tela do terminal (mapa BMS <code>BNK1CA</code>, mapset <code>BNK1CAM</code>, via <code>SEND MAP</code> a partir de <code>BNK1CAO</code>)</strong>
+<ul>
+<li>O mapa é enviado em três modos:
+<ul>
+<li>ERASE com o cursor posicionado, na primeira entrada.</li>
+<li>DATAONLY, definido, mas não alcançado no fluxo normal.</li>
+<li>DATAONLY com ALARM, depois que Enter é processado ou quando uma tecla inválida é pressionada.</li>
+</ul>
+</li>
+<li>Linha de mensagem
+<ul>
+<li><code>MESSAGEO</code> é a principal saída voltada ao usuário. Ela contém uma destas opções:
+<ul>
+<li>Em branco na primeira entrada.</li>
+<li>“Invalid key pressed.”</li>
+<li>Erros de validação:
+<ul>
+<li>“Please enter a 10 digit Customer Number”</li>
+<li>“Please enter a numeric Customer number”</li>
+<li>“Account Type should be ISA,CURRENT,LOAN,SAVING or MORTGAGE”</li>
+<li>“Please supply a numeric interest rate”</li>
+<li>“Use one decimal point for interest rate only”</li>
+<li>“Only up to two decimal places are supported”</li>
+<li>“Please supply a zero or positive interest rate”</li>
+<li>“Please supply an interest rate less than 9999.99%”</li>
+<li>“Overdraft Limit must be numeric positive int”</li>
+<li>“The Overdraft Limit must be numeric”</li>
+<li>“Missing expected data.”</li>
+</ul>
+</li>
+<li>Mensagens de falha escolhidas por <code>SUBPGM-FAIL-CODE</code>:
+<ul>
+<li>‘1’: o cliente não existe.</li>
+<li>‘2’: não é possível acessar os dados do cliente.</li>
+<li>‘3’ a ‘9’: falhas na criação do registro da conta (ENQ, incremento, restauração, WRITE, INSERT, excesso de contas, impossibilidade de contar as contas).</li>
+<li>‘A’: tipo de conta não suportado.</li>
+<li>‘S’: não autorizado.</li>
+<li>‘X’: verificação de segurança indisponível.</li>
+<li>Qualquer outro código: “The account was not created.”</li>
+</ul>
+</li>
+<li>Sucesso: “The Account has been successfully created”.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Campos de entrada ecoados (sempre preenchidos depois que <code>CRE-ACC-DATA</code> é executado)
+<ul>
+<li><code>CUSTNOO</code> vem de <code>SUBPGM-CUSTNO</code>.</li>
+<li><code>ACCTYPO</code> vem de <code>SUBPGM-ACC-TYPE</code>, na forma normalizada.</li>
+<li><code>INTRTO</code> vem de <code>SUBPGM-INT-RT</code>, editado por meio de <code>INTRT-PIC9</code>.</li>
+<li><code>OVERDRO</code> vem de <code>SUBPGM-OVERDR-LIM</code>.</li>
+</ul>
+</li>
+<li>Detalhes da nova conta (somente em caso de criação bem-sucedida)
+<ul>
+<li><code>SRTCDO</code> vem de <code>SUBPGM-SORTCODE</code>.</li>
+<li><code>ACCNOO</code> vem de <code>SUBPGM-NUMBER</code>.</li>
+<li><code>OPENDDO</code>, <code>OPENMMO</code> e <code>OPENYYO</code> são a data de abertura, separada a partir de <code>SUBPGM-OPENED</code>.</li>
+<li><code>NSTMTDDO</code>, <code>NSTMTMMO</code> e <code>NSTMTYYO</code> são a data do próximo extrato, separada a partir de <code>SUBPGM-NEXT-STMT-DT</code>.</li>
+<li><code>LSTMDDO</code>, <code>LSTMMMO</code> e <code>LSTMYYO</code> são a data do último extrato, separada a partir de <code>SUBPGM-LAST-STMT-DT</code>.</li>
+<li><code>AVAILO</code> vem de <code>SUBPGM-AVAIL-BAL</code>, editado por meio de <code>AVAILABLE-BALANCE-DISPLAY</code>.</li>
+<li><code>ACTBALO</code> vem de <code>SUBPGM-ACT-BAL</code>, editado por meio de <code>ACTUAL-BALANCE-DISPLAY</code>.</li>
+</ul>
+</li>
+<li>Posicionamento do cursor
+<ul>
+<li>Os campos de comprimento <code>CUSTNOL</code>, <code>ACCTYPL</code>, <code>INTRTL</code> e <code>OVERDRL</code> são definidos como -1. Isso coloca o cursor no primeiro campo que falhou na validação.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Saída de texto do terminal e controle de sessão</strong>
+<ul>
+<li><code>SEND TEXT</code> envia <code>END-OF-SESSION-MESSAGE</code> (“Session Ended”) com ERASE e FREEKB. É executado quando a tecla AID é DFHAID ou PF12.</li>
+<li><code>SEND CONTROL ERASE FREEKB</code> limpa a tela quando CLEAR é pressionada. Em seguida, o programa emite um <code>RETURN</code> simples, que encerra a tarefa.</li>
+<li>PF3 emite <code>RETURN TRANSID('OMEN') IMMEDIATE</code>, que transfere o controle para a transação do menu principal.</li>
+</ul>
+</li>
+<li><strong>Solicitação de criação de conta ao subprograma CREACC (<code>EXEC CICS LINK PROGRAM('CREACC')</code> com <code>SYNCONRETURN</code>)</strong>
+<ul>
+<li>Este é o principal efeito colateral de negócio. CREACC cria o registro da conta no datastore de contas e o confirma (commit) no retorno.</li>
+<li>Parâmetros da solicitação enviados em <code>SUBPGM-PARMS</code>:
+<ul>
+<li><code>SUBPGM-CUSTNO</code> é o número do cliente proprietário.</li>
+<li><code>SUBPGM-ACC-TYPE</code> é o tipo de conta normalizado.</li>
+<li><code>SUBPGM-INT-RT</code> é a taxa de juros.</li>
+<li><code>SUBPGM-OVERDR-LIM</code> é o limite de cheque especial.</li>
+<li><code>SUBPGM-SORTCODE</code>, <code>SUBPGM-NUMBER</code>, os saldos e as datas são enviados como zeros. CREACC os preenche.</li>
+<li><code>SUBPGM-SUCCESS</code> é inicializado com ‘N’.</li>
+<li><code>SUBPGM-FAIL-CODE</code> é inicializado com um espaço.</li>
+</ul>
+</li>
+<li>Valores retornados por CREACC e usados como saídas:
+<ul>
+<li><code>SUBPGM-SORTCODE</code> e <code>SUBPGM-NUMBER</code> são a chave da nova conta.</li>
+<li><code>SUBPGM-OPENED</code>, <code>SUBPGM-LAST-STMT-DT</code> e <code>SUBPGM-NEXT-STMT-DT</code> são as datas da conta.</li>
+<li><code>SUBPGM-AVAIL-BAL</code> e <code>SUBPGM-ACT-BAL</code> são os saldos.</li>
+<li><code>SUBPGM-SUCCESS</code> e <code>SUBPGM-FAIL-CODE</code> indicam o resultado. Eles determinam a mensagem exibida e se <code>VALID-DATA-SW</code> é definido como ‘N’.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Retorno pseudoconversacional e estado passado para a próxima invocação</strong>
+<ul>
+<li><code>EXEC CICS RETURN TRANSID('OCAC') COMMAREA(WS-COMM-AREA) LENGTH(32)</code> transfere o controle para a próxima instância da transação.</li>
+<li><code>WS-COMM-AREA</code> é transportada para a frente:
+<ul>
+<li><code>WS-COMM-CUSTNO</code> é copiado de <code>SUBPGM-CUSTNO</code>.</li>
+<li><code>WS-COMM-ACCTYPE</code> é copiado de <code>SUBPGM-ACC-TYPE</code>.</li>
+<li><code>WS-COMM-INTRT</code> é copiado de <code>SUBPGM-INT-RT</code>.</li>
+<li><code>WS-COMM-OVERDR</code> é copiado de <code>SUBPGM-OVERDR-LIM</code>.</li>
+</ul>
+</li>
+<li>Na primeira entrada (<code>EIBCALEN = 0</code>), <code>WS-COMM-AREA</code> é inicializada.</li>
+</ul>
+</li>
+<li><strong>Estado de validação e valores normalizados</strong>
+<ul>
+<li><code>VALID-DATA-SW</code> é definido como ‘N’ em qualquer falha de validação ou falha na criação da conta. Ele decide se CREACC é chamado.</li>
+<li><code>ACCTYPI</code> é reescrito na forma em maiúsculas, com 8 caracteres, do tipo de conta.</li>
+<li><code>OVERDRI</code> é forçado a zero quando nenhum limite de cheque especial foi informado.</li>
+<li><code>INTRTI-COMP-1</code> é a taxa de juros numérica usada nas verificações de faixa e no valor movido para <code>SUBPGM-INT-RT</code>.</li>
+</ul>
+</li>
+<li><strong>Saídas de tratamento de erros e abend (qualquer chamada CICS com falha: RETURN TRANSID, RECEIVE MAP, LINK CREACC, SEND MAP, SEND TEXT)</strong>
+<ul>
+<li>Mensagem de console ou SYSOUT
+<ul>
+<li><code>DISPLAY WS-FAIL-INFO</code> grava uma linha. Ela contém:
+<ul>
+<li>O id do programa <code>BNK1CAC</code>.</li>
+<li>Uma descrição da falha em <code>WS-CICS-FAIL-MSG</code>.</li>
+<li><code>RESP</code> em <code>WS-CICS-RESP-DISP</code>.</li>
+<li><code>RESP2</code> em <code>WS-CICS-RESP2-DISP</code>.</li>
+<li>O texto “ABENDING TASK.”</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Registro de abend enviado por LINK a <code>ABNDPROC</code> (<code>WS-ABEND-PGM</code>) por meio de <code>ABNDINFO-REC</code>. Esse manipulador registra o abend. O programa não grava o registro por conta própria. Os campos são:
+<ul>
+<li><code>ABND-RESPCODE</code> e <code>ABND-RESP2CODE</code> vêm de <code>EIBRESP</code> e <code>EIBRESP2</code>.</li>
+<li><code>ABND-APPLID</code> vem de ASSIGN APPLID.</li>
+<li><code>ABND-TASKNO-KEY</code> vem de <code>EIBTASKN</code>.</li>
+<li><code>ABND-TRANID</code> vem de <code>EIBTRNID</code>.</li>
+<li><code>ABND-PROGRAM</code> vem de ASSIGN PROGRAM.</li>
+<li><code>ABND-DATE</code> vem de <code>WS-ORIG-DATE</code>.</li>
+<li><code>ABND-TIME</code> é montado a partir dos campos de hora (veja a observação abaixo).</li>
+<li><code>ABND-UTIME-KEY</code> vem de <code>WS-U-TIME</code>.</li>
+<li><code>ABND-CODE</code> é ‘HBNK’.</li>
+<li><code>ABND-SQLCODE</code> é zeros.</li>
+<li><code>ABND-FREEFORM</code> contém a descrição da falha com RESP e RESP2.</li>
+</ul>
+</li>
+<li>Abend da tarefa
+<ul>
+<li><code>EXEC CICS ABEND ABCODE('HBNK') NODUMP</code> encerra a tarefa de forma anormal.</li>
+</ul>
+</li>
+<li>Campos de hora e data por trás do registro de abend
+<ul>
+<li><code>WS-ORIG-DATE</code> e <code>WS-TIME-NOW</code> são preenchidos por ASKTIME e FORMATTIME.</li>
+<li>A string de hora do abend repete o campo de minutos no lugar dos segundos, portanto os segundos nunca são registrados.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="4-processing-logic" tabindex="-1">4. Processing Logic</h2>
+<h3 id="41-diagrama-de-fluxo-mermaid" tabindex="-1">4.1 Diagrama de Fluxo Mermaid</h3>
+<div class="mermaid">
+graph TD
+    A([Start BNK1CAC transaction OCAC]) --> B{{First entry with no COMMAREA}}
+    B -- Yes --> C[Clear map and set cursor<br>Send blank map with ERASE]
+    B -- No --> D{{Which key was pressed}}
+    D -- PA1 PA2 PA3 --> E[Ignore and continue]
+    D -- PF3 --> F[Return to menu transaction OMEN immediately]
+    F --> Z1([End])
+    D -- PF12 or other AID --> G[Send Session Ended text]
+    G --> H[Return to CICS]
+    H --> Z2([End])
+    D -- CLEAR --> I[Erase screen and free keyboard]
+    I --> J[Return to CICS]
+    J --> Z3([End])
+    D -- ENTER --> K[Receive map BNK1CA]
+    D -- Other key --> L[Show Invalid key pressed<br>Send map data only with alarm]
+    K --> KR{{Receive map OK}}
+    KR -- No --> ERR
+    KR -- Yes --> M[Validate input fields]
+    M --> N{{Customer number entered and numeric}}
+    N -- No --> V1[Set error message and mark data invalid]
+    N -- Yes --> O{{Account type is ISA CURRENT LOAN SAVING or MORTGAGE}}
+    O -- No --> V1
+    O -- Yes --> P[Normalise account type to upper case]
+    P --> Q{{Interest rate supplied and numeric<br>one decimal point and max two decimals}}
+    Q -- No --> V1
+    Q -- Yes --> R{{Interest rate between 0 and 9999.99}}
+    R -- No --> V1
+    R -- Yes --> S{{Overdraft limit numeric or blank}}
+    S -- No --> V1
+    S -- Yes --> T[Default blank overdraft to zero]
+    T --> U{{All data valid}}
+    V1 --> W
+    U -- No --> W[Set alarm send flag]
+    U -- Yes --> X[Build CREACC parameter block]
+    X --> Y[Link to CREACC]
+    Y --> YR{{Link response normal}}
+    YR -- No --> ERR
+    YR -- Yes --> YS{{CREACC reports success}}
+    YS -- No --> YF[Mark data invalid<br>Set message from failure code 1 to 9 A S X or default]
+    YS -- Yes --> YOK[Set success message<br>Fill sort code account number dates and balances]
+    YF --> YE[Echo customer type rate and overdraft on map]
+    YOK --> YE
+    YE --> W
+    W --> SM[Send map data only with alarm]
+    SM --> SMR{{Send map OK}}
+    SMR -- No --> ERR
+    SMR -- Yes --> RT
+    C --> RT
+    E --> RT
+    L --> RT
+    RT[Save customer type rate and overdraft in COMMAREA<br>or initialise on first entry] --> RR[Return TRANSID OCAC with COMMAREA]
+    RR --> RRR{{Return response normal}}
+    RRR -- Yes --> Z4([End pseudo conversational turn])
+    RRR -- No --> ERR
+    ERR[Build abend info with applid task date time and response codes] --> ERL[Link to ABNDPROC abend handler]
+    ERL --> ERA[Display failure info and ABEND HBNK NODUMP]
+    ERA --> Z5([End abended])
+
+    classDef start fill:#d4f1f4,stroke:#5ba4b5,color:#000
+    classDef proc fill:#e8f5e9,stroke:#81c784,color:#000
+    classDef dec fill:#fff9c4,stroke:#d4c04a,color:#000
+    classDef err fill:#ffd6d6,stroke:#e08a8a,color:#000
+    classDef ok fill:#e1d5f5,stroke:#9b84c9,color:#000
+
+    class A,Z1,Z2,Z3,Z4,Z5 start
+    class B,D,KR,N,O,Q,R,S,U,YR,YS,SMR,RRR dec
+    class C,E,F,G,H,I,J,K,L,M,P,T,X,Y,YE,SM,W,RT,RR proc
+    class V1,YF,ERR,ERL,ERA err
+    class YOK ok
+</div>
+<h3 id="42-descrio-da-lgica-de-processamento" tabindex="-1">4.2 Descrição da Lógica de Processamento</h3>
+<p><strong>Resumo de Alto Nível</strong></p>
+<p>BNK1CAC é um programa COBOL CICS pseudoconversacional para a tela de Criação de Conta. Ele é executado sob a transação OCAC e usa o mapa BMS BNK1CA no mapset BNK1CAM. O programa lê da tela o número do cliente, o tipo de conta, a taxa de juros e o limite de cheque especial, e valida esses dados. Se forem válidos, o programa faz um link para o subprograma CREACC para criar a conta. Em seguida, exibe os detalhes da nova conta ou uma mensagem de erro correspondente ao código de falha.</p>
+<p><strong>Fluxo de Execução</strong></p>
+<ol>
+<li><strong>Entrada e despacho por AID (A010).</strong> O programa avalia a situação na seguinte ordem:
+<ul>
+<li><strong>Sem COMMAREA (<code>EIBCALEN = 0</code>).</strong> Esta é a primeira entrada. O programa limpa o mapa de saída, posiciona o cursor no número do cliente, deixa a mensagem em branco e envia o mapa com ERASE.</li>
+<li><strong>PA1, PA2 ou PA3.</strong> O programa ignora a tecla e continua.</li>
+<li><strong>PF3.</strong> O programa retorna imediatamente à transação OMEN, o menu principal.</li>
+<li><strong>PF12 ou o campo <code>DFHAID</code>.</strong> O programa envia o texto “Session Ended” e retorna sem transação.</li>
+<li><strong>CLEAR.</strong> O programa apaga a tela, libera o teclado e retorna.</li>
+<li><strong>ENTER.</strong> O programa executa PROCESS-MAP.</li>
+<li><strong>Qualquer outra tecla.</strong> O programa envia a mensagem “Invalid key pressed.” com o alarme.</li>
+</ul>
+</li>
+<li><strong>Retorno com estado.</strong> Se o tamanho da COMMAREA não for zero, o programa copia o número do cliente, o tipo de conta, a taxa de juros e o limite de cheque especial de <code>SUBPGM-PARMS</code> para <code>WS-COMM-AREA</code>. Na primeira entrada, ele inicializa <code>WS-COMM-AREA</code>. Em seguida, emite <code>RETURN TRANSID('OCAC')</code> com a COMMAREA de 32 bytes. Se esse RETURN falhar, o programa executa a rotina de abend.</li>
+<li><strong>PROCESS-MAP.</strong> Esta seção executa RECEIVE-MAP e depois EDIT-DATA. Se <code>VALID-DATA</code> continuar verdadeiro, executa CRE-ACC-DATA. Em seguida, define o indicador de alarme e executa SEND-MAP.</li>
+<li><strong>RECEIVE-MAP.</strong> O programa emite <code>RECEIVE MAP('BNK1CA') MAPSET('BNK1CAM')</code>. Qualquer resposta diferente de normal monta o registro de abend e encerra a tarefa com abend.</li>
+<li><strong>EDIT-DATA.</strong> Cada verificação que falha define <code>VALID-DATA-SW</code> como ‘N’, coloca uma mensagem em <code>MESSAGEO</code>, define o campo de tamanho do cursor como -1 e salta para o fim da seção. As verificações são executadas nesta ordem:
+<ul>
+<li><strong>Número do cliente.</strong> O programa executa um <code>DEEDIT</code> do CICS no campo. O campo deve estar presente, não pode ser composto por sublinhados e deve ser numérico.</li>
+<li><strong>Tipo de conta.</strong> O campo deve estar presente. O programa compara o valor, em maiúsculas ou minúsculas, com ISA, CURRENT, LOAN, SAVING e MORTGAGE, considerando o preenchimento com sublinhados. Ele reescreve o valor na forma normalizada, em maiúsculas e preenchida com espaços. Qualquer outro valor é rejeitado.</li>
+<li><strong>Taxa de juros.</strong> O campo deve ser informado. Se não for puramente numérico, o programa contabiliza os caracteres. Somente dígitos, <code>.</code>, <code>+</code>, <code>-</code> e espaços são permitidos. O programa admite no máximo um ponto decimal e no máximo dois dígitos após ele. Em seguida, converte o texto com <code>FUNCTION NUMVAL</code> para o campo COMP-1 <code>INTRTI-COMP-1</code>. O valor não pode ser negativo e não pode exceder 9999.99.</li>
+<li><strong>Limite de cheque especial.</strong> O programa remove os espaços à direita invertendo o campo e contando os espaços à esquerda. Depois, verifica se todos os caracteres restantes são dígitos. Executa <code>DEEDIT</code> no campo. Um valor em branco ou com sublinhado torna-se zero. O resultado deve ser numérico.</li>
+<li><strong>Verificação final.</strong> Se o número do cliente ou o tipo de conta tiver tamanho zero, a mensagem é “Missing expected data.”</li>
+</ul>
+</li>
+<li><strong>CRE-ACC-DATA.</strong> O programa inicializa <code>SUBPGM-PARMS</code> e define o eyecatcher como ‘ACCT’. Define <code>SUBPGM-SUCCESS</code> como ‘N’ e o código de falha como espaço. Zera o sort code, o número da conta, as datas e os saldos. Copia o número do cliente, o tipo de conta, a taxa de juros convertida e o limite de cheque especial. Em seguida, emite <code>LINK PROGRAM('CREACC') COMMAREA(SUBPGM-PARMS) SYNCONRETURN</code>. Uma resposta de LINK diferente de normal aciona a rotina de abend.
+<ul>
+<li><strong>Falha (<code>SUBPGM-SUCCESS = 'N'</code>).</strong> O programa define <code>VALID-DATA-SW</code> como ‘N’ e escolhe uma mensagem a partir de <code>SUBPGM-FAIL-CODE</code>:
+<ul>
+<li>‘1’ cliente não encontrado.</li>
+<li>‘2’ dados do cliente inacessíveis.</li>
+<li>‘3’ não foi possível fazer ENQ no contador de números de conta.</li>
+<li>‘4’ não foi possível incrementar o contador.</li>
+<li>‘5’ não foi possível restaurar o contador.</li>
+<li>‘6’ não foi possível fazer WRITE no arquivo ACCOUNT.</li>
+<li>‘7’ não foi possível fazer INSERT em ACCOUNT.</li>
+<li>‘8’ contas em excesso.</li>
+<li>‘9’ não foi possível contar as contas.</li>
+<li>‘A’ tipo de conta não suportado.</li>
+<li>‘S’ não autorizado.</li>
+<li>‘X’ verificação de segurança indisponível.</li>
+<li>Qualquer outro código resulta em “The account was not created.”</li>
+</ul>
+</li>
+<li><strong>Sucesso.</strong> A mensagem é “The Account has been successfully created”. O programa preenche o sort code, o número da conta, a data de abertura, as datas do próximo extrato e do último extrato (cada uma dividida em dia, mês e ano) e os saldos disponível e real (editados para exibição).</li>
+<li><strong>Ambos os resultados.</strong> O programa devolve ao mapa o número do cliente, o tipo de conta, a taxa de juros e o limite de cheque especial.</li>
+</ul>
+</li>
+<li><strong>SEND-MAP.</strong> O programa envia o mapa com uma de três opções: ERASE, DATAONLY ou DATAONLY com ALARM. Todas usam CURSOR e FREEKB. Qualquer falha no envio executa a rotina de abend.</li>
+<li><strong>SEND-TERMINATION-MSG.</strong> O programa envia o texto “Session Ended” com ERASE e FREEKB. Uma falha executa a rotina de abend.</li>
+<li><strong>Tratamento de erros.</strong>
+<ul>
+<li><strong>Registro de abend.</strong> Em qualquer resposta inesperada do CICS, o programa preenche <code>WS-FAIL-INFO</code> e <code>ABNDINFO-REC</code>. Ele registra os códigos de resposta do EIB, o applid obtido de <code>ASSIGN</code>, o número da tarefa, o id da transação e o nome do programa. Obtém a data e a hora por meio de POPULATE-TIME-DATE, que usa <code>ASKTIME</code> e <code>FORMATTIME</code>. Define o código de abend como ‘HBNK’ e monta uma mensagem de texto livre.</li>
+<li><strong>Tratador de abend e abend.</strong> Em seguida, o programa faz link para <code>ABNDPROC</code> e executa ABEND-THIS-TASK. Essa rotina exibe <code>WS-FAIL-INFO</code> e emite <code>ABEND ABCODE('HBNK') NODUMP</code>.</li>
+<li><strong>Defeito no campo de hora.</strong> As rotinas de abend montam a string de hora usando o campo de minutos duas vezes, portanto os segundos nunca são registrados.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Interações Externas</strong></p>
+<ul>
+<li><strong>Serviços de terminal CICS.</strong> O programa usa o mapa BMS BNK1CA no mapset BNK1CAM, <code>SEND TEXT</code>, <code>SEND CONTROL</code> e <code>BIF DEEDIT</code>.</li>
+<li><strong>CREACC.</strong> Este é o subprograma que cria a conta. Ele valida o cliente, atribui um número de conta e grava o registro da conta. Retorna um indicador de sucesso e um código de falha.</li>
+<li><strong>ABNDPROC.</strong> Este é o tratador de abend. Ele registra os detalhes da falha.</li>
+<li><strong>OMEN.</strong> Esta é a transação do menu principal. O programa retorna a ela quando PF3 é pressionada.</li>
+<li><strong>Tabelas de banco de dados.</strong> BNK1CAC não acessa nenhuma diretamente. Os dados de clientes e contas são tratados pelo CREACC.</li>
+<li><strong>IBM MQ.</strong> O programa não utiliza.</li>
+</ul>
+<p><strong>Resumo em Linguagem Simples</strong></p>
+<p>O programa é a tela “Abrir uma nova conta”. Quando aparece pela primeira vez, a tela está vazia. O usuário digita um número de cliente, um tipo de conta, uma taxa de juros e um limite de cheque especial opcional, e então pressiona Enter. O programa verifica se o número do cliente é um número de 10 dígitos. Verifica se o tipo de conta é um dos cinco tipos permitidos e aceita maiúsculas ou minúsculas. Verifica se a taxa de juros é um número razoável, com no máximo duas casas decimais. Verifica se o limite de cheque especial é um número inteiro e trata um valor em branco como zero.</p>
+<p>Se algo estiver errado, a tela mostra uma mensagem, o cursor se move para o campo com problema e o terminal emite um sinal sonoro. Se tudo estiver correto, o programa solicita ao programa de criação de contas que abra a conta. Quando isso é bem-sucedido, a tela mostra o novo número da conta, o sort code, as datas e os saldos. Quando falha, a tela mostra o motivo em linguagem simples, como cliente desconhecido ou falta de autorização. PF3 leva o usuário de volta ao menu principal. PF12 encerra a sessão. CLEAR limpa a tela. Se algo inesperado der errado no sistema, o programa registra o problema e encerra a tarefa.</p>
+<h3 id="43-tabelas-de-banco-de-dados" tabindex="-1">4.3 Tabelas de Banco de Dados</h3>
+<div class="mermaid">
+erDiagram
+    ACCOUNT_REQUEST_VIA_CREACC {
+        string CUSTNO "length 10"
+        string SORTCODE "length 6"
+        string ACCOUNT_NUMBER "length 8"
+        string ACCOUNT_TYPE "length 8"
+        decimal INTEREST_RATE "9999.99"
+        int OVERDRAFT_LIMIT "8 digits"
+        date OPENED "DDMMYYYY"
+        date LAST_STATEMENT_DATE "DDMMYYYY"
+        date NEXT_STATEMENT_DATE "DDMMYYYY"
+        decimal AVAILABLE_BALANCE "signed 2 decimals"
+        decimal ACTUAL_BALANCE "signed 2 decimals"
+    }
+    ABEND_INFO_VIA_ABNDPROC {
+        int UTIME_KEY "COMP-3"
+        int TASKNO_KEY
+        string APPLID "length 8"
+        string TRANID "length 4"
+        string ABEND_DATE "length 10"
+        string ABEND_TIME "length 8"
+        string ABEND_CODE "length 4"
+        string PROGRAM "length 8"
+        int RESPCODE
+        int RESP2CODE
+        int SQLCODE
+        string FREEFORM "length 600"
+    }
+</div>
+<h2 id="5-paragraphs" tabindex="-1">5. Paragraphs</h2>
+<ul>
+<li>
+<p><strong>A010</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Serve como ponto de entrada principal e controlador pseudoconversacional da transação da tela Create Account.</li>
+<li><strong>Operações:</strong>
+<ul>
+<li>Verifica <code>EIBCALEN</code> para determinar se o programa está sendo executado na primeira entrada ou respondendo a uma entrada de tela.</li>
+<li>Na primeira entrada (<code>EIBCALEN = 0</code>), limpa os campos de saída da tela, posiciona o cursor no número do cliente, define <code>SEND-ERASE</code> e exibe o mapa vazio por meio de <code>PERFORM SEND-MAP</code>.</li>
+<li>Trata os Attention Identifiers (teclas AID) da tela: PF3 retorna à transação do menu principal <code>OMEN</code>; PF12/teclas PA ou AID tratam o encerramento da sessão por meio de <code>PERFORM SEND-TERMINATION-MSG</code>; a tecla Clear limpa o terminal; Enter invoca o processamento do mapa por meio de <code>PERFORM PROCESS-MAP</code>; teclas não suportadas exibem um alarme de erro.</li>
+<li>Prepara <code>WS-COMM-AREA</code> com os dados da conta atuais ou inicializados e executa <code>EXEC CICS RETURN TRANSID('OCAC')</code>, passando a área de comunicação para manter a execução pseudoconversacional.</li>
+<li>Se <code>EXEC CICS RETURN</code> falhar, captura os códigos de resposta do CICS, preenche <code>ABNDINFO-REC</code> com os detalhes da transação/tarefa por meio de <code>PERFORM POPULATE-TIME-DATE</code>, faz link com <code>ABNDPROC</code> e executa <code>ABEND-THIS-TASK</code>.</li>
+</ul>
+</li>
+<li><strong>Fluxo de Controle:</strong>
+<ul>
+<li>Usa <code>EVALUATE TRUE</code> para ramificar com base em <code>EIBCALEN</code> e <code>EIBAID</code>.</li>
+<li>Avalia <code>WS-CICS-RESP</code> em relação a <code>DFHRESP(NORMAL)</code> para o tratamento de erros.</li>
+</ul>
+</li>
+<li><strong>Sistemas Externos:</strong>
+<ul>
+<li>Serviços de nível de comando do CICS (<code>EXEC CICS RETURN</code>, <code>EXEC CICS ASSIGN</code>, <code>EXEC CICS LINK</code>).</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>A999</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Atua como ponto de saída comum da seção <code>PREMIERE</code>.</li>
+<li><strong>Operações:</strong> Executa uma instrução <code>EXIT</code> para concluir o processamento da seção.</li>
+<li><strong>Fluxo de Controle:</strong> Nenhum.</li>
+<li><strong>Sistemas Externos:</strong> Nenhum.</li>
+</ul>
+</li>
+<li>
+<p><strong>PM010</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Orquestra a sequência de processamento da entrada do usuário na tela Create Account.</li>
+<li><strong>Operações:</strong>
+<ul>
+<li>Invoca <code>RECEIVE-MAP</code> para ler a entrada do usuário a partir do mapset do terminal.</li>
+<li>Invoca <code>EDIT-DATA</code> para validar e reformatar as entradas da tela.</li>
+<li>Se a validação da entrada for bem-sucedida (<code>VALID-DATA</code>), invoca <code>CRE-ACC-DATA</code> para chamar a lógica de backend de criação de conta.</li>
+<li>Define o indicador <code>SEND-DATAONLY-ALARM</code> e invoca <code>SEND-MAP</code> para devolver os resultados e as mensagens ao usuário.</li>
+</ul>
+</li>
+<li><strong>Fluxo de Controle:</strong>
+<ul>
+<li>Executa o bloco condicional <code>IF VALID-DATA</code> antes de chamar a criação da conta.</li>
+</ul>
+</li>
+<li><strong>Sistemas Externos:</strong> Nenhum diretamente (delega as operações CICS aos parágrafos executados com PERFORM).</li>
+</ul>
+</li>
+<li>
+<p><strong>PM999</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Atua como ponto de saída comum da seção <code>PROCESS-MAP</code>.</li>
+<li><strong>Operações:</strong> Executa uma instrução <code>EXIT</code>.</li>
+<li><strong>Fluxo de Controle:</strong> Nenhum.</li>
+<li><strong>Sistemas Externos:</strong> Nenhum.</li>
+</ul>
+</li>
+<li>
+<p><strong>RM010</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Lê a entrada do mapa enviada pelo terminal 3270 para o working storage.</li>
+<li><strong>Operações:</strong>
+<ul>
+<li>Executa <code>EXEC CICS RECEIVE MAP('BNK1CA') MAPSET('BNK1CAM') INTO(BNK1CAI)</code>.</li>
+<li>Valida a resposta do CICS; se não for normal, registra dados de diagnóstico, preenche <code>ABNDINFO-REC</code>, obtém o contexto por meio de <code>EXEC CICS ASSIGN</code> e <code>PERFORM POPULATE-TIME-DATE</code>, faz link com <code>ABNDPROC</code> e chama <code>ABEND-THIS-TASK</code>.</li>
+</ul>
+</li>
+<li><strong>Fluxo de Controle:</strong>
+<ul>
+<li><code>IF WS-CICS-RESP NOT = DFHRESP(NORMAL)</code> condicional para o tratamento de abend.</li>
+</ul>
+</li>
+<li><strong>Sistemas Externos:</strong>
+<ul>
+<li>CICS Basic Mapping Support (<code>EXEC CICS RECEIVE MAP</code>).</li>
+<li>Serviços de sistema do CICS (<code>EXEC CICS ASSIGN</code>, <code>EXEC CICS LINK</code>).</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>RM999</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Atua como ponto de saída comum da seção <code>RECEIVE-MAP</code>.</li>
+<li><strong>Operações:</strong> Executa uma instrução <code>EXIT</code>.</li>
+<li><strong>Fluxo de Controle:</strong> Nenhum.</li>
+<li><strong>Sistemas Externos:</strong> Nenhum.</li>
+</ul>
+</li>
+<li>
+<p><strong>ED010</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Valida e normaliza todos os campos enviados a partir do mapa do usuário.</li>
+<li><strong>Operações:</strong>
+<ul>
+<li>Remove a formatação do número do cliente usando <code>EXEC CICS BIF DEEDIT</code>.</li>
+<li>Valida a presença, o tamanho e o conteúdo numérico do número do cliente.</li>
+<li>Normaliza as strings de entrada do tipo de conta (suporta variações em maiúsculas e minúsculas para <code>ISA</code>, <code>CURRENT</code>, <code>LOAN</code>, <code>SAVING</code> e <code>MORTGAGE</code>) e verifica se há tipos não suportados.</li>
+<li>Valida a taxa de juros quanto à presença, à composição numérica, à quantidade de casas decimais (máximo de 1 ponto decimal e 2 dígitos decimais) e à faixa numérica permitida (0.00 a 9999.99%) usando <code>INSPECT</code> e <code>FUNCTION NUMVAL</code>.</li>
+<li>Remove os espaços à direita do limite de cheque especial usando <code>FUNCTION REVERSE</code>, valida os caracteres numéricos por meio de <code>INSPECT</code>, aplica <code>EXEC CICS BIF DEEDIT</code> e define como zero as entradas em branco ou vazias.</li>
+<li>Define <code>VALID-DATA-SW</code> como <code>'N'</code>, define o indicador de posicionamento do cursor (tamanho <code>-1</code>) e preenche a mensagem de tela <code>MESSAGEO</code> ao encontrar qualquer falha de validação.</li>
+</ul>
+</li>
+<li><strong>Fluxo de Controle:</strong>
+<ul>
+<li>Múltiplas instruções <code>IF</code> e um bloco <code>EVALUATE ACCTYPI</code> para a verificação dos dados.</li>
+<li>Saídas antecipadas para <code>ED999</code> usando <code>GO TO ED999</code> em caso de falha de validação.</li>
+</ul>
+</li>
+<li><strong>Sistemas Externos:</strong>
+<ul>
+<li>Funções internas do CICS (<code>EXEC CICS BIF DEEDIT</code>).</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>ED999</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Atua como ponto de saída comum da seção <code>EDIT-DATA</code>.</li>
+<li><strong>Operações:</strong> Executa uma instrução <code>EXIT</code>.</li>
+<li><strong>Fluxo de Controle:</strong> Nenhum.</li>
+<li><strong>Sistemas Externos:</strong> Nenhum.</li>
+</ul>
+</li>
+<li>
+<p><strong>CAD010</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Faz a interface com o subprograma de backend <code>CREACC</code> para executar a solicitação de criação de conta e trata a resposta retornada.</li>
+<li><strong>Operações:</strong>
+<ul>
+<li>Inicializa a estrutura de parâmetros <code>SUBPGM-PARMS</code> com o eyecatcher literal <code>'ACCT'</code>, o indicador de sucesso padrão <code>'N'</code>, o número do cliente, chaves/saldos zerados, o tipo de conta, a taxa de juros convertida (<code>INTRTI-COMP-1</code>) e o limite de cheque especial.</li>
+<li>Invoca <code>EXEC CICS LINK PROGRAM('CREACC') COMMAREA(SUBPGM-PARMS) SYNCONRETURN</code>.</li>
+<li>Verifica a resposta do CICS; se o link falhar, registra as informações de abend, faz link com <code>ABNDPROC</code> e aciona <code>ABEND-THIS-TASK</code>.</li>
+<li>Se <code>SUBPGM-SUCCESS</code> for <code>'N'</code>, mapeia <code>SUBPGM-FAIL-CODE</code> para mensagens de diagnóstico específicas ao usuário (por exemplo, cliente não encontrado, falha de bloqueio de arquivo/ENQ, contas duplicadas/em excesso, tipo não suportado, falha de autorização de segurança) e redefine <code>VALID-DATA-SW</code> como <code>'N'</code>.</li>
+<li>Se bem-sucedido, formata os detalhes da conta nos campos de saída da tela (<code>BNK1CAO</code>), formatando o sort code gerado, o número da conta, a data de abertura, as datas de extrato e os valores formatados dos saldos disponível/real.</li>
+<li>Repete os parâmetros de entrada (número do cliente, tipo de conta, taxa de juros, limite de cheque especial) nos campos de exibição de saída.</li>
+</ul>
+</li>
+<li><strong>Fluxo de Controle:</strong>
+<ul>
+<li><code>IF WS-CICS-RESP NOT = DFHRESP(NORMAL)</code> condicional para falha de link.</li>
+<li><code>IF SUBPGM-SUCCESS = 'N'</code> condicional com <code>EVALUATE SUBPGM-FAIL-CODE</code> aninhado para o tratamento de erros de negócio.</li>
+</ul>
+</li>
+<li><strong>Sistemas Externos:</strong>
+<ul>
+<li>Controle de programas do CICS (<code>EXEC CICS LINK PROGRAM('CREACC')</code>).</li>
+<li>Serviços de diagnóstico do CICS (<code>EXEC CICS ASSIGN</code>, <code>EXEC CICS LINK</code>).</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>CAD999</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Atua como ponto de saída comum da seção <code>CRE-ACC-DATA</code>.</li>
+<li><strong>Operações:</strong> Executa uma instrução <code>EXIT</code>.</li>
+<li><strong>Fluxo de Controle:</strong> Nenhum.</li>
+<li><strong>Sistemas Externos:</strong> Nenhum.</li>
+</ul>
+</li>
+<li>
+<p><strong>SM010</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Envia o mapa BMS ao terminal em diferentes modos de formatação de tela.</li>
+<li><strong>Operações:</strong>
+<ul>
+<li>Avalia os modos de envio com base nos indicadores ativos:
+<ul>
+<li><code>SEND-ERASE</code>: Envia o mapa apagando o buffer de tela do terminal (<code>EXEC CICS SEND MAP('BNK1CA') MAPSET('BNK1CAM') ERASE CURSOR FREEKB</code>).</li>
+<li><code>SEND-DATAONLY</code>: Envia o mapa atualizando apenas os campos de dados variáveis (<code>EXEC CICS SEND MAP('BNK1CA') MAPSET('BNK1CAM') DATAONLY CURSOR FREEKB</code>).</li>
+<li><code>SEND-DATAONLY-ALARM</code>: Envia os campos de dados variáveis e aciona o alarme sonoro do terminal (<code>EXEC CICS SEND MAP('BNK1CA') MAPSET('BNK1CAM') DATAONLY ALARM CURSOR FREEKB</code>).</li>
+</ul>
+</li>
+<li>Verifica os códigos de resposta do CICS após cada operação de envio; em caso de falha, captura o status, obtém os carimbos de data/hora por meio de <code>PERFORM POPULATE-TIME-DATE</code>, faz link com <code>ABNDPROC</code> e executa <code>ABEND-THIS-TASK</code>.</li>
+</ul>
+</li>
+<li><strong>Fluxo de Controle:</strong>
+<ul>
+<li>Blocos condicionais consecutivos (<code>IF SEND-ERASE</code>, <code>IF SEND-DATAONLY</code>, <code>IF SEND-DATAONLY-ALARM</code>).</li>
+<li>Usa <code>GO TO SM999</code> para sair após a transmissão bem-sucedida do mapa.</li>
+</ul>
+</li>
+<li><strong>Sistemas Externos:</strong>
+<ul>
+<li>Mapeamento de saída BMS do CICS (<code>EXEC CICS SEND MAP</code>).</li>
+<li>Serviços de sistema do CICS (<code>EXEC CICS ASSIGN</code>, <code>EXEC CICS LINK</code>).</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>SM999</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Atua como ponto de saída comum da seção <code>SEND-MAP</code>.</li>
+<li><strong>Operações:</strong> Executa uma instrução <code>EXIT</code>.</li>
+<li><strong>Fluxo de Controle:</strong> Nenhum.</li>
+<li><strong>Sistemas Externos:</strong> Nenhum.</li>
+</ul>
+</li>
+<li>
+<p><strong>STM010</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Envia uma mensagem de texto não formatada de encerramento de sessão à tela do terminal.</li>
+<li><strong>Operações:</strong>
+<ul>
+<li>Executa <code>EXEC CICS SEND TEXT FROM(END-OF-SESSION-MESSAGE) ERASE FREEKB</code>.</li>
+<li>Avalia o código de resposta do CICS; se for anormal, reúne os parâmetros de abend, preenche <code>ABNDINFO-REC</code>, faz link com <code>ABNDPROC</code> e aciona <code>ABEND-THIS-TASK</code>.</li>
+</ul>
+</li>
+<li><strong>Fluxo de Controle:</strong>
+<ul>
+<li><code>IF WS-CICS-RESP NOT = DFHRESP(NORMAL)</code> condicional para o processamento de erros.</li>
+</ul>
+</li>
+<li><strong>Sistemas Externos:</strong>
+<ul>
+<li>Controle de terminal do CICS (<code>EXEC CICS SEND TEXT</code>).</li>
+<li>Serviços de sistema do CICS (<code>EXEC CICS ASSIGN</code>, <code>EXEC CICS LINK</code>).</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>STM999</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Atua como ponto de saída comum da seção <code>SEND-TERMINATION-MSG</code>.</li>
+<li><strong>Operações:</strong> Executa uma instrução <code>EXIT</code>.</li>
+<li><strong>Fluxo de Controle:</strong> Nenhum.</li>
+<li><strong>Sistemas Externos:</strong> Nenhum.</li>
+</ul>
+</li>
+<li>
+<p><strong>ATT010</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Encerra a tarefa CICS atual de forma anormal após um erro de execução irrecuperável.</li>
+<li><strong>Operações:</strong>
+<ul>
+<li>Grava a mensagem de informações de falha em <code>WS-FAIL-INFO</code> no log do sistema/console por meio de <code>DISPLAY</code>.</li>
+<li>Emite <code>EXEC CICS ABEND ABCODE('HBNK') NODUMP</code> para encerrar a execução da tarefa.</li>
+</ul>
+</li>
+<li><strong>Fluxo de Controle:</strong> Execução linear terminando em um abend do CICS.</li>
+<li><strong>Sistemas Externos:</strong>
+<ul>
+<li>Console/log do sistema (<code>DISPLAY</code>).</li>
+<li>Controle de encerramento anormal do CICS (<code>EXEC CICS ABEND</code>).</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>ATT999</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Atua como ponto de saída comum da seção <code>ABEND-THIS-TASK</code>.</li>
+<li><strong>Operações:</strong> Executa uma instrução <code>EXIT</code>.</li>
+<li><strong>Fluxo de Controle:</strong> Nenhum.</li>
+<li><strong>Sistemas Externos:</strong> Nenhum.</li>
+</ul>
+</li>
+<li>
+<p><strong>PTD010</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Obtém e formata a data e a hora atuais do sistema para os registros de diagnóstico e de relatório de abend.</li>
+<li><strong>Operações:</strong>
+<ul>
+<li>Obtém o tempo absoluto bruto do sistema por meio de <code>EXEC CICS ASKTIME ABSTIME(WS-U-TIME)</code>.</li>
+<li>Converte o tempo bruto em data formatada (<code>DDMMYYYY</code>) com separadores de data e em hora (<code>HHMMSS</code>) por meio de <code>EXEC CICS FORMATTIME</code>.</li>
+</ul>
+</li>
+<li><strong>Fluxo de Controle:</strong> Execução sequencial linear.</li>
+<li><strong>Sistemas Externos:</strong>
+<ul>
+<li>Serviços de tempo do CICS (<code>EXEC CICS ASKTIME</code>, <code>EXEC CICS FORMATTIME</code>).</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>PTD999</strong></p>
+<ul>
+<li><strong>Finalidade:</strong> Atua como ponto de saída comum da seção <code>POPULATE-TIME-DATE</code>.</li>
+<li><strong>Operações:</strong> Executa uma instrução <code>EXIT</code>.</li>
+<li><strong>Fluxo de Controle:</strong> Nenhum.</li>
+<li><strong>Sistemas Externos:</strong> Nenhum.</li>
+</ul>
+</li>
+</ul>
+<h2 id="6-dependencies" tabindex="-1">6. Dependencies</h2>
+<ul>
+<li><strong>Programas e transações chamados</strong>
+<ul>
+<li><strong>CREACC</strong>
+<ul>
+<li>É chamado com <code>EXEC CICS LINK PROGRAM('CREACC') COMMAREA(SUBPGM-PARMS) SYNCONRETURN</code>. É o único subprograma de negócio que o programa chama.</li>
+<li>Ele cria a conta no repositório de dados de contas (Account datastore). Também aloca o número da conta e o sort code, e retorna a data de abertura, as datas de extrato e os saldos.</li>
+<li>Ele retorna <code>SUBPGM-SUCCESS</code> e <code>SUBPGM-FAIL-CODE</code>. O BNK1CAC mapeia os códigos de falha para mensagens ao usuário.</li>
+<li>Os códigos de falha abrangem: cliente não encontrado, dados do cliente inacessíveis, falhas na criação do registro da conta, tipo de conta não suportado, não autorizado e verificação de segurança indisponível.</li>
+<li>A alocação do número da conta, o repositório de dados de contas, a verificação do cliente e a verificação de segurança ocorrem todas dentro do CREACC. O BNK1CAC só chega a elas por meio do CREACC.</li>
+</ul>
+</li>
+<li><strong>ABNDPROC</strong>
+<ul>
+<li>É o manipulador de abend. O nome fica armazenado em <code>WS-ABEND-PGM</code>.</li>
+<li>É chamado com <code>EXEC CICS LINK</code> e <code>COMMAREA(ABNDINFO-REC)</code> quando um comando CICS falha.</li>
+<li>Ele registra os detalhes do abend: applid, ID da transação, número da tarefa, data e hora, programa, RESP e RESP2, SQLCODE e texto livre.</li>
+</ul>
+</li>
+<li><strong>Transação OCAC</strong>
+<ul>
+<li><code>EXEC CICS RETURN TRANSID('OCAC')</code> reinvoca este programa de forma pseudoconversacional.</li>
+<li>A <code>WS-COMM-AREA</code> de 32 bytes transporta o número do cliente, o tipo de conta, a taxa de juros e o limite de cheque especial entre as interações.</li>
+</ul>
+</li>
+<li><strong>Transação OMEN</strong>
+<ul>
+<li><code>RETURN TRANSID('OMEN') IMMEDIATE</code> é emitido quando a tecla PF3 é pressionada.</li>
+<li>Ele devolve o usuário ao programa do menu principal.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Recursos de tela e terminal (BMS)</strong>
+<ul>
+<li><strong>Mapset BNK1CAM e mapa BNK1CA</strong>
+<ul>
+<li>São usados por <code>RECEIVE MAP</code> e <code>SEND MAP</code>. O <code>SEND MAP</code> é emitido com ERASE, DATAONLY e DATAONLY mais ALARM.</li>
+<li>O mapa define os campos de entrada (<code>CUSTNOI</code>, <code>ACCTYPI</code>, <code>INTRTI</code>, <code>OVERDRI</code>) e os campos de saída (<code>SRTCDO</code>, <code>ACCNOO</code>, <code>OPENDDO</code>, <code>AVAILO</code>, <code>ACTBALO</code>, <code>MESSAGEO</code> e outros).</li>
+<li>Ele também define os campos de comprimento e de posicionamento do cursor (<code>CUSTNOL</code>, <code>ACCTYPL</code>, <code>INTRTL</code>, <code>OVERDRL</code>).</li>
+</ul>
+</li>
+<li><strong>Saída do terminal</strong>
+<ul>
+<li><code>SEND TEXT</code> exibe a mensagem “Session Ended”.</li>
+<li><code>SEND CONTROL ERASE FREEKB</code> trata a tecla CLEAR.</li>
+</ul>
+</li>
+<li><strong>Entrada do terminal</strong>
+<ul>
+<li>O programa lê o identificador de atenção (<code>EIBAID</code>): ENTER, PF3, PF12, CLEAR e PA1–PA3.</li>
+<li>O usuário deve informar o número do cliente, o tipo de conta, a taxa de juros e o limite de cheque especial.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Copybooks</strong>
+<ul>
+<li><strong>BNK1CAM</strong>
+<ul>
+<li>O mapa simbólico gerado pelo BMS. Ele fornece a estrutura de entrada <code>BNK1CAI</code> e a estrutura de saída <code>BNK1CAO</code>.</li>
+</ul>
+</li>
+<li><strong>DFHAID</strong>
+<ul>
+<li>As constantes de identificador de atenção fornecidas pelo CICS. Exemplos são <code>DFHENTER</code>, <code>DFHPF3</code>, <code>DFHPF12</code>, <code>DFHCLEAR</code> e <code>DFHPA1</code> a <code>DFHPA3</code>.</li>
+</ul>
+</li>
+<li><strong>ABNDINFO</strong>
+<ul>
+<li>O layout do registro de informações de abend. Ele é expandido inline como <code>ABNDINFO-REC</code>, e seu código-fonte é <code>src/base/cics/copy/ABNDINFO.cpy</code>.</li>
+<li>Ele contém a chave VSAM, applid, tranid, data, hora, código de abend, programa, RESP e RESP2, SQLCODE e texto livre.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Serviços de runtime do CICS</strong>
+<ul>
+<li><strong>Campos do Execution Interface Block (EIB)</strong>
+<ul>
+<li><code>EIBCALEN</code> distingue a primeira entrada da reentrada.</li>
+<li><code>EIBAID</code> identifica a tecla pressionada.</li>
+<li><code>EIBRESP</code>, <code>EIBRESP2</code>, <code>EIBTASKN</code> e <code>EIBTRNID</code> alimentam o registro de abend.</li>
+</ul>
+</li>
+<li><strong>EXEC CICS ASSIGN</strong>
+<ul>
+<li>Ele recupera <code>APPLID</code> e <code>PROGRAM</code> para o registro de abend.</li>
+</ul>
+</li>
+<li><strong>EXEC CICS ASKTIME e FORMATTIME</strong>
+<ul>
+<li>Eles obtêm o horário absoluto e o formatam como DDMMYYYY com separador de data, além da hora. O resultado vai para <code>WS-U-TIME</code>, <code>WS-ORIG-DATE</code> e <code>WS-TIME-NOW</code>.</li>
+</ul>
+</li>
+<li><strong>EXEC CICS BIF DEEDIT</strong>
+<ul>
+<li>Ele remove os caracteres não numéricos dos campos de número do cliente e de limite de cheque especial.</li>
+</ul>
+</li>
+<li><strong>EXEC CICS ABEND</strong>
+<ul>
+<li>Ele encerra a tarefa com abend usando o código <code>HBNK</code> e NODUMP após uma falha.</li>
+</ul>
+</li>
+<li><strong>DFHRESP(NORMAL)</strong>
+<ul>
+<li>É usado para testar o valor de RESP após cada comando CICS.</li>
+</ul>
+</li>
+<li><strong>Opções do tradutor CICS</strong>
+<ul>
+<li><code>PROCESS CICS,NODYNAM,NSYMBOL(NATIONAL),TRUNC(STD)</code> e <code>CBL CICS('SP,EDF')</code> são as opções de compilação para CICS e EDF.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Parâmetros de entrada e fontes de dados</strong>
+<ul>
+<li><strong>DFHCOMMAREA (linkage)</strong>
+<ul>
+<li>Ela contém <code>COMM-CUSTNO</code>, <code>COMM-ACCTYPE</code>, <code>COMM-INTRT</code> e <code>COMM-OVERDR</code>.</li>
+<li>É recebida na reentrada. Um comprimento igual a zero indica a primeira chamada.</li>
+</ul>
+</li>
+<li><strong>Entrada de tela</strong>
+<ul>
+<li>O usuário informa o número do cliente, o tipo de conta (ISA, CURRENT, LOAN, SAVING ou MORTGAGE, sem distinção entre maiúsculas e minúsculas), a taxa de juros e o limite de cheque especial.</li>
+</ul>
+</li>
+<li><strong>Bloco de requisição/resposta <code>SUBPGM-PARMS</code></strong>
+<ul>
+<li>É o bloco de parâmetros compartilhado com o CREACC. Ele transporta <code>SUBPGM-CUSTNO</code>, <code>SUBPGM-ACC-TYPE</code>, <code>SUBPGM-INT-RT</code> e <code>SUBPGM-OVERDR-LIM</code>. Também transporta a chave da conta, datas, saldos e campos de status.</li>
+<li>O eyecatcher é definido como <code>ACCT</code>.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Repositórios de dados e arquivos externos</strong>
+<ul>
+<li>O programa não abre arquivos, bancos de dados, filas MQ nem APIs diretamente. A persistência dos dados da conta é delegada inteiramente ao CREACC.</li>
+<li>O registro de abend construído para o ABNDPROC tem uma chave VSAM (<code>ABND-VSAM-KEY</code>). O ABNDPROC é o responsável por esse repositório.</li>
+</ul>
+</li>
+<li><strong>Valores de configuração e constantes fixas no código</strong>
+<ul>
+<li>IDs de transação <code>OCAC</code> e <code>OMEN</code>.</li>
+<li>Nome do programa manipulador de abend <code>ABNDPROC</code>.</li>
+<li>Código de abend <code>HBNK</code>.</li>
+<li>Nome do mapa <code>BNK1CA</code> e mapset <code>BNK1CAM</code>.</li>
+<li>Comprimento da COMMAREA 32.</li>
+<li>Limite da taxa de juros de 9999.99, com no máximo 2 casas decimais.</li>
+</ul>
+</li>
+<li><strong>Funções e bibliotecas de runtime</strong>
+<ul>
+<li>As funções intrínsecas COBOL <code>NUMVAL</code> e <code>REVERSE</code> são usadas para interpretar a taxa de juros e para remover os espaços do limite de cheque especial.</li>
+<li>As instruções <code>INSPECT</code> e <code>STRING</code> são usadas para validação de entrada e construção de mensagens.</li>
+</ul>
+</li>
+<li><strong>IBM MQ</strong>
+<ul>
+<li>Nenhuma operação do IBM MQ é utilizada.</li>
+</ul>
+</li>
+</ul>
+<h2 id="7-constraints" tabindex="-1">7. Constraints</h2>
+<h3 id="71-validao-dos-campos-de-entrada" tabindex="-1">7.1 Validação dos Campos de Entrada</h3>
+<ul>
+<li>
+<p><strong>Número do Cliente — presença</strong></p>
+<ul>
+<li><code>CUSTNOI</code> deve ser informado. Se o comprimento do campo <code>CUSTNOL</code> for menor que 1, ou se <code>CUSTNOI</code> for igual à cadeia de caracteres de preenchimento <code>'__________'</code> (dez sublinhados), a validação falha imediatamente com a mensagem <em>“Informe um Número de Cliente de 10 dígitos”</em> e <code>VALID-DATA-SW</code> recebe <code>'N'</code> (linhas 464–473).</li>
+<li>Se o campo estiver presente, mas seu conteúdo não for totalmente numérico, a validação falha com a mensagem <em>“Informe um número de Cliente numérico”</em> (linhas 475–484).</li>
+</ul>
+</li>
+<li>
+<p><strong>Número do Cliente — formato</strong></p>
+<ul>
+<li><code>CUSTNOI</code> é pré-processado com <code>EXEC CICS BIF DEEDIT</code> antes da verificação numérica, o que remove os caracteres de edição da entrada (linhas 460–462). Somente após essa transformação o valor é testado quanto a conteúdo numérico.</li>
+</ul>
+</li>
+<li>
+<p><strong>Tipo de Conta — presença e conjunto de valores</strong></p>
+<ul>
+<li><code>ACCTYPI</code> deve ser informado. Se <code>ACCTYPL</code> for menor que 1 ou <code>ACCTYPI</code> for igual ao preenchimento <code>'________'</code> (oito sublinhados), a validação falha com a mensagem que lista os valores aceitos (linhas 486–495).</li>
+<li>Os únicos valores de tipo de conta aceitos são <code>ISA</code>, <code>CURRENT</code>, <code>LOAN</code>, <code>SAVING</code> e <code>MORTGAGE</code>. Qualquer outro valor define <code>VALID-DATA-SW</code> como <code>'N'</code> (linhas 551–559).</li>
+<li>São aceitas grafias em maiúsculas e minúsculas. Os sublinhados à direita usados como preenchimento BMS são removidos, e o valor é normalizado para a forma canônica em maiúsculas, completada até 8 caracteres, antes de ser encaminhado a <code>CREACC</code> (linhas 499–563).</li>
+</ul>
+</li>
+<li>
+<p><strong>Taxa de Juros — presença</strong></p>
+<ul>
+<li><code>INTRTL</code> deve ser maior que zero. Um comprimento zero faz a validação falhar com a mensagem <em>“Informe uma taxa de juros numérica”</em> (linhas 565–573).</li>
+</ul>
+</li>
+<li>
+<p><strong>Taxa de Juros — conjunto de caracteres</strong></p>
+<ul>
+<li>Os caracteres de entrada são contabilizados. Somente são permitidos os dígitos <code>0</code>–<code>9</code>, o ponto decimal <code>.</code>, o sinal de menos <code>-</code>, o sinal de mais <code>+</code> e espaços à direita. Qualquer outro caractere causa falha na validação (linhas 575–610).</li>
+</ul>
+</li>
+<li>
+<p><strong>Taxa de Juros — quantidade de pontos decimais</strong></p>
+<ul>
+<li>É permitido no máximo um ponto decimal. Mais de um causa a mensagem <em>“Use somente um ponto decimal para a taxa de juros”</em> e a falha na validação (linhas 621–629).</li>
+</ul>
+</li>
+<li>
+<p><strong>Taxa de Juros — casas decimais</strong></p>
+<ul>
+<li>São suportados no máximo dois dígitos após o ponto decimal. Mais de dois dígitos numéricos após o ponto causam a mensagem <em>“Somente até duas casas decimais são suportadas”</em> e a falha na validação (linhas 633–677).</li>
+</ul>
+</li>
+<li>
+<p><strong>Taxa de Juros — sinal</strong></p>
+<ul>
+<li>Após a conversão com <code>FUNCTION NUMVAL</code>, o valor de ponto flutuante resultante deve ser zero ou positivo. Um valor negativo falha na validação com a mensagem <em>“Informe uma taxa de juros igual a zero ou positiva”</em> (linhas 690–698).</li>
+</ul>
+</li>
+<li>
+<p><strong>Taxa de Juros — valor máximo</strong></p>
+<ul>
+<li>O valor convertido não deve exceder <code>9999.99</code>. Ultrapassar esse limite falha na validação com a mensagem <em>“Informe uma taxa de juros menor que 9999.99%”</em> (linhas 700–708).</li>
+</ul>
+</li>
+<li>
+<p><strong>Limite de Cheque Especial (Overdraft) — conjunto de caracteres</strong></p>
+<ul>
+<li>Os espaços à direita são removidos antes da contabilização. Depois disso, os caracteres restantes são contados individualmente apenas para os dígitos <code>0</code>–<code>9</code>. Se houver qualquer caractere que não seja dígito, o campo falha com a mensagem <em>“O Limite de Cheque Especial deve ser um inteiro positivo numérico”</em> (linhas 710–735).</li>
+<li><code>EXEC CICS BIF DEEDIT</code> é aplicado a <code>OVERDRI</code> para remover os símbolos de edição antes do teste numérico final (linhas 737–738).</li>
+</ul>
+</li>
+<li>
+<p><strong>Limite de Cheque Especial (Overdraft) — opcional / valor padrão</strong></p>
+<ul>
+<li>Se o campo de cheque especial estiver ausente (comprimento &lt; 1), for igual ao preenchimento <code>'________'</code> ou for igual a espaços após <code>BIF DEEDIT</code>, ele assume zero silenciosamente como valor padrão, sem causar erro (linhas 744–746).</li>
+<li>Se houver um valor presente após a aplicação do padrão, mas ele ainda não for numérico em termos de COBOL, a validação falha com a mensagem <em>“O Limite de Cheque Especial deve ser numérico”</em> (linhas 751–758).</li>
+</ul>
+</li>
+<li>
+<p><strong>Verificação secundária de completude</strong></p>
+<ul>
+<li>Depois que todas as verificações individuais dos campos são aprovadas, uma proteção final confirma que <code>CUSTNOL</code> e <code>ACCTYPL</code> ainda são, ambos, de pelo menos 1. Se algum estiver ausente nesse ponto, a validação falha com a mensagem <em>“Dados esperados ausentes.”</em> (linhas 763–769).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="72-restries-condicionais-no-fluxo-de-processamento" tabindex="-1">7.2 Restrições Condicionais no Fluxo de Processamento</h3>
+<ul>
+<li>
+<p><strong>Barreira de validação antes da chamada ao subprograma</strong></p>
+<ul>
+<li>A seção <code>CRE-ACC-DATA</code> (que faz o link para <code>CREACC</code>) só é chamada quando a condição de nível 88 <code>VALID-DATA</code> é verdadeira, isto é, <code>VALID-DATA-SW = 'Y'</code>. Qualquer falha individual de validação interrompe todas as verificações de entrada seguintes por meio de <code>GO TO ED999</code> e impede a chamada (linhas 363–365).</li>
+</ul>
+</li>
+<li>
+<p><strong>Barreira <code>SUBPGM-SUCCESS</code> na exibição do resultado</strong></p>
+<ul>
+<li>Depois que o link para <code>CREACC</code> retorna, os detalhes da conta (código de agência, número da conta, datas de abertura/extrato, saldos) só são movidos para o mapa de saída quando <code>SUBPGM-SUCCESS</code> não é igual a <code>'N'</code>. Se <code>SUBPGM-SUCCESS = 'N'</code>, o programa avalia <code>SUBPGM-FAIL-CODE</code> para selecionar uma mensagem de erro e define <code>VALID-DATA-SW</code> como <code>'N'</code> (linhas 872–988).</li>
+</ul>
+</li>
+<li>
+<p><strong>Despacho por código de falha</strong></p>
+<ul>
+<li>Cada valor distinto de <code>SUBPGM-FAIL-CODE</code> dispara uma mensagem específica:
+<ul>
+<li><code>'1'</code> — o número do cliente não existe</li>
+<li><code>'2'</code> — dados do cliente inacessíveis</li>
+<li><code>'3'</code> — não foi possível fazer ENQ em ACCOUNT NC</li>
+<li><code>'4'</code> — não foi possível incrementar ACCOUNT NC</li>
+<li><code>'5'</code> — não foi possível restaurar ACCOUNT NC</li>
+<li><code>'6'</code> — não foi possível fazer WRITE no arquivo ACCOUNT</li>
+<li><code>'7'</code> — não foi possível fazer INSERT em ACCOUNT</li>
+<li><code>'8'</code> — contas em excesso</li>
+<li><code>'9'</code> — não foi possível contar as contas</li>
+<li><code>'A'</code> — tipo de conta não suportado</li>
+<li><code>'S'</code> — não autorizado</li>
+<li><code>'X'</code> — verificação de segurança indisponível</li>
+<li><code>OTHER</code> — mensagem genérica <em>“A conta não foi criada”</em></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Roteamento por tecla de Identificador de Atenção (AID)</strong></p>
+<ul>
+<li>Somente <code>DFHENTER</code> aciona <code>PROCESS-MAP</code> (recebimento e validação da entrada). As teclas PA (<code>DFHPA1</code>/<code>DFHPA2</code>/<code>DFHPA3</code>) são ignoradas silenciosamente. <code>DFHPF3</code> devolve o controle à transação <code>OMEN</code>. <code>DFHAID</code>/<code>DFHPF12</code> encerram a sessão. <code>DFHCLEAR</code> apaga a tela. Qualquer outra tecla resulta na mensagem <em>“Tecla inválida pressionada.”</em> (linhas 190–258).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="73-restrio-de-tamanho-da-commarea-do-cics" tabindex="-1">7.3 Restrição de Tamanho da COMMAREA do CICS</h3>
+<ul>
+<li><strong>Comprimento fixo da COMMAREA de 32 bytes</strong>
+<ul>
+<li>O <code>EXEC CICS RETURN</code> pseudoconversacional passa <code>WS-COMM-AREA</code> com uma cláusula explícita <code>LENGTH(32)</code>. <code>WS-COMM-AREA</code> é definida como um grupo de 32 bytes que contém o número do cliente (10 dígitos), o tipo de conta (8 caracteres), a taxa de juros (decimal compactado 4+2) e o cheque especial (8 dígitos) (linhas 275–281, 74–78).</li>
+<li>Na primeira entrada (<code>EIBCALEN = ZERO</code>), a COMMAREA é inicializada com os valores padrão. Nas entradas seguintes, seu conteúdo é restaurado a partir de <code>SUBPGM-PARMS</code> após a chamada ao subprograma, preservando o contexto entre as interações pseudoconversacionais (linhas 266–273).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="74-restries-de-sequenciamento" tabindex="-1">7.4 Restrições de Sequenciamento</h3>
+<ul>
+<li>
+<p><strong>Recebimento do mapa, depois edição, depois criação</strong></p>
+<ul>
+<li>Dentro de <code>PROCESS-MAP</code>, as operações devem ocorrer em ordem estrita: <code>RECEIVE-MAP</code> → <code>EDIT-DATA</code> → (condicionalmente) <code>CRE-ACC-DATA</code> → <code>SEND-MAP</code>. A criação nunca é tentada antes de o mapa ter sido recebido e de todos os dados terem sido validados (linhas 352–372).</li>
+</ul>
+</li>
+<li>
+<p><strong>Inicialização de <code>SUBPGM-PARMS</code> antes do link para <code>CREACC</code></strong></p>
+<ul>
+<li><code>SUBPGM-PARMS</code> é totalmente inicializado com <code>INITIALIZE</code> e depois preenchido campo a campo, antes de <code>EXEC CICS LINK PROGRAM('CREACC')</code> ser emitido. O eyecatcher <code>'ACCT'</code>, o indicador de sucesso <code>'N'</code> e o código de falha <code>' '</code> devem ser definidos antes da chamada (linhas 780–808).</li>
+</ul>
+</li>
+<li>
+<p><strong><code>SYNCONRETURN</code> no link para CREACC</strong></p>
+<ul>
+<li>O <code>EXEC CICS LINK</code> para <code>CREACC</code> traz a opção <code>SYNCONRETURN</code>, que exige que <code>CREACC</code> confirme (commit) qualquer syncpoint antes de devolver o controle. Essa é uma restrição de sequenciamento transacional que garante que as atualizações de <code>CREACC</code> sejam confirmadas atomicamente em relação ao link (linha 807).</li>
+</ul>
+</li>
+<li>
+<p><strong>Verificação de RESP do CICS imediatamente após cada comando CICS</strong></p>
+<ul>
+<li>Após cada comando <code>EXEC CICS</code> (<code>RECEIVE MAP</code>, <code>SEND MAP</code>, <code>LINK</code>, <code>RETURN</code>, <code>SEND TEXT</code>), o programa testa <code>WS-CICS-RESP</code> em relação a <code>DFHRESP(NORMAL)</code>. Uma resposta diferente de normal aciona o caminho de abend antes de qualquer lógica subsequente ser executada.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="75-restries-de-tratamento-de-erros-e-abend" tabindex="-1">7.5 Restrições de Tratamento de Erros e Abend</h3>
+<ul>
+<li>
+<p><strong>Código de abend fixo <code>'HBNK'</code></strong></p>
+<ul>
+<li>Todos os términos anormais emitem <code>EXEC CICS ABEND ABCODE('HBNK') NODUMP</code>. O código de abend fixo de quatro caracteres e a supressão do dump são restrições rígidas sobre como as falhas são reportadas (linhas 1318–1321).</li>
+</ul>
+</li>
+<li>
+<p><strong>O caminho de abend é irreversível depois de iniciado</strong></p>
+<ul>
+<li><code>PERFORM ABEND-THIS-TASK</code> sempre termina em <code>EXEC CICS ABEND</code>. Não há retorno dessa seção, portanto qualquer falha de comando CICS encerra a tarefa permanentemente.</li>
+</ul>
+</li>
+<li>
+<p><strong>O tratador de abend deve existir</strong></p>
+<ul>
+<li>Antes de emitir o ABEND do CICS, o programa faz um link para <code>ABNDPROC</code> (mantido em <code>WS-ABEND-PGM</code>) para registrar informações de diagnóstico. O programa presume que <code>ABNDPROC</code> esteja disponível na biblioteca de programas do CICS.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="76-restries-dos-campos-de-sada" tabindex="-1">7.6 Restrições dos Campos de Saída</h3>
+<ul>
+<li>
+<p><strong>Precisão de exibição da taxa de juros</strong></p>
+<ul>
+<li>A taxa de juros é formatada por meio de <code>INTRT-PIC9 PIC 9999.99</code> antes de ser movida para o campo de saída <code>INTRTO</code>, o que restringe o valor exibido a exatamente quatro dígitos inteiros e duas casas decimais (linhas 993–994).</li>
+</ul>
+</li>
+<li>
+<p><strong>Formato de exibição dos saldos</strong></p>
+<ul>
+<li>Os saldos disponível e atual são editados por meio de <code>AVAILABLE-BALANCE-DISPLAY PIC +9(10).99</code> e <code>ACTUAL-BALANCE-DISPLAY PIC +9(10).99</code> antes da exibição. Isso restringe os saldos exibíveis à faixa de ±9.999.999.999,99 (linhas 121–122, 984–987).</li>
+</ul>
+</li>
+<li>
+<p><strong>Decomposição da exibição de datas</strong></p>
+<ul>
+<li>Os valores de 8 dígitos <code>SUBPGM-OPENED</code>, <code>SUBPGM-NEXT-STMT-DT</code> e <code>SUBPGM-LAST-STMT-DT</code> (formato <code>DDMMYYYY</code>) são divididos por deslocamentos fixos de substring (1:2 para o dia, 3:2 para o mês, 5:4 para o ano) antes de serem colocados na tela de confirmação. Qualquer desvio desse layout exato no valor retornado pelo subprograma corromperia a data exibida (linhas 975–983).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="8-error-handling" tabindex="-1">8. Error Handling</h2>
+<h3 id="81-tratamento-de-erros-de-entrada-de-tela-e-validao-de-dados" tabindex="-1">8.1 Tratamento de Erros de Entrada de Tela e Validação de Dados</h3>
+<ul>
+<li>
+<p>Tratamento de Identificador de Atenção (AID) e Tecla Inválida</p>
+<ul>
+<li>Acionado na avaliação de controle principal quando o usuário do terminal pressiona uma tecla não reconhecida ou não suportada, em vez das teclas de função esperadas.</li>
+<li>Implementado capturando todos os identificadores de atenção não tratados no ramo <code>WHEN OTHER</code> da avaliação de <code>EIBAID</code>, preenchendo uma mensagem de erro que indica que uma tecla inválida foi pressionada, ativando a transmissão do mapa somente com dados (data-only) com um alarme sonoro no terminal e enviando o mapa de volta ao usuário.</li>
+</ul>
+</li>
+<li>
+<p>Validação do Número do Cliente</p>
+<ul>
+<li>Acionada na seção de edição de entrada, quando o campo de número do cliente recebido do mapa BMS é inspecionado.</li>
+<li>Implementada fazendo a desedição do campo de entrada e avaliando se o tamanho é menor que um, se o campo contém os caracteres de máscara padrão de sublinhado ou se o conteúdo não é numérico. Se qualquer verificação falhar, uma mensagem de erro descritiva é colocada no campo de mensagem de saída, o indicador de validação é marcado como inválido, a posição do cursor é definida no campo de número do cliente por meio da atribuição de menos um ao seu atributo de tamanho, e a execução ignora as validações seguintes.</li>
+</ul>
+</li>
+<li>
+<p>Validação do Tipo de Conta</p>
+<ul>
+<li>Acionada quando o tipo de conta informado é verificado em relação às categorias de contas bancárias suportadas.</li>
+<li>Implementada verificando se o campo está preenchido e se não é composto apenas por caracteres de máscara padrão. Uma instrução de avaliação (evaluate) compara o valor informado com os nomes de contas suportados (ISA, CURRENT, LOAN, SAVING, MORTGAGE), em maiúsculas e minúsculas, normalizando entradas válidas em minúsculas ou com máscara para o formato padrão em maiúsculas. Se um tipo de conta não suportado for detectado, é preenchida uma mensagem informativa listando os tipos válidos, o indicador de validação é sinalizado como inválido, o atributo do campo é modificado para posicionar o cursor e a edição seguinte é encerrada.</li>
+</ul>
+</li>
+<li>
+<p>Verificações de Formato e Intervalo da Taxa de Juros</p>
+<ul>
+<li>Acionadas quando a taxa de juros informada na tela é validada, antes de sua conversão para um valor computacional de ponto flutuante.</li>
+<li>Implementadas por meio de uma sequência de inspeções e avaliações de limites:
+<ul>
+<li>Verifica se um tamanho para a taxa de juros foi informado; caso contrário, sinaliza um erro.</li>
+<li>Inspeciona as representações em cadeia não numéricas para validar os caracteres permitidos (dígitos, pontos decimais, sinais e espaços).</li>
+<li>Contabiliza os pontos decimais para garantir que não haja mais de um ponto decimal.</li>
+<li>Verifica os caracteres após o ponto decimal para impor o máximo de duas casas decimais.</li>
+<li>Converte o texto em valor numérico e verifica as condições de limite, garantindo que o valor seja zero ou positivo e que não exceda a taxa máxima permitida de 9999.99%.</li>
+<li>Em qualquer violação, uma mensagem específica ao usuário é formatada, o indicador de validação de dados é definido como inválido, o tamanho do campo é definido como menos um para posicionar o cursor e a edição salta para o final da seção.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>Validação e Valor Padrão do Limite de Cheque Especial (Overdraft)</p>
+<ul>
+<li>Acionada durante o exame do campo de entrada do limite de cheque especial.</li>
+<li>Implementada invertendo a cadeia e contabilizando os espaços iniciais para eliminar os espaços finais, depois contabilizando os dígitos numéricos para confirmar que todos os caracteres são inteiros positivos numéricos. Se for inválido, uma mensagem de erro é emitida e o posicionamento do cursor é sinalizado. Se o campo de cheque especial for omitido, deixado em branco ou contiver os caracteres de máscara, a lógica de recuperação define o limite de cheque especial como zero. Um teste numérico final garante que qualquer entrada não vazia contenha apenas números válidos.</li>
+</ul>
+</li>
+<li>
+<p>Verificação Geral de Dados Obrigatórios Ausentes</p>
+<ul>
+<li>Acionada ao final da edição dos dados de entrada.</li>
+<li>Implementada verificando se os tamanhos mínimos do número do cliente e do tipo de conta permanecem positivos. Se campos obrigatórios estiverem ausentes, uma mensagem de erro informando que os dados esperados estão ausentes é movida para a tela e o indicador de validação é marcado como inválido.</li>
+</ul>
+</li>
+</ul>
+<h3 id="82-tratamento-de-erros-da-interface-do-subprograma-e-da-lgica-de-negcio" tabindex="-1">8.2 Tratamento de Erros da Interface do Subprograma e da Lógica de Negócio</h3>
+<ul>
+<li>
+<p>Verificação de Linkage e Execução do Subprograma de Criação de Conta</p>
+<ul>
+<li>Acionada após o link com o subprograma de criação de conta <code>CREACC</code> por meio de um bloco de comunicação de parâmetros.</li>
+<li>Implementada verificando o indicador de sucesso do subprograma. Se o subprograma retornar um indicador de falha, o programa limpa o campo de mensagem do mapa, redefine o indicador de validação e avalia o código de falha específico retornado pelo subprograma.</li>
+</ul>
+</li>
+<li>
+<p>Mapeamento do Código de Falha do Subprograma e Notificação ao Usuário</p>
+<ul>
+<li>Acionado quando o subprograma de criação de conta encontra erros de negócio, de segurança ou de armazenamento de dados.</li>
+<li>Implementado por meio de uma avaliação (evaluate) do código de falha retornado, para exibir mensagens de diagnóstico personalizadas:
+<ul>
+<li>Código ‘1’: O número do cliente não existe.</li>
+<li>Código ‘2’: Os dados do cliente não podem ser acessados.</li>
+<li>Código ‘3’: Falha na criação do registro da conta devido à impossibilidade de efetuar o enqueue do controle de números de conta.</li>
+<li>Código ‘4’: Impossibilidade de incrementar o controle de números de conta.</li>
+<li>Código ‘5’: Impossibilidade de restaurar o controle de números de conta.</li>
+<li>Código ‘6’: Impossibilidade de gravar no armazenamento de dados de contas.</li>
+<li>Código ‘7’: Impossibilidade de inserir na estrutura de contas.</li>
+<li>Código ‘8’: Existem contas demais para o cliente.</li>
+<li>Código ‘9’: Impossibilidade de contar as contas existentes.</li>
+<li>Código ‘A’: Tipo de conta não suportado identificado pelo subprograma.</li>
+<li>Código ‘S’: Usuário não autorizado a realizar a operação.</li>
+<li>Código ‘X’: Verificação de segurança indisponível, solicitando que se entre em contato com o suporte técnico.</li>
+<li>Padrão (<code>WHEN OTHER</code>): Notificação genérica de que a conta não foi criada.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="83-tratamento-de-erros-de-comandos-e-infraestrutura-do-cics" tabindex="-1">8.3 Tratamento de Erros de Comandos e Infraestrutura do CICS</h3>
+<ul>
+<li>
+<p>Verificação Padronizada dos Códigos de Resposta do CICS</p>
+<ul>
+<li>Acionada após a execução de cada comando CICS, incluindo operações de E/S de terminal (<code>RECEIVE MAP</code>, <code>SEND MAP</code>, <code>SEND TEXT</code>), linkage entre programas (<code>LINK PROGRAM</code>) e gerenciamento de sessão pseudoconversacional (<code>RETURN</code>).</li>
+<li>Implementada especificando os parâmetros explícitos <code>RESP</code> e <code>RESP2</code> em cada comando CICS e testando imediatamente se a resposta é igual à condição normal (<code>DFHRESP(NORMAL)</code>).</li>
+</ul>
+</li>
+<li>
+<p>Construção Centralizada do Registro de Abend e Log de Diagnóstico</p>
+<ul>
+<li>Acionada sempre que um comando CICS produz um código de resposta anormal.</li>
+<li>Implementada montando informações abrangentes de diagnóstico de execução em um registro de abend estruturado:
+<ul>
+<li>Captura os códigos de resposta primário e secundário exatos do CICS.</li>
+<li>Consulta o Identificador de Aplicação do CICS (<code>APPLID</code>) e o nome do programa atual por meio de <code>EXEC CICS ASSIGN</code>.</li>
+<li>Captura o número da tarefa e o identificador da transação a partir do Execute Interface Block (<code>EIBTASKN</code>, <code>EIBTRNID</code>).</li>
+<li>Obtém os detalhes de data e hora por meio de <code>EXEC CICS ASKTIME</code> e <code>EXEC CICS FORMATTIME</code>, em campos estruturados de data e hora.</li>
+<li>Constrói uma cadeia de texto descritivo livre contendo a seção do procedimento específico, a descrição do comando e os códigos de resposta formatados.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>Linkage do Tratador de Abend Externo e Encerramento da Tarefa</p>
+<ul>
+<li>Acionados como etapa final na sequência de tratamento de resposta anormal do CICS.</li>
+<li>Implementados invocando o programa externo de tratamento de abend <code>ABNDPROC</code> por meio de <code>EXEC CICS LINK</code>, passando o registro de abend preenchido na área de comunicação, emitindo as informações de falha por meio de uma instrução display e executando o comando <code>EXEC CICS ABEND</code> com um código de abend de aplicação (<code>HBNK</code>) e sem solicitação de dump, para encerrar a tarefa com segurança.</li>
+</ul>
+</li>
+</ul>
+<h2 id="9-examples" tabindex="-1">9. Examples</h2>
+<h3 id="91-exemplo-1-criao-de-conta-bem-sucedida" tabindex="-1">9.1 Exemplo 1: Criação de conta bem-sucedida</h3>
+<p><strong>Entrada (campos de tela após ENTER):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer Number</td>
+<td><code>0000000123</code></td>
+</tr>
+<tr>
+<td>Account Type</td>
+<td><code>saving</code></td>
+</tr>
+<tr>
+<td>Interest Rate</td>
+<td><code>2.5</code></td>
+</tr>
+<tr>
+<td>Overdraft Limit</td>
+<td><code>500</code></td>
+</tr>
+</tbody>
+</table>
+<p>O CREACC retorna <code>SUBPGM-SUCCESS</code> diferente de <code>'N'</code>. Neste exemplo, ele atribui o sort code <code>987654</code>, o número de conta <code>00000042</code> e saldos iguais a 0.</p>
+<p><strong>Saída esperada (tela):</strong></p>
+<ul>
+<li>Mensagem: <code>The Account has been successfully created</code></li>
+<li>Número do cliente <code>0000000123</code> e tipo de conta <code>SAVING</code> (normalizado para maiúsculas)</li>
+<li>Taxa de juros <code>0002.50</code> e limite de cheque especial <code>00000500</code></li>
+<li>Sort code, número de conta, data de abertura, data do próximo extrato e data do último extrato, todos obtidos da resposta do CREACC</li>
+<li>Saldo disponível e saldo real <code>+0000000000.00</code></li>
+<li>O mapa é reenviado com a opção de alarme.</li>
+</ul>
+<p><strong>Explicação:</strong> O <code>EDIT-DATA</code> aceita o número do cliente como numérico. Ele normaliza <code>saving</code> para <code>SAVING  </code>. Ele aceita <code>2.5</code> como uma taxa válida com um ponto decimal e no máximo duas casas decimais. <code>NUMVAL</code> converte o valor para 2.50, que está entre 0 e 9999.99. O limite de cheque especial é numérico. <code>VALID-DATA</code> permanece <code>'Y'</code>, portanto o <code>CRE-ACC-DATA</code> constrói o <code>SUBPGM-PARMS</code> com o eyecatcher <code>ACCT</code>, <code>SUBPGM-SUCCESS='N'</code> e chave, datas e saldos zerados. Em seguida, ele executa o LINK para o <code>CREACC</code>. Em caso de sucesso, os campos de resposta são copiados para o mapa de saída. A <code>WS-COMM-AREA</code> é então preenchida e o programa retorna com <code>TRANSID('OCAC')</code>.</p>
+<h3 id="92-exemplo-2-falha-de-validao-tipo-de-conta-invlido" tabindex="-1">9.2 Exemplo 2: Falha de validação (tipo de conta inválido)</h3>
+<p><strong>Entrada:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer Number</td>
+<td><code>0000000123</code></td>
+</tr>
+<tr>
+<td>Account Type</td>
+<td><code>GOLD</code></td>
+</tr>
+<tr>
+<td>Interest Rate</td>
+<td><code>2.5</code></td>
+</tr>
+<tr>
+<td>Overdraft Limit</td>
+<td><code>0</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Saída esperada:</strong></p>
+<ul>
+<li>Mensagem: <code>Account Type should be ISA,CURRENT,LOAN,SAVING or MORTGAGE</code></li>
+<li>O cursor é posicionado no campo do tipo de conta (<code>ACCTYPL = -1</code>).</li>
+<li>O CREACC <strong>não</strong> é chamado, e nenhum detalhe da conta é exibido.</li>
+</ul>
+<p><strong>Explicação:</strong> O tipo de conta <code>GOLD</code> não corresponde a nenhum dos valores aceitos no <code>EVALUATE ACCTYPI</code>. O ramo <code>WHEN OTHER</code> define a mensagem, define <code>VALID-DATA-SW</code> como <code>'N'</code> e salta para <code>ED999</code>. O <code>PROCESS-MAP</code> ignora o <code>CRE-ACC-DATA</code> porque <code>VALID-DATA</code> é falso. Ele então reenvia o mapa com o alarme.</p>
+<h3 id="93-exemplo-3-taxa-de-juros-rejeitada-por-excesso-de-casas-decimais" tabindex="-1">9.3 Exemplo 3: Taxa de juros rejeitada por excesso de casas decimais</h3>
+<p><strong>Entrada:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer Number</td>
+<td><code>0000000123</code></td>
+</tr>
+<tr>
+<td>Account Type</td>
+<td><code>CURRENT</code></td>
+</tr>
+<tr>
+<td>Interest Rate</td>
+<td><code>1.234</code></td>
+</tr>
+<tr>
+<td>Overdraft Limit</td>
+<td>blank</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Saída esperada:</strong></p>
+<ul>
+<li>Mensagem: <code>Only up to two decimal places are supported</code></li>
+<li>O cursor é posicionado no campo da taxa de juros.</li>
+</ul>
+<p><strong>Explicação:</strong> <code>1.234</code> contém apenas caracteres válidos e um único ponto decimal. No entanto, <code>INSPECT … CHARACTERS AFTER '.'</code> conta três caracteres após o ponto, e todos os três são dígitos. Como isso é mais do que 2, a validação falha.</p>
+<h3 id="94-exemplo-4-criao-recusada-pelo-creacc-cliente-no-encontrado" tabindex="-1">9.4 Exemplo 4: Criação recusada pelo CREACC (cliente não encontrado)</h3>
+<p><strong>Entrada:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer Number</td>
+<td><code>9999999999</code></td>
+</tr>
+<tr>
+<td>Account Type</td>
+<td><code>ISA</code></td>
+</tr>
+<tr>
+<td>Interest Rate</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>Overdraft Limit</td>
+<td>blank</td>
+</tr>
+</tbody>
+</table>
+<p>O CREACC retorna <code>SUBPGM-SUCCESS='N'</code> e <code>SUBPGM-FAIL-CODE='1'</code>.</p>
+<p><strong>Saída esperada:</strong></p>
+<ul>
+<li>Mensagem: <code>The supplied customer number does not exist.</code></li>
+<li>Os valores inseridos são retornados: cliente <code>9999999999</code>, tipo <code>ISA</code>, taxa <code>0001.00</code>, limite de cheque especial <code>00000000</code>.</li>
+<li>O número da conta, as datas e os saldos não são preenchidos.</li>
+</ul>
+<p><strong>Explicação:</strong> A entrada passa pela validação, e um limite de cheque especial em branco é tratado como zero. Após o LINK, <code>SUBPGM-SUCCESS = 'N'</code>, portanto o programa avalia <code>SUBPGM-FAIL-CODE</code>. O código <code>'1'</code> seleciona a mensagem “customer does not exist”. Outros códigos selecionam suas próprias mensagens: <code>'S'</code> resulta em “not authorised” e <code>'A'</code> resulta em “account type unsupported”.</p>
+<h3 id="95-exemplo-5-teclas-de-navegao" tabindex="-1">9.5 Exemplo 5: Teclas de navegação</h3>
+<table>
+<thead>
+<tr>
+<th>Ação</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transação iniciada sem COMMAREA (<code>EIBCALEN = 0</code>)</td>
+<td>Um mapa em branco é enviado com <code>ERASE</code>, e o cursor é posicionado no número do cliente.</td>
+</tr>
+<tr>
+<td>PF3</td>
+<td>O programa retorna imediatamente para a transação <code>OMEN</code> (menu principal).</td>
+</tr>
+<tr>
+<td>PF12</td>
+<td><code>Session Ended</code> é enviado e a transação é encerrada.</td>
+</tr>
+<tr>
+<td>CLEAR</td>
+<td>A tela é limpa e a transação é encerrada.</td>
+</tr>
+<tr>
+<td>Qualquer outra tecla (por exemplo PF5)</td>
+<td>A mensagem <code>Invalid key pressed.</code> é exibida com um alarme.</td>
+</tr>
+</tbody>
+</table>
+
+                    </article>
+                    <nav class="toc-panel" aria-label="On this page">
+  <span class="toc-panel-label">On this page</span>
+  <ul class="toc-list">
+<li class="toc-level-2"><a href="#1-purpose">1. Purpose</a></li>
+<li class="toc-level-2"><a href="#2-inputs">2. Inputs</a>
+<ul>
+<li class="toc-level-3"><a href="#21-entradas-de-terminal-e-tela-mapa-bms-bnk1ca-no-mapset-bnk1cam">2.1 Entradas de terminal e tela (mapa BMS BNK1CA no mapset BNK1CAM)</a></li>
+<li class="toc-level-3"><a href="#22-entradas-de-invocao-do-programa-cics">2.2 Entradas de invocação do programa (CICS)</a></li>
+<li class="toc-level-3"><a href="#23-dados-retornados-por-programas-chamados">2.3 Dados retornados por programas chamados</a></li>
+<li class="toc-level-3"><a href="#24-informaes-do-sistema-cics">2.4 Informações do sistema CICS</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#3-outputs">3. Outputs</a></li>
+<li class="toc-level-2"><a href="#4-processing-logic">4. Processing Logic</a>
+<ul>
+<li class="toc-level-3"><a href="#41-diagrama-de-fluxo-mermaid">4.1 Diagrama de Fluxo Mermaid</a></li>
+<li class="toc-level-3"><a href="#42-descrio-da-lgica-de-processamento">4.2 Descrição da Lógica de Processamento</a></li>
+<li class="toc-level-3"><a href="#43-tabelas-de-banco-de-dados">4.3 Tabelas de Banco de Dados</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#5-paragraphs">5. Paragraphs</a></li>
+<li class="toc-level-2"><a href="#6-dependencies">6. Dependencies</a></li>
+<li class="toc-level-2"><a href="#7-constraints">7. Constraints</a>
+<ul>
+<li class="toc-level-3"><a href="#71-validao-dos-campos-de-entrada">7.1 Validação dos Campos de Entrada</a></li>
+<li class="toc-level-3"><a href="#72-restries-condicionais-no-fluxo-de-processamento">7.2 Restrições Condicionais no Fluxo de Processamento</a></li>
+<li class="toc-level-3"><a href="#73-restrio-de-tamanho-da-commarea-do-cics">7.3 Restrição de Tamanho da COMMAREA do CICS</a></li>
+<li class="toc-level-3"><a href="#74-restries-de-sequenciamento">7.4 Restrições de Sequenciamento</a></li>
+<li class="toc-level-3"><a href="#75-restries-de-tratamento-de-erros-e-abend">7.5 Restrições de Tratamento de Erros e Abend</a></li>
+<li class="toc-level-3"><a href="#76-restries-dos-campos-de-sada">7.6 Restrições dos Campos de Saída</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#8-error-handling">8. Error Handling</a>
+<ul>
+<li class="toc-level-3"><a href="#81-tratamento-de-erros-de-entrada-de-tela-e-validao-de-dados">8.1 Tratamento de Erros de Entrada de Tela e Validação de Dados</a></li>
+<li class="toc-level-3"><a href="#82-tratamento-de-erros-da-interface-do-subprograma-e-da-lgica-de-negcio">8.2 Tratamento de Erros da Interface do Subprograma e da Lógica de Negócio</a></li>
+<li class="toc-level-3"><a href="#83-tratamento-de-erros-de-comandos-e-infraestrutura-do-cics">8.3 Tratamento de Erros de Comandos e Infraestrutura do CICS</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#9-examples">9. Examples</a>
+<ul>
+<li class="toc-level-3"><a href="#91-exemplo-1-criao-de-conta-bem-sucedida">9.1 Exemplo 1: Criação de conta bem-sucedida</a></li>
+<li class="toc-level-3"><a href="#92-exemplo-2-falha-de-validao-tipo-de-conta-invlido">9.2 Exemplo 2: Falha de validação (tipo de conta inválido)</a></li>
+<li class="toc-level-3"><a href="#93-exemplo-3-taxa-de-juros-rejeitada-por-excesso-de-casas-decimais">9.3 Exemplo 3: Taxa de juros rejeitada por excesso de casas decimais</a></li>
+<li class="toc-level-3"><a href="#94-exemplo-4-criao-recusada-pelo-creacc-cliente-no-encontrado">9.4 Exemplo 4: Criação recusada pelo CREACC (cliente não encontrado)</a></li>
+<li class="toc-level-3"><a href="#95-exemplo-5-teclas-de-navegao">9.5 Exemplo 5: Teclas de navegação</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+                </div>
+            </div>
+        </main>
+    </div>
+    <footer class="wiki-footer">Made by IBM Bob Premium Package for Z</footer>
+    <script>
+    /* toc-spy.js — highlights the active heading in the TOC panel on scroll */
+    (function () {
+      function init() {
+        var panel = document.querySelector('.toc-panel');
+        if (!panel) return;
+        var links = Array.prototype.slice.call(panel.querySelectorAll('a[href^="#"]'));
+        if (!links.length) return;
+
+        var headingIds = links.map(function (a) { return a.getAttribute('href').slice(1); });
+        var headings = headingIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+        function clearActive() {
+          panel.querySelectorAll('.toc-active').forEach(function (el) { el.classList.remove('toc-active'); });
+          panel.querySelectorAll('.toc-parent-active').forEach(function (el) { el.classList.remove('toc-parent-active'); });
+        }
+
+        function setActive(id) {
+          clearActive();
+          var link = panel.querySelector('a[href="#' + id + '"]');
+          if (!link) return;
+          link.classList.add('toc-active');
+          var li = link.closest('li');
+          if (li) {
+            var parentLi = li.parentElement && li.parentElement.closest('li');
+            if (parentLi) parentLi.classList.add('toc-parent-active');
+          }
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+            }
+          });
+        }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+    </script>
+    <script>
+    /* breadcrumb.js — reads sessionStorage['wiki_referrer'] and renders breadcrumb.
+       Only fires when the referrer was set by clicking a link inside the Source Files
+       disclosure on a wiki page; clears after rendering so stale state never lingers. */
+    (function () {
+      var raw;
+      try { raw = sessionStorage.getItem('wiki_referrer'); } catch (_e) {}
+      if (!raw) return;
+      /* Consume immediately — prevents the breadcrumb re-appearing on the next visit. */
+      try { sessionStorage.removeItem('wiki_referrer'); } catch (_e) {}
+      var ref;
+      try { ref = JSON.parse(raw); } catch (_e) { return; }
+      if (!ref || !ref.href) return;
+      var bc = document.getElementById('wiki-breadcrumb');
+      if (!bc) return;
+      bc.className = 'wiki-breadcrumb';
+      bc.innerHTML =
+        '<a href="' + ref.href + '">' + (ref.title || 'Back') + '</a>' +
+        '<span class="wiki-breadcrumb-sep"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+        '<span class="wiki-breadcrumb-current">BNK1CAC</span>';
+    })();
+    </script>
+    <script>
+    /* sidebar toggle — same as main wiki pages */
+    (function () {
+
+      var STORAGE_KEY = 'sb_open';
+
+      function getOpenSet() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function saveOpenSet(set) {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(set)); } catch (e) {}
+      }
+
+      function findItems(toggle) {
+        var node = toggle.nextSibling;
+        while (node) {
+          if (node.nodeType === 1 && node.classList.contains('nav-section-items'))
+            return node;
+          node = node.nextSibling;
+        }
+        return null;
+      }
+
+      function toggleKey(toggle, index) {
+        var label = (toggle.querySelector('.nav-toggle-text') || toggle).textContent.trim().replace(/\s+/g, ' ');
+        return index + ':' + label;
+      }
+
+      function openSection(toggle, items, key, set) {
+        toggle.classList.add('open');
+        items.classList.add('open');
+        if (set) set[key] = true;
+      }
+
+      function closeSection(toggle, items, key, set) {
+        toggle.classList.remove('open');
+        items.classList.remove('open');
+        if (set) set[key] = false;
+      }
+
+      function init() {
+        var sidebar = document.getElementById('wiki-sidebar');
+        var toggles = Array.prototype.slice.call(
+          document.querySelectorAll('.nav-section-toggle')
+        );
+
+        var savedSet = getOpenSet();
+        var openSet = savedSet || {};
+
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+
+          var key = toggleKey(toggle, idx);
+          var shouldOpen = openSet[key] === true;
+
+          if (shouldOpen) {
+            toggle.classList.add('open');
+            items.classList.add('open');
+          }
+
+          toggle.addEventListener('click', function () {
+            var nowOpen = toggle.classList.contains('open');
+            if (nowOpen) {
+              closeSection(toggle, items, key, openSet);
+            } else {
+              openSection(toggle, items, key, openSet);
+            }
+            saveOpenSet(openSet);
+          });
+        });
+
+        saveOpenSet(openSet);
+
+        /* Restore sidebar scroll position after sections are expanded so the
+           scroll height is correct when we apply scrollTop. */
+        if (sidebar) {
+          try {
+            var savedScroll = sessionStorage.getItem('sb_scroll');
+            if (savedScroll !== null) { sidebar.scrollTop = parseInt(savedScroll, 10) || 0; }
+          } catch (_e) {}
+        }
+
+        window.addEventListener('pagehide', function () {
+          saveOpenSet(openSet);
+          if (sidebar) {
+            try { sessionStorage.setItem('sb_scroll', String(sidebar.scrollTop)); } catch (_e) {}
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+    </script>
+</body>
+</html>

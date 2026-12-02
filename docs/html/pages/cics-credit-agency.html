@@ -1,0 +1,1273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Agency Integration - Bank of Z — IBM Z Banking Application</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <script src="../assets/mermaid.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            flowchart: { useMaxWidth: true }
+        });
+    </script>
+
+    <!-- Prism.js for syntax highlighting (bundled — no CDN required) -->
+    <link rel="stylesheet" href="../assets/prism-tomorrow.css">
+    <script src="../assets/prism-core.js"></script>
+    <script src="../assets/prism-languages.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Banking Application</a></span>
+        </div>
+        <div class="header-right">
+        </div>
+    </header>
+    <div class="shell">
+        <aside class="sidebar" id="wiki-sidebar">
+            <nav>
+                
+        <div class="nav-home-wrap">
+            <a href="../../index.html" class="nav-home">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6.5L8 2l6 4.5V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6.5z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M6 15V9h4v6" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Application Documentation</div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">About Bank of Z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="about-overview.html" class="nav-link" data-page-id="about-overview">What is Bank of Z?</a>
+                <a href="about-purpose.html" class="nav-link" data-page-id="about-purpose">Purpose &amp; Use Cases</a>
+                <a href="about-capabilities.html" class="nav-link" data-page-id="about-capabilities">Key Capabilities</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Getting Started</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
+                <a href="installation-setup.html" class="nav-link" data-page-id="installation-setup">Installation &amp; Deployment</a>
+                <a href="local-tools.html" class="nav-link" data-page-id="local-tools">Local Tools Setup</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verification &amp; Smoke Testing</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Architecture</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
+                <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
+                <a href="build-deployment.html" class="nav-link" data-page-id="build-deployment">Build &amp; Deployment Pipeline</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle open" type="button">
+                <span class="nav-toggle-text">Program Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items open">
+                <a href="cics-ui-programs.html" class="nav-link" data-page-id="cics-ui-programs">CICS Online (UI) Programs</a>
+                <a href="cics-service-programs.html" class="nav-link" data-page-id="cics-service-programs">CICS Service &amp; Backend Programs</a>
+                <a href="cics-credit-agency.html" class="nav-link active" data-page-id="cics-credit-agency">Credit Agency Integration</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Development Workflows</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflow Overview</a>
+                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
+                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
+                <a href="best-practices.html" class="nav-link" data-page-id="best-practices">Development Best Practices</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Tutorials</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="tutorial-deploy.html" class="nav-link" data-page-id="tutorial-deploy">Tutorial: Deploy Bank of Z</a>
+                <a href="tutorial-cics-enhancement.html" class="nav-link" data-page-id="tutorial-cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
+                <a href="tutorial-incremental-build.html" class="nav-link" data-page-id="tutorial-incremental-build">Tutorial: Incremental Build</a>
+                <a href="tutorial-debug.html" class="nav-link" data-page-id="tutorial-debug">Tutorial: Debug a CICS Transaction</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
+                <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
+            </div>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Program Documentation</div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">program</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">src</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+            <div class="nav-section">
+                <button class="nav-section-toggle" type="button">
+                    <span class="nav-toggle-text">base</span>
+                    <span class="nav-section-chevron">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+                <div class="nav-section-items">
+                <div class="nav-section">
+                    <button class="nav-section-toggle" type="button">
+                        <span class="nav-toggle-text">cics</span>
+                        <span class="nav-section-chevron">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="nav-section-items">
+                    <div class="nav-section">
+                        <button class="nav-section-toggle" type="button">
+                            <span class="nav-toggle-text">cobol</span>
+                            <span class="nav-section-chevron">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="nav-section-items">
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
+            </div>
+        </div>
+        </div>
+    </div>
+            </nav>
+        </aside>
+        <main class="main">
+            <div class="page-container">
+                <div class="content-layout">
+                    <div class="prose">
+                        <details class="source-files-disclosure">
+            <summary>
+                <svg class="sf-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Source Files
+                <span style="margin-left:4px;font-size:11px;color:var(--fg-subtle)">(1)</span>
+            </summary>
+            <div class="source-files-body">
+                <ul class="source-files-list">
+            <li><a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+                    <path d="M4 2h6l4 4v8a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M10 2v4h4" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                CRDTAGY2
+            </a></li>
+                </ul>
+            </div>
+        </details>
+                        <h1 id="credit-agency-integration" tabindex="-1">Credit Agency Integration</h1>
+<h2 id="1-overview" tabindex="-1">1. Overview</h2>
+<p><code>CRDTAGY2</code> is a simulated credit agency program. It runs asynchronously as a CICS child task. A parent program starts it through the CICS Asynchronous API and passes a customer record in a CICS channel and container.</p>
+<p><code>CRDTAGY2</code> does three things:</p>
+<ol>
+<li>It reads the customer record from container <code>CIPB</code> on channel <code>CIPCREDCHANN</code>.</li>
+<li>It waits a random 1–3 seconds to imitate the response latency of an external credit bureau.</li>
+<li>It generates a random credit score between 1 and 999, stores it in <code>CUSTOMER-CREDIT-SCORE</code>, and writes the record back to the same container.</li>
+</ol>
+<p>The parent waits at most 3 seconds for the child’s reply. The deliberate delay means the score will sometimes not arrive in time. This imitates a real third-party agency that does not always meet its SLA.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Program</td>
+<td><code>CRDTAGY2</code></td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>CICS (COBOL)</td>
+</tr>
+<tr>
+<td>Invocation style</td>
+<td>Asynchronous child task (CICS Async API)</td>
+</tr>
+<tr>
+<td>Channel</td>
+<td><code>CIPCREDCHANN</code></td>
+</tr>
+<tr>
+<td>Container</td>
+<td><code>CIPB</code></td>
+</tr>
+<tr>
+<td>Delay range</td>
+<td>1–3 seconds (random)</td>
+</tr>
+<tr>
+<td>Score range</td>
+<td>1–999 (random)</td>
+</tr>
+<tr>
+<td>Abend code</td>
+<td><code>PLOP</code> (delay failure only)</td>
+</tr>
+<tr>
+<td>Abend handler</td>
+<td><code>ABNDPROC</code></td>
+</tr>
+<tr>
+<td>Database access</td>
+<td>None (no DB2/VSAM)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<h3 id="21-component-overview" tabindex="-1">2.1 Component Overview</h3>
+<p>The only data path between the parent and <code>CRDTAGY2</code> is the CICS channel and container. No database is accessed. <code>ABNDPROC</code> is the centralized abend handler. It is called only when the <code>DELAY</code> command fails.</p>
+<div class="mermaid">
+graph TD
+    P[Parent Program<br>Credit Score Orchestrator] -->|Async API: RUN TRANSID / PUT CONTAINER| CH[(Channel CIPCREDCHANN<br>Container CIPB)]
+    CH -->|GET CONTAINER| C[CRDTAGY2<br>Simulated Credit Agency]
+    C -->|PUT CONTAINER<br>updated record + score| CH
+    CH -->|FETCH within 3s window| P
+    C -->|EXEC CICS DELAY 1-3s| CICS[CICS Runtime]
+    C -.->|LINK on DELAY failure| A[ABNDPROC<br>Abend Handler]
+    C -.->|EXEC CICS ABEND PLOP| CICS
+    C --> CPY1[CUSTOMER.cpy]
+    C --> CPY2[ABNDINFO.cpy]
+    C --> CPY3[SORTCODE.cpy]
+</div>
+<p>The parent starts the child and places the customer record in the container. The child reads the record, delays, scores it, and writes it back. The parent then collects the reply with <code>FETCH</code>, if it arrives within the parent’s timeout window.</p>
+<h3 id="22-component-responsibilities" tabindex="-1">2.2 Component Responsibilities</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parent program</td>
+<td>Places the customer record in <code>CIPB</code>, starts <code>CRDTAGY2</code> asynchronously, and waits up to 3 seconds for the reply</td>
+</tr>
+<tr>
+<td><code>CRDTAGY2</code></td>
+<td>Simulates the agency by delaying, generating a score, and returning the updated record</td>
+</tr>
+<tr>
+<td>Channel <code>CIPCREDCHANN</code></td>
+<td>Communication vehicle between parent and child</td>
+</tr>
+<tr>
+<td>Container <code>CIPB</code></td>
+<td>Carries the serialized <code>CUSTOMER-RECORD</code> in both directions</td>
+</tr>
+<tr>
+<td><code>ABNDPROC</code></td>
+<td>Receives <code>ABNDINFO-REC</code> as its COMMAREA and handles centralized abend diagnostics</td>
+</tr>
+<tr>
+<td>CICS runtime</td>
+<td>Supplies <code>EIBTASKN</code>, <code>EIBRESP</code>, <code>EIBRESP2</code> and <code>EIBTRNID</code>, and performs <code>DELAY</code>, <code>ASKTIME</code>, <code>FORMATTIME</code> and <code>ASSIGN</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-copybooks" tabindex="-1">2.3 Copybooks</h3>
+<table>
+<thead>
+<tr>
+<th>Copybook</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SORTCODE.cpy</code></td>
+<td>Defines <code>SORTCODE PIC 9(6) VALUE 987654</code></td>
+</tr>
+<tr>
+<td><code>CUSTOMER.cpy</code></td>
+<td>Defines <code>CUSTOMER-RECORD</code>, which forms the body of <code>WS-CONT-IN</code></td>
+</tr>
+<tr>
+<td><code>ABNDINFO.cpy</code></td>
+<td>Defines <code>ABNDINFO-REC</code>, the diagnostic structure passed to <code>ABNDPROC</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-channel-and-container-interface" tabindex="-1">3. Channel and Container Interface</h2>
+<h3 id="31-channel-and-container-names" tabindex="-1">3.1 Channel and Container Names</h3>
+<p>The names are hard-coded as 16-character, space-padded fields. GET and PUT must use exactly the same names.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">MOVE &#039;CIPB            &#039; TO WS-CONTAINER-NAME.
+MOVE &#039;CIPCREDCHANN    &#039; TO WS-CHANNEL-NAME.</code></pre>
+</div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WS-CHANNEL-NAME</code></td>
+<td><code>CIPCREDCHANN</code></td>
+<td>Channel shared with the parent</td>
+</tr>
+<tr>
+<td><code>WS-CONTAINER-NAME</code></td>
+<td><code>CIPB</code></td>
+<td>Container carrying the customer record</td>
+</tr>
+<tr>
+<td><code>WS-CONT-IN</code></td>
+<td><code>CUSTOMER-RECORD</code> layout</td>
+<td>Working-storage area that receives and returns the record</td>
+</tr>
+<tr>
+<td><code>WS-CONTAINER-LEN</code></td>
+<td><code>PIC S9(8) COMP</code></td>
+<td>Set with <code>LENGTH OF WS-CONT-IN</code> before each container operation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-customer-record-structure" tabindex="-1">3.2 Customer Record Structure</h3>
+<div class="mermaid">
+erDiagram
+    CICS_CHANNEL ||--|| CICS_CONTAINER : contains
+    CICS_CONTAINER ||--|| CUSTOMER_RECORD : carries
+    CICS_CHANNEL {
+        string CHANNEL_NAME "CIPCREDCHANN"
+    }
+    CICS_CONTAINER {
+        string CONTAINER_NAME "CIPB"
+        int FLENGTH "LENGTH OF WS-CONT-IN"
+    }
+    CUSTOMER_RECORD {
+        string CUSTOMER_EYECATCHER "X(4) value CUST"
+        int CUSTOMER_SORTCODE "9(6)"
+        int CUSTOMER_NUMBER "9(10)"
+        string CUSTOMER_TITLE "X(10)"
+        string CUSTOMER_FIRST_NAME "X(50)"
+        string CUSTOMER_LAST_NAME "X(50)"
+        string CUSTOMER_PHONE "X(20)"
+        string CUSTOMER_STATUS "ACTIVE INACTIVE SUSPENDED"
+        int CUSTOMER_CREDIT_SCORE "999 - updated by CRDTAGY2"
+        int CUSTOMER_CS_REVIEW_DATE "DD MM YYYY"
+    }
+</div>
+<p>The diagram shows a subset of the fields. The full record also holds the date of birth, the address lines, city, postcode, country, and the created date.</p>
+<h3 id="33-inputs-and-outputs" tabindex="-1">3.3 Inputs and Outputs</h3>
+<p><strong>Inputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Container <code>CIPB</code></td>
+<td>Customer record supplied by the parent</td>
+</tr>
+<tr>
+<td><code>EIBTASKN</code></td>
+<td>CICS task number, used as the <code>RANDOM</code> seed</td>
+</tr>
+<tr>
+<td><code>EIBRESP</code> / <code>EIBRESP2</code></td>
+<td>Response codes after each CICS command</td>
+</tr>
+<tr>
+<td><code>EIBTRNID</code></td>
+<td>Transaction ID, used in abend diagnostics</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outputs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Container <code>CIPB</code> (updated)</td>
+<td>Full customer record with a new <code>CUSTOMER-CREDIT-SCORE</code>. This is the only data output the parent consumes.</td>
+</tr>
+<tr>
+<td><code>ABNDINFO-REC</code></td>
+<td>Diagnostic COMMAREA passed to <code>ABNDPROC</code> (delay failure only)</td>
+</tr>
+<tr>
+<td>Console messages</td>
+<td><code>DISPLAY</code> output on failures</td>
+</tr>
+<tr>
+<td>Abend <code>PLOP</code></td>
+<td>Issued only when <code>EXEC CICS DELAY</code> fails</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-processing-flow" tabindex="-1">4. Processing Flow</h2>
+<h3 id="41-control-flow" tabindex="-1">4.1 Control Flow</h3>
+<div class="mermaid">
+graph TD
+    A([CRDTAGY2 invoked]) --> B[Set container and channel names<br>MOVE EIBTASKN to WS-SEED]
+    B --> C[Compute random delay 1-3 s<br>RANDOM with seed]
+    C --> D[EXEC CICS DELAY FOR SECONDS]
+    D --> E{DELAY RESP NORMAL?}
+    E -- No --> F[Build ABNDINFO-REC<br>POPULATE-TIME-DATE]
+    F --> G[EXEC CICS LINK ABNDPROC]
+    G --> H[EXEC CICS ABEND PLOP]
+    E -- Yes --> I[Set WS-CONTAINER-LEN]
+    I --> J[EXEC CICS GET CONTAINER]
+    J --> K{GET RESP NORMAL?}
+    K -- No --> L[DISPLAY diagnostics<br>GET-ME-OUT-OF-HERE]
+    K -- Yes --> M[Compute random score 1-999<br>RANDOM unseeded]
+    M --> N[MOVE WS-NEW-CREDSCORE to<br>CUSTOMER-CREDIT-SCORE]
+    N --> O[EXEC CICS PUT CONTAINER]
+    O --> P{PUT RESP NORMAL?}
+    P -- No --> L
+    P -- Yes --> Q[GET-ME-OUT-OF-HERE<br>EXEC CICS RETURN]
+    L --> R([Task returns to CICS])
+    Q --> R
+    H --> S([Task abended])
+</div>
+<h3 id="42-sequence-of-operations-normal-path" tabindex="-1">4.2 Sequence of Operations (Normal Path)</h3>
+<div class="mermaid">
+sequenceDiagram
+    participant Parent as Parent Program
+    participant CICS as CICS Runtime
+    participant Agy as CRDTAGY2
+    Parent->>CICS: PUT CONTAINER CIPB (customer record) on CIPCREDCHANN
+    Parent->>CICS: Start CRDTAGY2 asynchronously
+    CICS->>Agy: Attach child task (EIBTASKN)
+    Agy->>Agy: RANDOM(EIBTASKN) gives delay 1-3 s
+    Agy->>CICS: DELAY FOR SECONDS
+    CICS-->>Agy: RESP NORMAL
+    Agy->>CICS: GET CONTAINER CIPB
+    CICS-->>Agy: Customer record
+    Agy->>Agy: RANDOM gives score 1-999
+    Agy->>CICS: PUT CONTAINER CIPB (updated record)
+    Agy->>CICS: RETURN
+    Parent->>CICS: FETCH (within ~3 s timeout)
+    CICS-->>Parent: Updated record with new score
+</div>
+<h3 id="43-step-by-step-description" tabindex="-1">4.3 Step-by-Step Description</h3>
+<ol>
+<li><strong>Initialization (<code>A010</code>)</strong>: Move the container and channel names into working storage, then move <code>EIBTASKN</code> to <code>WS-SEED</code>.</li>
+<li><strong>Random delay</strong>: Seed <code>FUNCTION RANDOM</code> with the task number and map the result to 1–3 seconds. Issue <code>EXEC CICS DELAY FOR SECONDS(WS-DELAY-AMT)</code>.</li>
+<li><strong>Delay check</strong>: If <code>RESP</code> is not <code>DFHRESP(NORMAL)</code>, run the full abend path (section 7.2).</li>
+<li><strong>Retrieve the customer record</strong>: Set <code>WS-CONTAINER-LEN</code> to <code>LENGTH OF WS-CONT-IN</code>, then issue <code>GET CONTAINER</code>. On failure, display diagnostics and exit.</li>
+<li><strong>Generate the score</strong>: Call <code>FUNCTION RANDOM</code> again without a seed. Map the result to 1–999 and move it to <code>CUSTOMER-CREDIT-SCORE OF WS-CONT-IN</code>.</li>
+<li><strong>Write back</strong>: Recompute the length and issue <code>PUT CONTAINER</code>, which overwrites the previous container content. On failure, display diagnostics and exit.</li>
+<li><strong>Normal termination</strong>: <code>GET-ME-OUT-OF-HERE</code> issues <code>EXEC CICS RETURN</code>. The parent can then <code>FETCH</code> the child’s reply channel.</li>
+</ol>
+<h2 id="5-random-delay-and-scoring" tabindex="-1">5. Random Delay and Scoring</h2>
+<h3 id="51-seeding-the-generator" tabindex="-1">5.1 Seeding the Generator</h3>
+<p><code>EIBTASKN</code> seeds <code>FUNCTION RANDOM</code>, so different tasks get different delays and scores. The second call has no argument, so it continues the same pseudo-random sequence. The seeding call must therefore come first.</p>
+<div class="mermaid">
+graph LR
+    T[EIBTASKN] --> S[WS-SEED]
+    S --> R1[RANDOM with seed]
+    R1 --> D[WS-DELAY-AMT<br>1 to 3 seconds]
+    R1 -.same sequence.-> R2[RANDOM unseeded]
+    R2 --> SC[WS-NEW-CREDSCORE<br>1 to 999]
+    SC --> F[CUSTOMER-CREDIT-SCORE]
+</div>
+<h3 id="52-delay-calculation" tabindex="-1">5.2 Delay Calculation</h3>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">MOVE EIBTASKN TO WS-SEED.
+COMPUTE WS-DELAY-AMT = ((3 - 1) * FUNCTION RANDOM(WS-SEED)) + 1.
+
+EXEC CICS DELAY FOR SECONDS(WS-DELAY-AMT)
+          RESP(WS-CICS-RESP)
+          RESP2(WS-CICS-RESP2)
+END-EXEC.</code></pre>
+</div>
+<p><code>FUNCTION RANDOM</code> returns a value in the range [0, 1). <code>WS-DELAY-AMT</code> is <code>PIC S9(8) COMP</code>, so the stored delay is an integer number of seconds.</p>
+<h3 id="53-credit-score-calculation" tabindex="-1">5.3 Credit Score Calculation</h3>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">COMPUTE WS-NEW-CREDSCORE = ((999 - 1) * FUNCTION RANDOM) + 1.
+MOVE WS-NEW-CREDSCORE TO CUSTOMER-CREDIT-SCORE OF WS-CONT-IN.</code></pre>
+</div>
+<p><code>WS-NEW-CREDSCORE</code> and <code>CUSTOMER-CREDIT-SCORE</code> are both <code>PIC 999</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Declaration</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WS-SEED</code></td>
+<td><code>PIC S9(15) COMP</code></td>
+<td>Task number</td>
+</tr>
+<tr>
+<td><code>WS-DELAY-AMT</code></td>
+<td><code>PIC S9(8) COMP</code></td>
+<td>1–3 seconds</td>
+</tr>
+<tr>
+<td><code>WS-NEW-CREDSCORE</code></td>
+<td><code>PIC 999</code></td>
+<td>1–999</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-timeout-behavior" tabindex="-1">6. Timeout Behavior</h2>
+<h3 id="61-intent-of-the-simulation" tabindex="-1">6.1 Intent of the Simulation</h3>
+<p>The parent waits at most 3 seconds for the child’s reply. <code>CRDTAGY2</code> sleeps for 1–3 seconds before it even starts to score. When the delay is long, the score may not reach the parent in time. The child still finishes normally and writes the updated container, but the parent may have already stopped waiting.</p>
+<div class="mermaid">
+sequenceDiagram
+    participant Parent
+    participant Agy as CRDTAGY2
+    Parent->>Agy: Start async (customer in CIPB)
+    Note over Parent: Waits up to ~3 s
+    Agy->>Agy: DELAY (1-3 s)
+    alt Reply within window
+        Agy-->>Parent: Updated record via PUT CONTAINER / RETURN
+        Parent->>Parent: FETCH succeeds, score used
+    else Reply too late
+        Parent->>Parent: Timeout, score not consumed
+        Agy-->>Agy: Completes normally, no abend
+    end
+</div>
+<h3 id="62-probability-of-timeout" tabindex="-1">6.2 Probability of Timeout</h3>
+<p>The source gives two different estimates of how often the parent misses the reply: 1 in 3 in the processing description and 1 in 4 in Example 2. Treat these as approximate. The actual chance depends on the random values and on how the parent’s timeout is measured. A late score is never an error in <code>CRDTAGY2</code>, because the program has no knowledge of the parent’s timeout.</p>
+<h2 id="7-error-handling" tabindex="-1">7. Error Handling</h2>
+<h3 id="71-respresp2-checking-pattern" tabindex="-1">7.1 RESP/RESP2 Checking Pattern</h3>
+<p>Every CICS command that can fail (<code>DELAY</code>, <code>GET CONTAINER</code>, <code>PUT CONTAINER</code>) captures <code>RESP</code> and <code>RESP2</code> in <code>WS-CICS-RESP</code> and <code>WS-CICS-RESP2</code>. Each command is then followed by a check:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">IF WS-CICS-RESP NOT = DFHRESP(NORMAL)
+   ...
+END-IF</code></pre>
+</div>
+<h3 id="72-delay-failure-full-abend-path" tabindex="-1">7.2 DELAY Failure: Full Abend Path</h3>
+<p>A failed <code>DELAY</code> triggers the most complete error handling in the program.</p>
+<div class="mermaid">
+graph TD
+    A[DELAY RESP not NORMAL] --> B[INITIALIZE ABNDINFO-REC<br>Capture EIBRESP / EIBRESP2]
+    B --> C[ASSIGN APPLID<br>EIBTASKN, EIBTRNID]
+    C --> D[PERFORM POPULATE-TIME-DATE<br>ASKTIME + FORMATTIME]
+    D --> E[STRING ABND-TIME<br>ABND-CODE = PLOP<br>ASSIGN PROGRAM]
+    E --> F[STRING ABND-FREEFORM<br>RESP and RESP2 details]
+    F --> G[LINK ABNDPROC<br>COMMAREA ABNDINFO-REC]
+    G --> H[DISPLAY delay messed up]
+    H --> I[ABEND ABCODE PLOP]
+</div>
+<table>
+<thead>
+<tr>
+<th><code>ABNDINFO-REC</code> field</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ABND-RESPCODE</code> / <code>ABND-RESP2CODE</code></td>
+<td><code>EIBRESP</code> / <code>EIBRESP2</code></td>
+</tr>
+<tr>
+<td><code>ABND-APPLID</code></td>
+<td><code>EXEC CICS ASSIGN APPLID</code></td>
+</tr>
+<tr>
+<td><code>ABND-TRANID</code></td>
+<td><code>EIBTRNID</code></td>
+</tr>
+<tr>
+<td><code>ABND-TASKNO-KEY</code></td>
+<td><code>EIBTASKN</code></td>
+</tr>
+<tr>
+<td><code>ABND-DATE</code></td>
+<td><code>WS-ORIG-DATE</code> (DD/MM/YYYY) from <code>FORMATTIME</code></td>
+</tr>
+<tr>
+<td><code>ABND-TIME</code></td>
+<td><code>STRING</code> of <code>WS-TIME-NOW-GRP-HH</code> and <code>WS-TIME-NOW-GRP-MM</code></td>
+</tr>
+<tr>
+<td><code>ABND-UTIME-KEY</code></td>
+<td><code>WS-U-TIME</code> from <code>ASKTIME</code></td>
+</tr>
+<tr>
+<td><code>ABND-CODE</code></td>
+<td>Literal <code>'PLOP'</code></td>
+</tr>
+<tr>
+<td><code>ABND-PROGRAM</code></td>
+<td><code>EXEC CICS ASSIGN PROGRAM</code></td>
+</tr>
+<tr>
+<td><code>ABND-SQLCODE</code></td>
+<td><code>ZEROS</code> (no SQL in this program)</td>
+</tr>
+<tr>
+<td><code>ABND-FREEFORM</code></td>
+<td><code>PIC X(600)</code> diagnostic text including RESP and RESP2</td>
+</tr>
+</tbody>
+</table>
+<p>The handler is invoked and the task is then abended:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">EXEC CICS LINK PROGRAM(WS-ABEND-PGM)
+          COMMAREA(ABNDINFO-REC)
+END-EXEC.
+
+DISPLAY &#039;*** The delay messed up ! ***&#039;.
+
+EXEC CICS ABEND ABCODE(&#039;PLOP&#039;)
+END-EXEC.</code></pre>
+</div>
+<p><code>WS-ABEND-PGM</code> is <code>PIC X(8) VALUE 'ABNDPROC'</code>. The abend code <code>PLOP</code> does not start with <code>A</code>, because CICS reserves codes beginning with <code>A</code>.</p>
+<h3 id="73-container-failures-controlled-exit" tabindex="-1">7.3 Container Failures: Controlled Exit</h3>
+<p>If <code>GET CONTAINER</code> or <code>PUT CONTAINER</code> fails, the program displays two diagnostic lines. The first has the RESP and RESP2 codes. The second has the container name, channel name and length. It then performs <code>GET-ME-OUT-OF-HERE</code>. These paths do not link to <code>ABNDPROC</code> and do not abend. The task returns normally, but the parent receives no updated score.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">EXEC CICS GET CONTAINER(WS-CONTAINER-NAME)
+          CHANNEL(WS-CHANNEL-NAME)
+          INTO(WS-CONT-IN)
+          FLENGTH(WS-CONTAINER-LEN)
+          RESP(WS-CICS-RESP)
+          RESP2(WS-CICS-RESP2)
+END-EXEC.
+
+IF WS-CICS-RESP NOT = DFHRESP(NORMAL)
+   DISPLAY &#039;CRDTAGY2 - UNABLE TO GET CONTAINER. RESP=&#039; ...
+   PERFORM GET-ME-OUT-OF-HERE
+END-IF.</code></pre>
+</div>
+<h3 id="74-summary-of-error-paths" tabindex="-1">7.4 Summary of Error Paths</h3>
+<table>
+<thead>
+<tr>
+<th>Failing command</th>
+<th>Diagnostics</th>
+<th>Handler linked</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EXEC CICS DELAY</code></td>
+<td><code>ABNDINFO-REC</code> and <code>DISPLAY</code></td>
+<td><code>ABNDPROC</code></td>
+<td><code>ABEND PLOP</code> (transaction dump)</td>
+</tr>
+<tr>
+<td><code>EXEC CICS GET CONTAINER</code></td>
+<td>Two <code>DISPLAY</code> lines</td>
+<td>No</td>
+<td><code>EXEC CICS RETURN</code></td>
+</tr>
+<tr>
+<td><code>EXEC CICS PUT CONTAINER</code></td>
+<td>Two <code>DISPLAY</code> lines</td>
+<td>No</td>
+<td><code>EXEC CICS RETURN</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-program-structure" tabindex="-1">8. Program Structure</h2>
+<table>
+<thead>
+<tr>
+<th>Section / Paragraph</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PREMIERE SECTION</code> / <code>A010</code></td>
+<td>Main logic: initialization, delay, GET, scoring, PUT and error branching</td>
+</tr>
+<tr>
+<td><code>A999</code></td>
+<td><code>EXIT</code> for the end of <code>PREMIERE SECTION</code></td>
+</tr>
+<tr>
+<td><code>GET-ME-OUT-OF-HERE SECTION</code> / <code>GMOFH010</code></td>
+<td>Issues <code>EXEC CICS RETURN</code>. This is the single exit point for normal completion and for container errors.</td>
+</tr>
+<tr>
+<td><code>GMOFH999</code></td>
+<td><code>EXIT</code> for the end of <code>GET-ME-OUT-OF-HERE SECTION</code></td>
+</tr>
+<tr>
+<td><code>POPULATE-TIME-DATE SECTION</code> / <code>PTD010</code></td>
+<td>Called only on the error path. <code>ASKTIME</code> gets the absolute time, and <code>FORMATTIME</code> produces DD/MM/YYYY and HHMMSS.</td>
+</tr>
+<tr>
+<td><code>PTD999</code></td>
+<td><code>EXIT</code> for the end of <code>POPULATE-TIME-DATE SECTION</code></td>
+</tr>
+</tbody>
+</table>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">EXEC CICS ASKTIME ABSTIME(WS-U-TIME)
+END-EXEC.
+
+EXEC CICS FORMATTIME ABSTIME(WS-U-TIME)
+          DDMMYYYY(WS-ORIG-DATE)
+          TIME(WS-TIME-NOW)
+          DATESEP
+END-EXEC.</code></pre>
+</div>
+<div class="mermaid">
+graph TD
+    PS[PREMIERE SECTION<br>A010] -->|PERFORM on DELAY failure| PTD[POPULATE-TIME-DATE<br>PTD010]
+    PS -->|PERFORM at exit or error| GMO[GET-ME-OUT-OF-HERE<br>GMOFH010]
+    PS -->|LINK| ABND[ABNDPROC]
+</div>
+<h2 id="9-dependencies-and-constraints" tabindex="-1">9. Dependencies and Constraints</h2>
+<h3 id="91-cics-services-used" tabindex="-1">9.1 CICS Services Used</h3>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DELAY</code></td>
+<td>Simulates agency latency</td>
+</tr>
+<tr>
+<td><code>GET CONTAINER</code> / <code>PUT CONTAINER</code></td>
+<td>Reads and returns the customer record</td>
+</tr>
+<tr>
+<td><code>ASSIGN APPLID</code> / <code>ASSIGN PROGRAM</code></td>
+<td>Abend diagnostics</td>
+</tr>
+<tr>
+<td><code>ASKTIME</code> / <code>FORMATTIME</code></td>
+<td>Abend timestamp</td>
+</tr>
+<tr>
+<td><code>LINK</code></td>
+<td>Calls <code>ABNDPROC</code></td>
+</tr>
+<tr>
+<td><code>ABEND</code></td>
+<td>Abends with <code>PLOP</code></td>
+</tr>
+<tr>
+<td><code>RETURN</code></td>
+<td>Ends the task</td>
+</tr>
+</tbody>
+</table>
+<h3 id="92-constraints" tabindex="-1">9.2 Constraints</h3>
+<ul>
+<li><strong>Names</strong>: The channel and container names are fixed and must match what the parent uses. A mismatch gives a non-NORMAL response.</li>
+<li><strong>Ordering</strong>: The delay comes before any container I/O, and the GET must succeed before the score is generated and PUT. The abend handler <code>LINK</code> must happen before <code>EXEC CICS ABEND</code>.</li>
+<li><strong>Random seed</strong>: The seeded <code>RANDOM</code> call must come before the unseeded call.</li>
+<li><strong>Delay range</strong>: The delay is at least 1 second and less than 3 seconds before integer storage.</li>
+<li><strong>Score range</strong>: The score is generated from 1 to 998.x. The picture <code>PIC 999</code> limits storage to 0–999.</li>
+<li><strong>Data validation</strong>: The program does not check the eyecatcher (<code>CUST</code>), the customer status (<code>ACTIVE</code>, <code>INACTIVE</code>, <code>SUSPENDED</code>), or date ranges. It relies on the layout and the parent.</li>
+<li><strong>Diagnostics</strong>: The <code>ABND-FREEFORM</code> field holds 600 characters, and any overflow is silently dropped. The date and time fields are populated only on the <code>DELAY</code> failure path. The source also notes that <code>ABND-TIME</code> is built from <code>WS-TIME-NOW-GRP-HH</code> and <code>WS-TIME-NOW-GRP-MM</code> in the form <code>HH:MM:MM</code>.</li>
+<li><strong>Handler availability</strong>: <code>ABNDPROC</code> must be installed in the CICS region. If it isn’t, the <code>LINK</code> itself fails.</li>
+<li><strong>Fixed sort code</strong>: <code>SORTCODE</code> is the constant <code>987654</code> and is never modified.</li>
+</ul>
+<h2 id="10-examples" tabindex="-1">10. Examples</h2>
+<h3 id="101-successful-score-generation" tabindex="-1">10.1 Successful Score Generation</h3>
+<p><strong>Scenario</strong>: The parent places a customer record in <code>CIPCREDCHANN</code>/<code>CIPB</code> and starts <code>CRDTAGY2</code>. The task number is <code>1234</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Input field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CUSTOMER-EYECATCHER</code></td>
+<td><code>CUST</code></td>
+</tr>
+<tr>
+<td><code>CUSTOMER-SORTCODE</code></td>
+<td><code>987654</code></td>
+</tr>
+<tr>
+<td><code>CUSTOMER-NUMBER</code></td>
+<td><code>0000000042</code></td>
+</tr>
+<tr>
+<td><code>CUSTOMER-STATUS</code></td>
+<td><code>ACTIVE</code></td>
+</tr>
+<tr>
+<td><code>CUSTOMER-CREDIT-SCORE</code></td>
+<td><code>000</code> (placeholder)</td>
+</tr>
+<tr>
+<td><code>EIBTASKN</code></td>
+<td><code>1234</code></td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><code>WS-SEED</code> = 1234. <code>RANDOM</code> returns about 0.47, so the delay is ((3 − 1) × 0.47) + 1 ≈ 1.94. The stored integer is 1, so <code>DELAY FOR SECONDS(1)</code> runs.</li>
+<li><code>GET CONTAINER</code> loads the customer record into <code>WS-CONT-IN</code>.</li>
+<li>The second <code>RANDOM</code> returns about 0.71, so the score is ((999 − 1) × 0.71) + 1 ≈ 709.</li>
+<li><code>CUSTOMER-CREDIT-SCORE</code> is set to <code>709</code>.</li>
+<li><code>PUT CONTAINER</code> returns the updated record, and <code>EXEC CICS RETURN</code> ends the task.</li>
+</ol>
+<p><strong>Result</strong>: <code>CUSTOMER-CREDIT-SCORE</code> in <code>CIPB</code> is <code>709</code>. All other fields are unchanged.</p>
+<h3 id="102-long-delay-risks-a-parent-timeout" tabindex="-1">10.2 Long Delay Risks a Parent Timeout</h3>
+<p><strong>Scenario</strong>: The same setup, but the task number (<code>9999</code>) produces a high random fraction of about 0.97.</p>
+<ol>
+<li>The delay is ((3 − 1) × 0.97) + 1 ≈ 2.94 seconds, stored as an integer. The <code>DELAY</code> completes with <code>RESP</code> NORMAL, so no abend occurs.</li>
+<li>The container is read, a new score (for example <code>850</code>) is generated, and the record is written back, as in the first example.</li>
+<li>The program ends normally.</li>
+</ol>
+<p><strong>Result</strong>: <code>CRDTAGY2</code> succeeds. Because it used most of the parent’s 3-second window, the parent may time out before it fetches the reply. In that case the score is never read in that transaction run. This is the intended simulation of a slow external agency.</p>
+<h3 id="103-failure-scenarios" tabindex="-1">10.3 Failure Scenarios</h3>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DELAY</code> returns a non-NORMAL response</td>
+<td><code>ABNDINFO-REC</code> is built, <code>ABNDPROC</code> is linked, <code>'*** The delay messed up ! ***'</code> is displayed, and the task abends with <code>PLOP</code>.</td>
+</tr>
+<tr>
+<td>Container <code>CIPB</code> is missing on <code>CIPCREDCHANN</code></td>
+<td><code>GET CONTAINER</code> fails, diagnostics are displayed, and the task returns without updating a score.</td>
+</tr>
+<tr>
+<td><code>PUT CONTAINER</code> fails</td>
+<td>Diagnostics are displayed and the task returns. The parent never sees the new score.</td>
+</tr>
+</tbody>
+</table>
+
+                        <div class="related-pages">
+                            <p class="related-pages-title">Related Pages</p>
+                            <div class="card-grid">
+                                
+            <a href="cics-service-programs.html" class="card">
+                <span class="card-title">CICS Service &amp; Backend Programs</span>
+                <span class="card-description">Reference for backend CICS COBOL service programs, including DELACC (account deletion with RACF security and DB2 audit).</span>
+            </a>
+            <a href="cics-ui-programs.html" class="card">
+                <span class="card-title">CICS Online (UI) Programs</span>
+                <span class="card-description">Reference for the CICS BMS online programs that drive the terminal UI: the main menu (BNKMENU) and the Create Account screen (BNK1CAC).</span>
+            </a>
+            <a href="application-flow.html" class="card">
+                <span class="card-title">Application Flow</span>
+                <span class="card-description">End-to-end transaction and data flow through the Bank of Z application, from terminal input to DB2 persistence.</span>
+            </a>
+                            </div>
+                        </div>
+                    </div>
+                    <nav class="toc-panel" aria-label="On this page">
+  <span class="toc-panel-label">On this page</span>
+  <ul class="toc-list">
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
+<ul>
+<li class="toc-level-3"><a href="#21-component-overview">2.1 Component Overview</a></li>
+<li class="toc-level-3"><a href="#22-component-responsibilities">2.2 Component Responsibilities</a></li>
+<li class="toc-level-3"><a href="#23-copybooks">2.3 Copybooks</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#3-channel-and-container-interface">3. Channel and Container Interface</a>
+<ul>
+<li class="toc-level-3"><a href="#31-channel-and-container-names">3.1 Channel and Container Names</a></li>
+<li class="toc-level-3"><a href="#32-customer-record-structure">3.2 Customer Record Structure</a></li>
+<li class="toc-level-3"><a href="#33-inputs-and-outputs">3.3 Inputs and Outputs</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#4-processing-flow">4. Processing Flow</a>
+<ul>
+<li class="toc-level-3"><a href="#41-control-flow">4.1 Control Flow</a></li>
+<li class="toc-level-3"><a href="#42-sequence-of-operations-normal-path">4.2 Sequence of Operations (Normal Path)</a></li>
+<li class="toc-level-3"><a href="#43-step-by-step-description">4.3 Step-by-Step Description</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#5-random-delay-and-scoring">5. Random Delay and Scoring</a>
+<ul>
+<li class="toc-level-3"><a href="#51-seeding-the-generator">5.1 Seeding the Generator</a></li>
+<li class="toc-level-3"><a href="#52-delay-calculation">5.2 Delay Calculation</a></li>
+<li class="toc-level-3"><a href="#53-credit-score-calculation">5.3 Credit Score Calculation</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#6-timeout-behavior">6. Timeout Behavior</a>
+<ul>
+<li class="toc-level-3"><a href="#61-intent-of-the-simulation">6.1 Intent of the Simulation</a></li>
+<li class="toc-level-3"><a href="#62-probability-of-timeout">6.2 Probability of Timeout</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#7-error-handling">7. Error Handling</a>
+<ul>
+<li class="toc-level-3"><a href="#71-respresp2-checking-pattern">7.1 RESP/RESP2 Checking Pattern</a></li>
+<li class="toc-level-3"><a href="#72-delay-failure-full-abend-path">7.2 DELAY Failure: Full Abend Path</a></li>
+<li class="toc-level-3"><a href="#73-container-failures-controlled-exit">7.3 Container Failures: Controlled Exit</a></li>
+<li class="toc-level-3"><a href="#74-summary-of-error-paths">7.4 Summary of Error Paths</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#8-program-structure">8. Program Structure</a></li>
+<li class="toc-level-2"><a href="#9-dependencies-and-constraints">9. Dependencies and Constraints</a>
+<ul>
+<li class="toc-level-3"><a href="#91-cics-services-used">9.1 CICS Services Used</a></li>
+<li class="toc-level-3"><a href="#92-constraints">9.2 Constraints</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#10-examples">10. Examples</a>
+<ul>
+<li class="toc-level-3"><a href="#101-successful-score-generation">10.1 Successful Score Generation</a></li>
+<li class="toc-level-3"><a href="#102-long-delay-risks-a-parent-timeout">10.2 Long Delay Risks a Parent Timeout</a></li>
+<li class="toc-level-3"><a href="#103-failure-scenarios">10.3 Failure Scenarios</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+    /* toc-spy.js — highlights the active heading in the TOC panel on scroll */
+    (function () {
+      function init() {
+        var panel = document.querySelector('.toc-panel');
+        if (!panel) return;
+        var links = Array.prototype.slice.call(panel.querySelectorAll('a[href^="#"]'));
+        if (!links.length) return;
+
+        var headingIds = links.map(function (a) { return a.getAttribute('href').slice(1); });
+        var headings = headingIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+        function clearActive() {
+          panel.querySelectorAll('.toc-active').forEach(function (el) { el.classList.remove('toc-active'); });
+          panel.querySelectorAll('.toc-parent-active').forEach(function (el) { el.classList.remove('toc-parent-active'); });
+        }
+
+        function setActive(id) {
+          clearActive();
+          var link = panel.querySelector('a[href="#' + id + '"]');
+          if (!link) return;
+          link.classList.add('toc-active');
+          var li = link.closest('li');
+          if (li) {
+            var parentLi = li.parentElement && li.parentElement.closest('li');
+            if (parentLi) parentLi.classList.add('toc-parent-active');
+          }
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+            }
+          });
+        }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+    </script>
+    <script>
+    /* sidebar-toggle.js — persists open/closed state across navigation */
+    (function () {
+
+      var STORAGE_KEY = 'sb_open';
+
+      function getOpenSet() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function saveOpenSet(set) {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(set)); } catch (e) {}
+      }
+
+      function findItems(toggle) {
+        var node = toggle.nextSibling;
+        while (node) {
+          if (node.nodeType === 1 && node.classList.contains('nav-section-items'))
+            return node;
+          node = node.nextSibling;
+        }
+        return null;
+      }
+
+      function toggleKey(toggle, index) {
+        var label = (toggle.querySelector('.nav-toggle-text') || toggle).textContent.trim().replace(/\s+/g, ' ');
+        return index + ':' + label;
+      }
+
+      function openSection(toggle, items, key, set) {
+        toggle.classList.add('open');
+        items.classList.add('open');
+        if (set) set[key] = true;
+      }
+
+      function closeSection(toggle, items, key, set) {
+        toggle.classList.remove('open');
+        items.classList.remove('open');
+        if (set) set[key] = false;
+      }
+
+      function init() {
+        var sidebar = document.getElementById('wiki-sidebar');
+        var toggles = Array.prototype.slice.call(
+          document.querySelectorAll('.nav-section-toggle')
+        );
+
+        var activeIdx = -1;
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+          if (items.querySelector('.nav-link.active')) {
+            activeIdx = idx;
+          }
+        });
+
+        var savedSet = getOpenSet();
+        var openSet = savedSet || {};
+
+        if (activeIdx !== -1) {
+          openSet[toggleKey(toggles[activeIdx], activeIdx)] = true;
+        }
+
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+
+          var key = toggleKey(toggle, idx);
+          var shouldOpen = openSet[key] === true;
+
+          if (shouldOpen) {
+            toggle.classList.add('open');
+            items.classList.add('open');
+          }
+
+          toggle.addEventListener('click', function () {
+            var nowOpen = toggle.classList.contains('open');
+            if (nowOpen) {
+              closeSection(toggle, items, key, openSet);
+            } else {
+              openSection(toggle, items, key, openSet);
+            }
+            saveOpenSet(openSet);
+          });
+        });
+
+        saveOpenSet(openSet);
+
+        /* Restore sidebar scroll position after sections are expanded so the
+           scroll height is correct when we apply scrollTop. */
+        if (sidebar) {
+          try {
+            var savedScroll = sessionStorage.getItem('sb_scroll');
+            if (savedScroll !== null) { sidebar.scrollTop = parseInt(savedScroll, 10) || 0; }
+          } catch (_e) {}
+        }
+
+        window.addEventListener('pagehide', function () {
+          saveOpenSet(openSet);
+          if (sidebar) {
+            try { sessionStorage.setItem('sb_scroll', String(sidebar.scrollTop)); } catch (_e) {}
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+    </script>
+    <script>
+    /* nav-tracking.js — only stamps sessionStorage when clicking a source-file link
+       that lives inside the "Source Files" disclosure section, not from sidebar or cards. */
+    (function () {
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href.indexOf('sources/') === -1) return;
+        /* Only set referrer when the click originates from inside the Source Files
+           disclosure (.source-files-disclosure). Any other path — sidebar, cards,
+           direct navigation — must not set a referrer. */
+        if (!link.closest('.source-files-disclosure')) return;
+        try {
+          sessionStorage.setItem('wiki_referrer', JSON.stringify({
+            href: location.href,
+            title: document.title,
+            file: location.pathname.split('/').pop()
+          }));
+        } catch (_e) {}
+      });
+    })();
+    </script>
+    <footer class="wiki-footer">Made by IBM Bob Premium Package for Z</footer>
+</body>
+</html>
