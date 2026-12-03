@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Configuration Reference - Bank of Z — IBM Z Banking Application</title>
+    <title>Configuration Reference - Bank of Z – Architecture and Developer Knowledge Base</title>
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/mermaid.js"></script>
     <script>
@@ -23,7 +23,7 @@
 <body>
     <header class="header">
         <div class="header-left">
-            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Banking Application</a></span>
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z – Architecture and Developer Knowledge Base</a></span>
         </div>
         <div class="header-right">
         </div>
@@ -45,7 +45,7 @@
         <div class="nav-group-label">Application Documentation</div>
         <div class="nav-section">
             <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">About Bank of Z</span>
+                <span class="nav-toggle-text">Overview</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -53,9 +53,8 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="about-overview.html" class="nav-link" data-page-id="about-overview">What is Bank of Z?</a>
-                <a href="about-purpose.html" class="nav-link" data-page-id="about-purpose">Purpose &amp; Use Cases</a>
-                <a href="about-capabilities.html" class="nav-link" data-page-id="about-capabilities">Key Capabilities</a>
+                <a href="project-overview.html" class="nav-link" data-page-id="project-overview">Project Overview and Purpose</a>
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">High-Level Architecture Overview</a>
             </div>
         </div>
         <div class="nav-section">
@@ -68,10 +67,11 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
-                <a href="installation-setup.html" class="nav-link" data-page-id="installation-setup">Installation &amp; Deployment</a>
-                <a href="local-tools.html" class="nav-link" data-page-id="local-tools">Local Tools Setup</a>
-                <a href="verification.html" class="nav-link" data-page-id="verification">Verification &amp; Smoke Testing</a>
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites and Installation Overview</a>
+                <a href="local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Development Tools Setup</a>
+                <a href="environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
+                <a href="deployment-options.html" class="nav-link" data-page-id="deployment-options">Deployment Options</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verifying the Installation</a>
             </div>
         </div>
         <div class="nav-section">
@@ -84,15 +84,15 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
                 <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
-                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
-                <a href="build-deployment.html" class="nav-link" data-page-id="build-deployment">Build &amp; Deployment Pipeline</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application and Transaction Flow</a>
+                <a href="build-and-deployment-architecture.html" class="nav-link" data-page-id="build-and-deployment-architecture">Build and Deployment Architecture</a>
+                <a href="cics-program-catalog.html" class="nav-link" data-page-id="cics-program-catalog">CICS COBOL Program Catalog</a>
             </div>
         </div>
         <div class="nav-section">
             <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Program Reference</span>
+                <span class="nav-toggle-text">Development Guide</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -100,41 +100,11 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="cics-ui-programs.html" class="nav-link" data-page-id="cics-ui-programs">CICS Online (UI) Programs</a>
-                <a href="cics-service-programs.html" class="nav-link" data-page-id="cics-service-programs">CICS Service &amp; Backend Programs</a>
-                <a href="cics-credit-agency.html" class="nav-link" data-page-id="cics-credit-agency">Credit Agency Integration</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Development Workflows</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflow Overview</a>
-                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
-                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
-                <a href="best-practices.html" class="nav-link" data-page-id="best-practices">Development Best Practices</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Tutorials</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="tutorial-deploy.html" class="nav-link" data-page-id="tutorial-deploy">Tutorial: Deploy Bank of Z</a>
-                <a href="tutorial-cics-enhancement.html" class="nav-link" data-page-id="tutorial-cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
-                <a href="tutorial-incremental-build.html" class="nav-link" data-page-id="tutorial-incremental-build">Tutorial: Incremental Build</a>
-                <a href="tutorial-debug.html" class="nav-link" data-page-id="tutorial-debug">Tutorial: Debug a CICS Transaction</a>
+                <a href="development-workflows.html" class="nav-link" data-page-id="development-workflows">Development Workflows</a>
+                <a href="workflow-comparison-and-best-practices.html" class="nav-link" data-page-id="workflow-comparison-and-best-practices">Workflow Comparison and Best Practices</a>
+                <a href="tutorial-deploy-and-build.html" class="nav-link" data-page-id="tutorial-deploy-and-build">Tutorials: Deploying and Incremental Builds</a>
+                <a href="tutorial-cics-debug-and-enhancement.html" class="nav-link" data-page-id="tutorial-cics-debug-and-enhancement">Tutorials: CICS Debugging and Enhancement</a>
+                <a href="devops-pipeline-explained.html" class="nav-link" data-page-id="devops-pipeline-explained">DevOps Pipeline Explained</a>
             </div>
         </div>
         <div class="nav-section">
@@ -149,8 +119,22 @@
             <div class="nav-section-items open">
                 <a href="configuration-reference.html" class="nav-link active" data-page-id="configuration-reference">Configuration Reference</a>
                 <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="repository-structure-and-scripts.html" class="nav-link" data-page-id="repository-structure-and-scripts">Repository Structure and Scripts</a>
                 <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
-                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Troubleshooting</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="troubleshooting-guide.html" class="nav-link" data-page-id="troubleshooting-guide">Troubleshooting Guide</a>
+                <a href="omen-abend-fix.html" class="nav-link" data-page-id="omen-abend-fix">Fixing the OMEN Transaction Abend</a>
             </div>
         </div>
         <div class="nav-divider"></div>
@@ -205,10 +189,10 @@
                             </span>
                         </button>
                         <div class="nav-section-items">
-                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
-                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
-                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
                             <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
                         </div>
                     </div>
                     </div>
@@ -250,127 +234,168 @@
             <div class="page-container">
                 <div class="content-layout">
                     <div class="prose">
-                        
+                        <details class="source-files-disclosure">
+            <summary>
+                <svg class="sf-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Source Files
+                <span style="margin-left:4px;font-size:11px;color:var(--fg-subtle)">(1)</span>
+            </summary>
+            <div class="source-files-body">
+                <ul class="source-files-list">
+            <li><a href="../sources/docs/about-bank-of-z/index.html">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+                    <path d="M4 2h6l4 4v8a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M10 2v4h4" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                index
+            </a></li>
+                </ul>
+            </div>
+        </details>
                         <h1 id="configuration-reference" tabindex="-1">Configuration Reference</h1>
+<p>Bank of Z uses a single YAML file, <code>.setup/config/config.yaml</code>, to hold the environment-specific settings for setup, build, and deployment. This page documents the file’s structure, the required <code>global</code> settings and their defaults, the optional configuration sections, variable expansion, and the validation rules applied before setup runs.</p>
 <h2 id="1-overview" tabindex="-1">1. Overview</h2>
-<p>Bank of Z uses a single YAML file, <code>.setup/config/config.yaml</code>, to define the environment-specific settings for setup, build, and deployment. The setup scripts, middleware configuration, and supporting tools (DBB, zBuilder, Wazi Deploy, ZCodeScan, TAZ, and others) all read this file.</p>
-<p>The configuration file supports:</p>
+<p>The configuration file uses YAML format and supports variable expansion to simplify configuration management. It supports:</p>
 <ul>
-<li>Hierarchical configuration using YAML sections.</li>
-<li>Variable expansion using the <code>{{section.key}}</code> template syntax. Older examples use <code>${section.key}</code>.</li>
-<li>Environment variable references using <code>${ENV_VAR}</code>.</li>
-<li>Comments using the <code>#</code> character.</li>
+<li>Hierarchical configuration using YAML sections</li>
+<li>Variable expansion using the <code>{{section.key}}</code> syntax</li>
+<li>Environment variable references using the <code>${ENV_VAR}</code> syntax</li>
+<li>Comments using the <code>#</code> character</li>
 </ul>
-<p>Most users only edit the <strong>global</strong> section. Unless otherwise noted, the other values are template references to <code>global</code> and don’t need changes.</p>
-<p>This page covers:</p>
-<ul>
-<li>The system architecture and how the configuration is consumed.</li>
-<li>Every setting in the <code>global</code> section, with its default value.</li>
-<li>The supporting configuration sections.</li>
-<li>Variable expansion and environment variables.</li>
-<li>Validation rules and troubleshooting.</li>
-</ul>
-<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
-<h3 id="21-configuration-components" tabindex="-1">2.1 Configuration Components</h3>
-<p><code>config.yaml</code> is the central source of truth. The <code>global</code> section holds shared values. Tool-specific sections reference those values through template expansion. Sensitive values come from environment variables at runtime.</p>
+<p>This page is part of the <strong>Reference</strong> section of the Bank of Z documentation. That section holds technical information that supports the installation, configuration, development, and maintenance of Bank of Z. Its other pages cover the repository structure, commonly used commands, and the glossary of terms.</p>
+<h3 id="11-reference-section-context" tabindex="-1">1.1 Reference Section Context</h3>
 <div class="mermaid">
 graph TD
-    A[config.yaml] --> B[global section]
-    A --> C[Tool sections]
-    B --> D[Sandbox and Application]
-    B --> E[Tool Locations]
-    B --> F[z/OS System]
-    B --> G[Middleware: CICS, IMS, Db2]
-    B --> H[Ports: z/OS Connect, Frontend]
-    C --> I[sandbox / app]
-    C --> J[dbb / zbuilder]
-    C --> K[zconfig / zcodescan]
-    C --> L[wazideploy / taz]
-    C --> M[cics / repositories]
-    N[Environment Variables] --> A
-    A --> O[Setup Scripts]
-    O --> P[Build]
-    O --> Q[Deployment]
+    R[Reference Section] --> C[Configuration Reference]
+    R --> S[Repository Structure]
+    R --> M[Commands Reference]
+    R --> G[Glossary]
+    C --> F[".setup/config/config.yaml"]
 </div>
-<p>The diagram shows these relationships:</p>
-<ul>
-<li><strong>Environment variables</strong> supply credentials and the current user.</li>
-<li>The <strong>global section</strong> feeds the tool sections through variable expansion.</li>
-<li>The <strong>setup scripts</strong> read the resolved configuration and drive the build and deployment stages.</li>
-</ul>
-<h3 id="22-configuration-processing-sequence" tabindex="-1">2.2 Configuration Processing Sequence</h3>
-<p>The setup process loads the file, resolves variables, and validates the result before it does any work.</p>
+<p>This page covers the Configuration Reference. It describes the settings and environment options in <code>config.yaml</code>. The other pages describe the repository layout, command lookup, and terminology.</p>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<p><code>config.yaml</code> is the single source of environment configuration. The setup scripts, middleware configuration, and supporting tools all read the values in its <code>global</code> section. Other sections configure individual tools and services.</p>
+<div class="mermaid">
+graph TD
+    CFG[".setup/config/config.yaml"] --> GLOBAL[global section]
+    CFG --> SECT[Additional sections]
+
+    GLOBAL --> SETUP[Setup scripts]
+    GLOBAL --> MW[Middleware]
+    GLOBAL --> TOOLS[Supporting tools]
+
+    MW --> CICS[CICS]
+    MW --> IMS[IMS]
+    MW --> DB2[DB2]
+    MW --> ZOSC[z/OS Connect]
+
+    SECT --> SB[sandbox]
+    SECT --> APP[app]
+    SECT --> DBB[dbb]
+    SECT --> REPO[repositories]
+    SECT --> ZB[zBuilder]
+    SECT --> ZCF[zconfig]
+    SECT --> ZCS[ZCodeScan]
+    SECT --> WD[Wazi Deploy]
+    SECT --> TAZ[TAZ]
+</div>
+<h3 id="21-configuration-layers" tabindex="-1">2.1 Configuration Layers</h3>
+<p>The values come from three places, and they are resolved in this order of concern:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Syntax</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Literal values</td>
+<td><code>key: value</code></td>
+<td>Fixed defaults such as ports and dataset qualifiers</td>
+</tr>
+<tr>
+<td>Section references</td>
+<td><code>{{section.key}}</code></td>
+<td>Derive one value from another, for example <code>app_hlq</code> from <code>app_base_name</code></td>
+</tr>
+<tr>
+<td>Environment variables</td>
+<td><code>${ENV_VAR}</code></td>
+<td>Supply runtime or sensitive values, for example the current user ID or credentials</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-processing-flow" tabindex="-1">2.2 Processing Flow</h3>
 <div class="mermaid">
 sequenceDiagram
-    participant User
-    participant Setup as Setup Scripts
-    participant Config as config.yaml
-    participant Env as Environment Variables
-    participant Tools as Build and Deploy Tools
+    participant U as User
+    participant S as Setup Process
+    participant C as config.yaml
+    participant E as Environment
 
-    User->>Env: export IMS_USER, CICS_USER, ...
-    User->>Setup: Run setup
-    Setup->>Config: Load YAML
-    Setup->>Config: Resolve template references
-    Setup->>Env: Resolve ${ENV_VAR} references
-    Env-->>Setup: Values
-    Setup->>Setup: Validate configuration
-    alt Validation fails
-        Setup-->>User: Report configuration error
-    else Validation succeeds
-        Setup->>Tools: Run build and deployment
-        Tools-->>User: Results
+    U->>S: Run setup
+    S->>C: Read configuration
+    C-->>S: Sections and values
+    S->>S: Resolve section references
+    S->>E: Resolve environment variables
+    E-->>S: Values (user IDs, credentials)
+    S->>S: Validate configuration
+    alt Validation passes
+        S-->>U: Continue with build and deployment
+    else Validation fails
+        S-->>U: Report configuration issue
     end
 </div>
-<h3 id="23-entity-relationships" tabindex="-1">2.3 Entity Relationships</h3>
-<p>Several settings are derived from others, so a change to one value can affect many others.</p>
+<p>Setup reads the file, resolves variables, and validates the result before it starts. Correcting configuration errors at this stage helps prevent later build and deployment failures.</p>
+<h2 id="3-configuration-file-structure" tabindex="-1">3. Configuration File Structure</h2>
+<h3 id="31-file-location-and-format" tabindex="-1">3.1 File Location and Format</h3>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Path</td>
+<td><code>.setup/config/config.yaml</code></td>
+</tr>
+<tr>
+<td>Format</td>
+<td>YAML</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td><code>#</code></td>
+</tr>
+<tr>
+<td>Variable expansion</td>
+<td><code>{{section.key}}</code></td>
+</tr>
+<tr>
+<td>Environment variables</td>
+<td><code>${ENV_VAR}</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-entity-relationships" tabindex="-1">3.2 Entity Relationships</h3>
 <div class="mermaid">
 graph LR
-    sandbox_root --> java_home
-    sandbox_root --> zconfig_home
-    sandbox_root --> zcb_home
-    sandbox_root --> dbb_home
-    sandbox_root --> gradle_home
-    app_base_name --> app_hlq
-    zos_admin_user --> zosconnect_task_user
-    zos_admin_user --> frontend_task_user
-    db2_ssid --> db2_runlib
-    ZOS_CURRENT_USER[ENV: ZOS_CURRENT_USER] --> zos_current_user
-    zos_current_user --> db2_sqlid
+    global --> |sandbox_root| sandbox
+    global --> |app_base_name| app
+    global --> |tool paths| dbb
+    global --> |zos_admin_user| GUI[GUI and Frontend task users]
+    global --> |db2_ssid| DB2[DB2 settings]
+    global --> |zos_current_user| DB2
 </div>
-<h2 id="3-configuration-file-basics" tabindex="-1">3. Configuration File Basics</h2>
-<h3 id="31-file-location-and-editing" tabindex="-1">3.1 File Location and Editing</h3>
-<p>Edit <code>.setup/config/config.yaml</code> in your local clone of the repository. Update the values in the <code>global</code> section to match your environment.</p>
-<h3 id="32-variable-expansion" tabindex="-1">3.2 Variable Expansion</h3>
-<p>Configuration values can reference other configuration entries. References are resolved during setup processing, and they can be recursive. A variable can refer to another variable.</p>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">YAML</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-yaml">sandbox:
-  path: /usr/local/sandboxes/bank-of-z
-
-dbb:
-  dbb_build: ${sandbox.path}/Bank-of-Z/.setup/build
-  dbb_cwd: ${sandbox.path}/Bank-of-Z/</code></pre>
-</div>
-<h3 id="33-environment-variable-references" tabindex="-1">3.3 Environment Variable References</h3>
-<p>Reference environment variables with <code>${ENV_VAR}</code>. The variable must be set before you run setup.</p>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">YAML</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-yaml">cics:
-  user: ${CICS_USER}
-  password: ${CICS_PASSWORD}</code></pre>
-</div>
-<blockquote>
-<p><strong>Note:</strong> Use environment variables for sensitive information such as credentials.</p>
-</blockquote>
-<h2 id="4-global-section-settings" tabindex="-1">4. Global Section Settings</h2>
-<p>The <code>global</code> section contains the primary values required to configure the Bank of Z environment. The setup scripts, middleware, and supporting tools share these settings. They may change when middleware or tools are updated.</p>
+<p>Several <code>global</code> values are derived from other <code>global</code> values. For example, <code>app_hlq</code> comes from <code>app_base_name</code>, <code>db2_runlib</code> from <code>db2_ssid</code>, and <code>db2_sqlid</code> from <code>zos_current_user</code>. Changing one base value therefore changes everything derived from it.</p>
+<h2 id="4-required-settings" tabindex="-1">4. Required Settings</h2>
+<p>The <strong>global</strong> section contains the primary configuration values required to configure the Bank of Z environment. These settings are shared across the setup scripts, middleware, and supporting tools.</p>
 <h3 id="41-sandbox" tabindex="-1">4.1 Sandbox</h3>
 <table>
 <thead>
@@ -497,6 +522,7 @@ dbb:
 </tr>
 </tbody>
 </table>
+<p><strong>Note:</strong> The documented default for <code>java_home</code> references <code>{{ sandbox.root }}</code>. The other sandbox-relative tool paths reference <code>{{ global.sandbox_root }}</code>. Check that the reference resolves correctly in your environment.</p>
 <h3 id="44-zos-system" tabindex="-1">4.4 z/OS System</h3>
 <table>
 <thead>
@@ -574,7 +600,8 @@ dbb:
 </tr>
 </tbody>
 </table>
-<h3 id="45-gui-zos-connect" tabindex="-1">4.5 GUI (z/OS Connect)</h3>
+<p><code>zos_current_user</code> is read from the <code>ZOS_CURRENT_USER</code> environment variable. It must be set before setup runs.</p>
+<h3 id="45-gui" tabindex="-1">4.5 GUI</h3>
 <table>
 <thead>
 <tr>
@@ -692,7 +719,7 @@ dbb:
 </tr>
 </tbody>
 </table>
-<h3 id="49-db2" tabindex="-1">4.9 Db2</h3>
+<h3 id="49-db2" tabindex="-1">4.9 DB2</h3>
 <table>
 <thead>
 <tr>
@@ -705,356 +732,93 @@ dbb:
 <tr>
 <td><code>db2_hlq</code></td>
 <td><code>DB2V13</code></td>
-<td>Db2 high-level qualifier</td>
+<td>DB2 high-level qualifier</td>
 </tr>
 <tr>
 <td><code>db2_dsntep</code></td>
 <td><code>DSNTEP13</code></td>
-<td>Db2 DSNTEP program name</td>
+<td>DB2 DSNTEP program name</td>
 </tr>
 <tr>
 <td><code>db2_ssid</code></td>
 <td><code>DBD1</code></td>
-<td>Db2 subsystem ID</td>
+<td>DB2 subsystem ID</td>
 </tr>
 <tr>
 <td><code>db2_runlib</code></td>
 <td><code>{{ global.db2_ssid }}.RUNLIB.LOAD</code></td>
-<td>Db2 RUNLIB dataset</td>
+<td>DB2 RUNLIB dataset</td>
 </tr>
 <tr>
 <td><code>db2_sqlid</code></td>
 <td><code>{{ global.zos_current_user }}</code></td>
-<td>Db2 SQL ID</td>
+<td>DB2 SQL ID</td>
 </tr>
 <tr>
 <td><code>db2_java_dir</code></td>
 <td><code>/usr/lpp/db2d10</code></td>
-<td>Db2 Java installation path</td>
+<td>DB2 Java installation path</td>
 </tr>
 <tr>
 <td><code>db2_grants</code></td>
 <td><code>CICSUSER</code></td>
-<td>List of Db2 grantees</td>
+<td>List of DB2 grantees</td>
 </tr>
 </tbody>
 </table>
-<h3 id="410-complete-global-example" tabindex="-1">4.10 Complete Global Example</h3>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">YAML</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-yaml"># Global properties
-# - Shared by middleware/tools
-# - Subject to change with middleware/tools updates
-global:
-
-  # Sandbox
-  sandbox_root: &quot;/usr/local/sandboxes&quot;
-
-  # Application
-  app_base_name: &quot;BANKZ&quot;
-  app_hlq: &quot;{{ global.app_base_name }}&quot;
-  app_short_name: &quot;BOZ&quot; # Maximum 3 characters
-  app_version: &quot;0&quot;
-  app_release: &quot;1&quot;
-  app_modification: &quot;0&quot;
-
-  # Tools
-  java_home: &quot;{{ sandbox.root }}/tools/J21.0_64&quot;
-  python_home: &quot;/usr/lpp/IBM/cyp/v3r14/pyz&quot;
-  zoau_home: &quot;/usr/lpp/IBM/zoau&quot;
-  zconfig_home: &quot;{{ global.sandbox_root }}/tools/zconfig&quot;
-  zcb_home: &quot;{{ global.sandbox_root }}/tools/zrb/cics-resource-builder-1.0.6&quot;
-  dbb_home: &quot;{{ global.sandbox_root }}/tools/dbb&quot;
-  gradle_home: &quot;{{ global.sandbox_root }}/tools/gradle-9.5.1&quot;
-  zcodescan_home: &quot;/global/opt/pyenv/akf&quot;
-  wazideploy_home: &quot;/global/opt/pyenv/gdp&quot;
-  zosconnect_home: &quot;/usr/lpp/IBM/zosconnect&quot;
-  liberty_home: &quot;/usr/lpp/liberty_zos/25.0.0.9&quot;
-
-  # z/OS System
-  zos_admin_user: &quot;IBMUSER&quot;
-  zos_current_user: &quot;${ZOS_CURRENT_USER}&quot;
-  zos_ca_label: &quot;VSICA&quot;
-  zos_keyring: &quot;BOZRING&quot;
-  sys_proclib: &quot;SYS1.PROCLIB&quot;
-  tcpip_hlq: &quot;TCPIP&quot;
-  asm_hlq: &quot;ASM&quot;
-  igzxjni2: &quot;/usr/lpp/IBM/cobol/igyv6r5/lib/igzxjni2.x&quot;
-  igy_hlq: &quot;IGY.V6R5M0&quot;
-  fel_hlq: &quot;FEL&quot;
-  ipv_hlq: &quot;IPV&quot;
-  pli_hlq: &quot;PLI.V6R2M0&quot;
-  debug_hlq: &quot;EQAW&quot;
-
-  # GUI
-  zosconnect_http_port: 9080
-  zosconnect_https_port: 9444
-  zosconnect_task_user: &quot;{{ global.zos_admin_user }}&quot;
-
-  # Frontend
-  frontend_http_port: 9081
-  frontend_https_port: 9445
-  frontend_task_user: &quot;{{ global.zos_admin_user}}&quot;
-
-  # CICS
-  cics_hlq: &quot;CICSTS63&quot;
-  cics_uss_dir: &quot;/usr/lpp/cicsts/cicsts63&quot;
-  cics_sec: &quot;YES&quot;
-
-  # IMS
-  ims_disabled: &quot;false&quot;
-  ims_sys_hlq: &quot;IMSV15&quot;
-  ims_java_dir: &quot;/usr/lpp/ims/imsjava&quot;
-  ims_datastore: &quot;IMS2&quot;
-  ims_dfsplex: &quot;PLEX2&quot;
-
-  # DB2
-  db2_hlq: &quot;DB2V13&quot;
-  db2_dsntep: &quot;DSNTEP13&quot;
-  db2_ssid: &quot;DBD1&quot;
-  db2_runlib: &quot;{{ global.db2_ssid }}.RUNLIB.LOAD&quot;
-  db2_sqlid: &quot;{{ global.zos_current_user }}&quot;
-  db2_java_dir: &quot;/usr/lpp/db2d10&quot;
-  db2_grants:
-  - &quot;CICSUSER&quot;</code></pre>
+<h3 id="410-derived-value-dependencies" tabindex="-1">4.10 Derived Value Dependencies</h3>
+<div class="mermaid">
+graph TD
+    app_base_name --> app_hlq
+    sandbox_root --> zconfig_home
+    sandbox_root --> zcb_home
+    sandbox_root --> dbb_home
+    sandbox_root --> gradle_home
+    zos_admin_user --> zosconnect_task_user
+    zos_admin_user --> frontend_task_user
+    db2_ssid --> db2_runlib
+    ZOS_CURRENT_USER[ENV: ZOS_CURRENT_USER] --> zos_current_user
+    zos_current_user --> db2_sqlid
 </div>
-<blockquote>
-<p><strong>Note:</strong> The default for <code>java_home</code> references <code>{{ sandbox.root }}</code>, which is the <code>sandbox</code> section. Most other path defaults reference <code>{{ global.sandbox_root }}</code>.</p>
-</blockquote>
 <h2 id="5-section-settings" tabindex="-1">5. Section Settings</h2>
-<p>Besides <code>global</code>, <code>config.yaml</code> defines tool-specific sections. Their values are usually template references to <code>global</code>. You only need to change them if your environment uses non-default values.</p>
-<table>
-<thead>
-<tr>
-<th>Section</th>
-<th>Purpose</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>sandbox</code></td>
-<td>Root directory on z/OS UNIX System Services (USS) where Bank of Z components are installed</td>
-</tr>
-<tr>
-<td><code>app</code></td>
-<td>Application naming conventions for datasets, resources, and deployment artifacts</td>
-</tr>
-<tr>
-<td><code>dbb</code></td>
-<td>Identifies the IBM Dependency Based Build (DBB) installation</td>
-</tr>
-<tr>
-<td><code>repositories</code></td>
-<td>Repositories cloned during setup</td>
-</tr>
-<tr>
-<td><code>zbuilder</code></td>
-<td>Location of the zBuilder source and deployment artifacts</td>
-</tr>
-<tr>
-<td><code>zconfig</code></td>
-<td>z/OS configuration tooling settings</td>
-</tr>
-<tr>
-<td><code>zcodescan</code></td>
-<td>Static code analysis settings</td>
-</tr>
-<tr>
-<td><code>wazideploy</code></td>
-<td>Deployment automation settings for Wazi Deploy</td>
-</tr>
-<tr>
-<td><code>taz</code></td>
-<td>Automated unit testing and test execution settings</td>
-</tr>
-<tr>
-<td><code>cics</code></td>
-<td>CICS connection information for automation and deployment tasks</td>
-</tr>
-</tbody>
-</table>
-<p>Depending on your environment and tooling requirements, you can define additional sections.</p>
-<p>The examples below use the earlier section-based format. Use them to understand how the sections relate to the <code>global</code> settings.</p>
+<p>Besides <code>global</code>, the configuration file can define sections for individual tools and services. Depending on your environment and tooling requirements, you can define additional sections.</p>
 <h3 id="51-sandbox-configuration" tabindex="-1">5.1 Sandbox Configuration</h3>
+<p>The <code>sandbox</code> section defines the root directory on z/OS UNIX System Services (USS) where Bank of Z components are installed.</p>
+<h3 id="52-application-configuration" tabindex="-1">5.2 Application Configuration</h3>
+<p>The <code>app</code> section defines application naming conventions used for datasets, resources, and deployment artifacts.</p>
+<h3 id="53-dbb-configuration" tabindex="-1">5.3 DBB Configuration</h3>
+<p>The <code>dbb</code> section identifies the IBM Dependency Based Build (DBB) installation.</p>
+<h3 id="54-repository-configuration" tabindex="-1">5.4 Repository Configuration</h3>
+<p>Defines repositories that are cloned during setup.</p>
+<h3 id="55-zbuilder-configuration" tabindex="-1">5.5 zBuilder Configuration</h3>
+<p>Defines where zBuilder source and deployment artifacts are located.</p>
+<h3 id="56-zconfig-configuration" tabindex="-1">5.6 zconfig Configuration</h3>
+<p>Defines settings for z/OS configuration tooling.</p>
+<h3 id="57-zcodescan-configuration" tabindex="-1">5.7 ZCodeScan Configuration</h3>
+<p>Defines settings used for static code analysis.</p>
+<h3 id="58-wazi-deploy-configuration" tabindex="-1">5.8 Wazi Deploy Configuration</h3>
+<p>Defines deployment automation settings used by Wazi Deploy.</p>
+<h3 id="59-taz-configuration" tabindex="-1">5.9 TAZ Configuration</h3>
+<p>Defines settings for automated unit testing and test execution.</p>
+<h3 id="510-cics-configuration" tabindex="-1">5.10 CICS Configuration</h3>
+<p>Defines CICS connection information required for automation and deployment tasks.</p>
+<h2 id="6-variable-expansion" tabindex="-1">6. Variable Expansion</h2>
+<p>Configuration values can reference other configuration entries, which keeps shared values in one place.</p>
+<p><strong>Example:</strong></p>
 <div class="code-block">
   <div class="code-block-header">
     <span class="code-block-lang">YAML</span>
     <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
   </div>
   <pre><code class="language-yaml">sandbox:
-  path: /usr/local/sandboxes/bank-of-z</code></pre>
+  path: /usr/local/sandboxes/bank-of-z
+
+dbb:
+  dbb_build: ${sandbox.path}/Bank-of-Z/.setup/build</code></pre>
 </div>
-<p>This is the root directory on z/OS USS where all components are installed. It must be an absolute path. The user needs write permission, and the parent directory must exist. Use a dedicated sandbox directory.</p>
-<h3 id="52-application-configuration" tabindex="-1">5.2 Application Configuration</h3>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">YAML</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-yaml">app:
-  base_name: BANKZ
-  short_name: BOZ
-  zos_version: V0R1M0</code></pre>
-</div>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Rules</th>
-<th>Usage</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>base_name</code></td>
-<td>Maximum 8 characters, alphanumeric only</td>
-<td>Dataset high-level qualifier, for example <code>BANKZ.V0R1M0.LOAD</code> and <code>BANKZ.V0R1M0.COBCOPY</code></td>
-</tr>
-<tr>
-<td><code>short_name</code></td>
-<td>Short application identifier</td>
-<td>CICS region names and transaction IDs</td>
-</tr>
-<tr>
-<td><code>zos_version</code></td>
-<td>Format <code>V#R#M#</code> (Version, Release, Modification)</td>
-<td>Dataset names</td>
-</tr>
-</tbody>
-</table>
-<p>The current <code>global</code> section expresses the version as separate <code>app_version</code>, <code>app_release</code>, and <code>app_modification</code> values. It limits <code>app_short_name</code> to 3 characters. Earlier documentation allowed up to 4 characters for <code>short_name</code>. Follow the 3-character limit when you use the <code>global</code> section.</p>
-<h3 id="53-repository-configuration" tabindex="-1">5.3 Repository Configuration</h3>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">YAML</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-yaml">repositories:
-  - name: dbb
-    url: https://github.com/IBM/dbb.git
-    target_dir: dbb</code></pre>
-</div>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>name</code></td>
-<td>Repository identifier</td>
-</tr>
-<tr>
-<td><code>url</code></td>
-<td>Git clone URL (HTTPS or SSH)</td>
-</tr>
-<tr>
-<td><code>target_dir</code></td>
-<td>Directory name in the workspace</td>
-</tr>
-</tbody>
-</table>
-<p>You can list multiple repositories:</p>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">YAML</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-yaml">repositories:
-  - name: dbb
-    url: https://github.com/IBM/dbb.git
-    target_dir: dbb
-  - name: custom-tools
-    url: https://github.com/company/tools.git
-    target_dir: tools</code></pre>
-</div>
-<h3 id="54-dbb-configuration" tabindex="-1">5.4 DBB Configuration</h3>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">YAML</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-yaml">dbb:
-  dbb_home: /usr/lpp/IBM/dbb
-  java_home: /usr/lpp/java/java21/current_64</code></pre>
-</div>
-<ul>
-<li><code>dbb_home</code> is the DBB installation directory on z/OS. It must contain the DBB libraries and tools. Verify it with <code>ls $DBB_HOME/lib</code>.</li>
-<li><code>java_home</code> is the Java runtime for DBB. The minimum version is Java 8, and Java 11 or higher is recommended. Verify it with <code>$JAVA_HOME/bin/java -version</code>.</li>
-</ul>
-<h3 id="55-zbuilder-configuration" tabindex="-1">5.5 zBuilder Configuration</h3>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">YAML</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-yaml">zbuilder:
-  source_dir: build
-  target_dir: ${sandbox.path}/zBuilder
-  java_home: /usr/lpp/java/java21/current_64</code></pre>
-</div>
-<ul>
-<li><code>source_dir</code> is the local directory that contains the zBuilder framework. It is relative to the <code>.setup/</code> directory and holds <code>datasets.yaml</code>, language configurations, and similar files.</li>
-<li><code>target_dir</code> is the USS directory where zBuilder is deployed. It supports variable expansion and is created if it doesn’t exist.</li>
-<li><code>java_home</code> is the Java runtime for zBuilder. The minimum version is Java 17. It can point to the same Java as DBB.</li>
-</ul>
-<h3 id="56-zconfig-configuration" tabindex="-1">5.6 zconfig Configuration</h3>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">YAML</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-yaml">zconfig:
-  zconfig_home: /usr/local/sandboxes/tools/zconfig
-  zcb_home: /usr/local/sandboxes/tools/zrb/cics-resource-builder-1.0.6
-  java_home: /usr/lpp/java/java21/current_64</code></pre>
-</div>
-<p>You need this section if you use CICS Resource Builder or zconfig tools.</p>
-<h3 id="57-zcodescan-configuration" tabindex="-1">5.7 ZCodeScan Configuration</h3>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">YAML</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-yaml">zcodescan:
-  zcodescan_home: /global/opt/pyenv/akf
-  java_home: /usr/lpp/java/java21/current_64
-  src_folder: ${sandbox.path}/Bank-of-Z/src/base
-  output_folder: ${sandbox.path}/Bank-of-Z/zcodescan
-  src_encoding: IBM-1047</code></pre>
-</div>
-<p>You need this section if you run static code analysis scans.</p>
-<h3 id="58-wazi-deploy-configuration" tabindex="-1">5.8 Wazi Deploy Configuration</h3>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">YAML</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-yaml">wazideploy:
-  wazideploy_home: /global/opt/pyenv/gdp
-  deployment_method: ${sandbox.path}/dbb/WaziDeploy/zDeploy/deployment-configuration/deployment-method.yml
-  deployment_envfile: ${sandbox.path}/Bank-of-Z/.setup/deploy/Development.yml</code></pre>
-</div>
-<p>You need this section if you use Wazi Deploy for automated deployments.</p>
-<h3 id="59-taz-unit-test-configuration" tabindex="-1">5.9 TAZ Unit Test Configuration</h3>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">YAML</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-yaml">taz:
-  taz_home: /usr/local/sandboxes/tools/taz-280/test-cli
-  test_folder: ${sandbox.path}/Bank-of-Z/tests
-  proclib: SYS1.PROCLIB
-  library: ${app.base_name}.${app.zos_version}.LOAD</code></pre>
-</div>
-<p>You need this section if you run automated unit tests.</p>
-<h3 id="510-cics-configuration" tabindex="-1">5.10 CICS Configuration</h3>
+<p>Variables are resolved during setup processing.</p>
+<h3 id="61-environment-variables" tabindex="-1">6.1 Environment Variables</h3>
+<p>Environment variables can also be referenced:</p>
 <div class="code-block">
   <div class="code-block-header">
     <span class="code-block-lang">YAML</span>
@@ -1062,236 +826,126 @@ global:
   </div>
   <pre><code class="language-yaml">cics:
   user: ${CICS_USER}
-  password: ${CICS_PASSWORD}
-  cmci_port: 27100
-  ipic_port: 27114</code></pre>
+  password: ${CICS_PASSWORD}</code></pre>
 </div>
-<p>This section holds the CICS region connection details used for automation and deployment. Take the credentials from environment variables rather than storing them in the file.</p>
-<h2 id="6-environment-variables" tabindex="-1">6. Environment Variables</h2>
-<p>Set the following environment variables before you run the setup scripts. They keep credentials out of <code>config.yaml</code>.</p>
-<table>
-<thead>
-<tr>
-<th>Variable</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>IMS_USER</code></td>
-<td>IMS user ID</td>
-</tr>
-<tr>
-<td><code>IMS_PASSWORD</code></td>
-<td>IMS password</td>
-</tr>
-<tr>
-<td><code>CICS_USER</code></td>
-<td>CICS user ID</td>
-</tr>
-<tr>
-<td><code>CICS_PASSWORD</code></td>
-<td>CICS password</td>
-</tr>
-<tr>
-<td><code>ZOS_CURRENT_USER</code></td>
-<td>Current z/OS user ID, referenced by <code>zos_current_user</code></td>
-</tr>
-</tbody>
-</table>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">BASH</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-bash">export IMS_USER=&lt;your_ims_user&gt;
-export IMS_PASSWORD=&lt;your_ims_password&gt;
-
-export CICS_USER=&lt;your_cics_user&gt;
-export CICS_PASSWORD=&lt;your_cics_password&gt;</code></pre>
-</div>
-<p>Credentials for other tools can follow the same pattern. For example, ZCodeScan’s RSE API settings can use <code>${RESAPI_USER}</code> and <code>${RESAPI_PASSWORD}</code>.</p>
-<h3 id="61-zcodescan-configuration-file" tabindex="-1">6.1 ZCodeScan Configuration File</h3>
-<p>The static scan stage needs a separate ZCodeScan configuration file. Create it manually and encode it in <strong>ISO8859-1</strong>, because ZCodeScan can’t read files saved in IBM-1047 or UTF-8. Create <code>~/zcs_config_file.yml</code>, or the file named by <code>zcodescan.config_file</code> in <code>config.yaml</code>:</p>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">YAML</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-yaml">license_server:
-  url: https://127.0.0.1:8195
-  user: MYUSER
-  password: MY_PASSWORD
-  verify: false</code></pre>
-</div>
-<blockquote>
-<p><strong>Note:</strong> The password is encrypted automatically after the first scan. You only need to provide it in plain text the first time.</p>
-</blockquote>
-<h3 id="62-granting-permissions-for-non-ibmuser-accounts" tabindex="-1">6.2 Granting Permissions for Non-IBMUSER Accounts</h3>
-<p>If you aren’t using the <code>IBMUSER</code> user ID, grant your user ID permission to create Db2 database objects before you run the <code>environment</code> setup. Run this command as an administrator and replace <code>MYUSER</code> with your user ID:</p>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">BASH</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-bash">.setup/setup/grant-perm-user.sh MYUSER</code></pre>
-</div>
-<h2 id="7-environment-specific-configurations" tabindex="-1">7. Environment-Specific Configurations</h2>
-<p>You can maintain a separate configuration for each environment by changing the sandbox path and the application identity. The examples below use the section-based format.</p>
-<table>
-<thead>
-<tr>
-<th>Setting</th>
-<th>Development</th>
-<th>Test</th>
-<th>Production</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>sandbox.path</code></td>
-<td><code>/usr/local/sandboxes/dev/bank-of-z</code></td>
-<td><code>/usr/local/sandboxes/test/bank-of-z</code></td>
-<td><code>/usr/local/sandboxes/prod/bank-of-z</code></td>
-</tr>
-<tr>
-<td><code>app.base_name</code></td>
-<td><code>BANKZD</code></td>
-<td><code>BANKZT</code></td>
-<td><code>BANKZP</code></td>
-</tr>
-<tr>
-<td><code>app.short_name</code></td>
-<td><code>BOZD</code></td>
-<td><code>BOZT</code></td>
-<td><code>BOZP</code></td>
-</tr>
-<tr>
-<td><code>app.zos_version</code></td>
-<td><code>V0R1M0</code></td>
-<td><code>V0R2M0</code></td>
-<td><code>V1R0M0</code></td>
-</tr>
-</tbody>
-</table>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">YAML</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-yaml"># Development environment
-sandbox:
-  path: /usr/local/sandboxes/dev/bank-of-z
-
-app:
-  base_name: BANKZD
-  short_name: BOZD
-  zos_version: V0R1M0
-
-dbb:
-  dbb_home: /usr/lpp/IBM/dbb
-  java_home: /usr/lpp/java/java21/current_64</code></pre>
-</div>
-<p>A personal sandbox can also live in your home directory:</p>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">YAML</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-yaml">sandbox:
-  path: /u/userid/sandboxes/bank-of-z</code></pre>
-</div>
-<h2 id="8-validation-rules" tabindex="-1">8. Validation Rules</h2>
-<p>The setup process validates configuration values before it runs.</p>
+<p><strong>Note:</strong> Use environment variables for sensitive information such as credentials. This keeps secrets out of the configuration file.</p>
+<h3 id="62-resolution-flow" tabindex="-1">6.2 Resolution Flow</h3>
 <div class="mermaid">
 graph TD
-    A[Load config.yaml] --> B{Required settings present?}
-    B -- No --> X[Fail with error]
-    B -- Yes --> C{Variables resolvable?}
-    C -- No --> X
-    C -- Yes --> D{Valid absolute paths?}
-    D -- No --> X
-    D -- Yes --> E{Naming limits respected?}
-    E -- No --> X
-    E -- Yes --> F{Tool locations defined?}
-    F -- No --> X
-    F -- Yes --> G[Proceed with setup]
+    V[Configuration value] --> Q{Contains reference?}
+    Q -->|No| L[Use literal value]
+    Q -->|Section reference| S[Look up section.key in config.yaml]
+    Q -->|Environment variable| E[Read variable from environment]
+    S --> R[Resolved value]
+    E --> R
+    L --> R
 </div>
-<p>Validation includes:</p>
-<ul>
-<li>Required configuration settings are present.</li>
-<li>Referenced variables can be resolved. This includes no circular references.</li>
-<li>Paths use valid absolute path formats. They start with <code>/</code> and have no trailing slash.</li>
-<li>Application naming limits are respected. For example, the base name is at most 8 characters and the short name is within its limit.</li>
-<li>Required tool locations are defined.</li>
-</ul>
-<blockquote>
-<p><strong>Note:</strong> Correct configuration issues before you run setup. This helps prevent build and deployment failures.</p>
-</blockquote>
-<h2 id="9-troubleshooting" tabindex="-1">9. Troubleshooting</h2>
-<h3 id="91-configuration-file-not-found" tabindex="-1">9.1 Configuration File Not Found</h3>
-<p><strong>Cause:</strong> <code>config.yaml</code> is missing or in the wrong location.</p>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">BASH</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-bash"># Verify file exists
-ls -la .setup/config/config.yaml
-
-# Check you&#039;re in the right directory
-pwd</code></pre>
-</div>
-<h3 id="92-variable-reference-cannot-be-resolved" tabindex="-1">9.2 Variable Reference Cannot Be Resolved</h3>
-<p><strong>Cause:</strong> The referenced section or key doesn’t exist.</p>
+<p>The <code>global</code> section contains examples of all three cases:</p>
 <div class="code-block">
   <div class="code-block-header">
     <span class="code-block-lang">YAML</span>
     <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
   </div>
-  <pre><code class="language-yaml"># Bad: References non-existent section
-dbb:
-  build_dir: ${workspace.path}/build  # &#039;workspace&#039; doesn&#039;t exist
-
-# Good: Use correct section name
-dbb:
-  build_dir: ${sandbox.path}/build</code></pre>
+  <pre><code class="language-yaml"># Literal
+sandbox_root: /usr/local/sandboxes
+# Section reference (from the global defaults)
+app_hlq: {{ global.app_base_name }}
+# Environment variable (from the global defaults)
+zos_current_user: ${ZOS_CURRENT_USER}</code></pre>
 </div>
-<h3 id="93-invalid-path-format" tabindex="-1">9.3 Invalid Path Format</h3>
-<p><strong>Cause:</strong> The path isn’t absolute.</p>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">YAML</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-yaml"># Bad: Relative path
-sandbox:
-  path: sandboxes/bank-of-z
-
-# Good: Absolute path
-sandbox:
-  path: /usr/local/sandboxes/bank-of-z</code></pre>
-</div>
-<h2 id="10-next-steps" tabindex="-1">10. Next Steps</h2>
-<p>After you configure the environment, continue with one of the getting-started tutorials:</p>
+<h2 id="7-validation-rules" tabindex="-1">7. Validation Rules</h2>
+<p>The setup process validates configuration values before it runs. Validation checks that:</p>
 <ul>
-<li>Deploy Using Direct USS Access</li>
-<li>Deploy Using Zowe CLI</li>
-<li>Deploy Using GRUB</li>
+<li>Required configuration settings are present</li>
+<li>Referenced variables can be resolved</li>
+<li>Paths use valid absolute path formats</li>
+<li>Application naming limits are respected, such as <code>app_short_name</code>, which allows a maximum of 3 characters</li>
+<li>Required tool locations are defined</li>
 </ul>
-<p>Before you run setup, make sure your z/OS environment meets the prerequisites. In particular, the Db2 subsystem (<code>DBD1</code>) and the required RACF definitions must be in place.</p>
+<div class="mermaid">
+graph TD
+    START[Start setup] --> P[Required settings present?]
+    P -->|No| FAIL[Fail: fix configuration]
+    P -->|Yes| VR[Variables resolvable?]
+    VR -->|No| FAIL
+    VR -->|Yes| AP[Absolute path formats valid?]
+    AP -->|No| FAIL
+    AP -->|Yes| NL[Naming limits respected?]
+    NL -->|No| FAIL
+    NL -->|Yes| TL[Tool locations defined?]
+    TL -->|No| FAIL
+    TL -->|Yes| OK[Proceed with build and deployment]
+</div>
+<p><strong>Note:</strong> Correcting configuration issues before running setup helps prevent build and deployment failures.</p>
+<h2 id="8-quick-reference-summary" tabindex="-1">8. Quick Reference Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Key Settings</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sandbox</td>
+<td><code>sandbox_root</code></td>
+<td>Base for most tool paths</td>
+</tr>
+<tr>
+<td>Application</td>
+<td><code>app_base_name</code>, <code>app_hlq</code>, <code>app_short_name</code></td>
+<td>Short name is at most 3 characters</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td><code>java_home</code>, <code>dbb_home</code>, <code>gradle_home</code>, <code>zoau_home</code></td>
+<td>Several derive from the sandbox root</td>
+</tr>
+<tr>
+<td>z/OS system</td>
+<td><code>zos_admin_user</code>, <code>zos_current_user</code>, <code>zos_keyring</code></td>
+<td>The current user comes from <code>ZOS_CURRENT_USER</code></td>
+</tr>
+<tr>
+<td>GUI</td>
+<td><code>zosconnect_http_port</code>, <code>zosconnect_https_port</code></td>
+<td>Defaults 9080 and 9444</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td><code>frontend_http_port</code>, <code>frontend_https_port</code></td>
+<td>Defaults 9081 and 9445</td>
+</tr>
+<tr>
+<td>CICS</td>
+<td><code>cics_hlq</code>, <code>cics_uss_dir</code>, <code>cics_sec</code></td>
+<td>Security defaults to <code>YES</code></td>
+</tr>
+<tr>
+<td>IMS</td>
+<td><code>ims_disabled</code>, <code>ims_sys_hlq</code>, <code>ims_datastore</code></td>
+<td>IMS can be disabled with <code>ims_disabled</code></td>
+</tr>
+<tr>
+<td>DB2</td>
+<td><code>db2_ssid</code>, <code>db2_runlib</code>, <code>db2_sqlid</code>, <code>db2_grants</code></td>
+<td><code>db2_runlib</code> derives from <code>db2_ssid</code></td>
+</tr>
+</tbody>
+</table>
 
                         <div class="related-pages">
                             <p class="related-pages-title">Related Pages</p>
                             <div class="card-grid">
                                 
-            <a href="installation-setup.html" class="card">
-                <span class="card-title">Installation &amp; Deployment</span>
-                <span class="card-description">Step-by-step instructions for deploying Bank of Z, including direct, Zowe CLI, and GRUB deployment methods.</span>
+            <a href="environment-configuration.html" class="card">
+                <span class="card-title">Environment Configuration</span>
+                <span class="card-description">How to configure the target z/OS environment and project settings, including the earlier backup configuration notes.</span>
             </a>
             <a href="commands-reference.html" class="card">
                 <span class="card-title">Commands Reference</span>
-                <span class="card-description">Quick reference for all CLI commands, scripts, and JCL used to operate Bank of Z.</span>
+                <span class="card-description">A reference for the commands used to build, deploy and manage the project.</span>
             </a>
                             </div>
                         </div>
@@ -1299,65 +953,59 @@ sandbox:
                     <nav class="toc-panel" aria-label="On this page">
   <span class="toc-panel-label">On this page</span>
   <ul class="toc-list">
-<li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a>
+<ul>
+<li class="toc-level-3"><a href="#11-reference-section-context">1.1 Reference Section Context</a></li>
+</ul>
+</li>
 <li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
 <ul>
-<li class="toc-level-3"><a href="#21-configuration-components">2.1 Configuration Components</a></li>
-<li class="toc-level-3"><a href="#22-configuration-processing-sequence">2.2 Configuration Processing Sequence</a></li>
-<li class="toc-level-3"><a href="#23-entity-relationships">2.3 Entity Relationships</a></li>
+<li class="toc-level-3"><a href="#21-configuration-layers">2.1 Configuration Layers</a></li>
+<li class="toc-level-3"><a href="#22-processing-flow">2.2 Processing Flow</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#3-configuration-file-basics">3. Configuration File Basics</a>
+<li class="toc-level-2"><a href="#3-configuration-file-structure">3. Configuration File Structure</a>
 <ul>
-<li class="toc-level-3"><a href="#31-file-location-and-editing">3.1 File Location and Editing</a></li>
-<li class="toc-level-3"><a href="#32-variable-expansion">3.2 Variable Expansion</a></li>
-<li class="toc-level-3"><a href="#33-environment-variable-references">3.3 Environment Variable References</a></li>
+<li class="toc-level-3"><a href="#31-file-location-and-format">3.1 File Location and Format</a></li>
+<li class="toc-level-3"><a href="#32-entity-relationships">3.2 Entity Relationships</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#4-global-section-settings">4. Global Section Settings</a>
+<li class="toc-level-2"><a href="#4-required-settings">4. Required Settings</a>
 <ul>
 <li class="toc-level-3"><a href="#41-sandbox">4.1 Sandbox</a></li>
 <li class="toc-level-3"><a href="#42-application">4.2 Application</a></li>
 <li class="toc-level-3"><a href="#43-tools">4.3 Tools</a></li>
 <li class="toc-level-3"><a href="#44-zos-system">4.4 z/OS System</a></li>
-<li class="toc-level-3"><a href="#45-gui-zos-connect">4.5 GUI (z/OS Connect)</a></li>
+<li class="toc-level-3"><a href="#45-gui">4.5 GUI</a></li>
 <li class="toc-level-3"><a href="#46-frontend">4.6 Frontend</a></li>
 <li class="toc-level-3"><a href="#47-cics">4.7 CICS</a></li>
 <li class="toc-level-3"><a href="#48-ims">4.8 IMS</a></li>
-<li class="toc-level-3"><a href="#49-db2">4.9 Db2</a></li>
-<li class="toc-level-3"><a href="#410-complete-global-example">4.10 Complete Global Example</a></li>
+<li class="toc-level-3"><a href="#49-db2">4.9 DB2</a></li>
+<li class="toc-level-3"><a href="#410-derived-value-dependencies">4.10 Derived Value Dependencies</a></li>
 </ul>
 </li>
 <li class="toc-level-2"><a href="#5-section-settings">5. Section Settings</a>
 <ul>
 <li class="toc-level-3"><a href="#51-sandbox-configuration">5.1 Sandbox Configuration</a></li>
 <li class="toc-level-3"><a href="#52-application-configuration">5.2 Application Configuration</a></li>
-<li class="toc-level-3"><a href="#53-repository-configuration">5.3 Repository Configuration</a></li>
-<li class="toc-level-3"><a href="#54-dbb-configuration">5.4 DBB Configuration</a></li>
+<li class="toc-level-3"><a href="#53-dbb-configuration">5.3 DBB Configuration</a></li>
+<li class="toc-level-3"><a href="#54-repository-configuration">5.4 Repository Configuration</a></li>
 <li class="toc-level-3"><a href="#55-zbuilder-configuration">5.5 zBuilder Configuration</a></li>
 <li class="toc-level-3"><a href="#56-zconfig-configuration">5.6 zconfig Configuration</a></li>
 <li class="toc-level-3"><a href="#57-zcodescan-configuration">5.7 ZCodeScan Configuration</a></li>
 <li class="toc-level-3"><a href="#58-wazi-deploy-configuration">5.8 Wazi Deploy Configuration</a></li>
-<li class="toc-level-3"><a href="#59-taz-unit-test-configuration">5.9 TAZ Unit Test Configuration</a></li>
+<li class="toc-level-3"><a href="#59-taz-configuration">5.9 TAZ Configuration</a></li>
 <li class="toc-level-3"><a href="#510-cics-configuration">5.10 CICS Configuration</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#6-environment-variables">6. Environment Variables</a>
+<li class="toc-level-2"><a href="#6-variable-expansion">6. Variable Expansion</a>
 <ul>
-<li class="toc-level-3"><a href="#61-zcodescan-configuration-file">6.1 ZCodeScan Configuration File</a></li>
-<li class="toc-level-3"><a href="#62-granting-permissions-for-non-ibmuser-accounts">6.2 Granting Permissions for Non-IBMUSER Accounts</a></li>
+<li class="toc-level-3"><a href="#61-environment-variables">6.1 Environment Variables</a></li>
+<li class="toc-level-3"><a href="#62-resolution-flow">6.2 Resolution Flow</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#7-environment-specific-configurations">7. Environment-Specific Configurations</a></li>
-<li class="toc-level-2"><a href="#8-validation-rules">8. Validation Rules</a></li>
-<li class="toc-level-2"><a href="#9-troubleshooting">9. Troubleshooting</a>
-<ul>
-<li class="toc-level-3"><a href="#91-configuration-file-not-found">9.1 Configuration File Not Found</a></li>
-<li class="toc-level-3"><a href="#92-variable-reference-cannot-be-resolved">9.2 Variable Reference Cannot Be Resolved</a></li>
-<li class="toc-level-3"><a href="#93-invalid-path-format">9.3 Invalid Path Format</a></li>
-</ul>
-</li>
-<li class="toc-level-2"><a href="#10-next-steps">10. Next Steps</a></li>
+<li class="toc-level-2"><a href="#7-validation-rules">7. Validation Rules</a></li>
+<li class="toc-level-2"><a href="#8-quick-reference-summary">8. Quick Reference Summary</a></li>
 </ul>
 
 </nav>

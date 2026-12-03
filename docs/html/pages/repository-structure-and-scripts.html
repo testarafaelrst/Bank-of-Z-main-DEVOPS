@@ -1,0 +1,953 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repository Structure and Scripts - Bank of Z – Architecture and Developer Knowledge Base</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <script src="../assets/mermaid.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            flowchart: { useMaxWidth: true }
+        });
+    </script>
+
+    <!-- Prism.js for syntax highlighting (bundled — no CDN required) -->
+    <link rel="stylesheet" href="../assets/prism-tomorrow.css">
+    <script src="../assets/prism-core.js"></script>
+    <script src="../assets/prism-languages.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z – Architecture and Developer Knowledge Base</a></span>
+        </div>
+        <div class="header-right">
+        </div>
+    </header>
+    <div class="shell">
+        <aside class="sidebar" id="wiki-sidebar">
+            <nav>
+                
+        <div class="nav-home-wrap">
+            <a href="../../index.html" class="nav-home">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6.5L8 2l6 4.5V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6.5z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M6 15V9h4v6" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Application Documentation</div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Overview</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="project-overview.html" class="nav-link" data-page-id="project-overview">Project Overview and Purpose</a>
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">High-Level Architecture Overview</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Getting Started</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites and Installation Overview</a>
+                <a href="local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Development Tools Setup</a>
+                <a href="environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
+                <a href="deployment-options.html" class="nav-link" data-page-id="deployment-options">Deployment Options</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verifying the Installation</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Architecture</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application and Transaction Flow</a>
+                <a href="build-and-deployment-architecture.html" class="nav-link" data-page-id="build-and-deployment-architecture">Build and Deployment Architecture</a>
+                <a href="cics-program-catalog.html" class="nav-link" data-page-id="cics-program-catalog">CICS COBOL Program Catalog</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Development Guide</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="development-workflows.html" class="nav-link" data-page-id="development-workflows">Development Workflows</a>
+                <a href="workflow-comparison-and-best-practices.html" class="nav-link" data-page-id="workflow-comparison-and-best-practices">Workflow Comparison and Best Practices</a>
+                <a href="tutorial-deploy-and-build.html" class="nav-link" data-page-id="tutorial-deploy-and-build">Tutorials: Deploying and Incremental Builds</a>
+                <a href="tutorial-cics-debug-and-enhancement.html" class="nav-link" data-page-id="tutorial-cics-debug-and-enhancement">Tutorials: CICS Debugging and Enhancement</a>
+                <a href="devops-pipeline-explained.html" class="nav-link" data-page-id="devops-pipeline-explained">DevOps Pipeline Explained</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle open" type="button">
+                <span class="nav-toggle-text">Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items open">
+                <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
+                <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="repository-structure-and-scripts.html" class="nav-link active" data-page-id="repository-structure-and-scripts">Repository Structure and Scripts</a>
+                <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Troubleshooting</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="troubleshooting-guide.html" class="nav-link" data-page-id="troubleshooting-guide">Troubleshooting Guide</a>
+                <a href="omen-abend-fix.html" class="nav-link" data-page-id="omen-abend-fix">Fixing the OMEN Transaction Abend</a>
+            </div>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Program Documentation</div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">program</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">src</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+            <div class="nav-section">
+                <button class="nav-section-toggle" type="button">
+                    <span class="nav-toggle-text">base</span>
+                    <span class="nav-section-chevron">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+                <div class="nav-section-items">
+                <div class="nav-section">
+                    <button class="nav-section-toggle" type="button">
+                        <span class="nav-toggle-text">cics</span>
+                        <span class="nav-section-chevron">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="nav-section-items">
+                    <div class="nav-section">
+                        <button class="nav-section-toggle" type="button">
+                            <span class="nav-toggle-text">cobol</span>
+                            <span class="nav-section-chevron">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="nav-section-items">
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
+            </div>
+        </div>
+        </div>
+    </div>
+            </nav>
+        </aside>
+        <main class="main">
+            <div class="page-container">
+                <div class="content-layout">
+                    <div class="prose">
+                        
+                        <h1 id="repository-structure-and-scripts" tabindex="-1">Repository Structure and Scripts</h1>
+<h2 id="1-overview" tabindex="-1">1. Overview</h2>
+<p>The Bank of Z repository holds everything needed to build, deploy and document the application. That covers the application source, setup automation, build assets, deployment configuration and supporting documentation. This page describes the repository layout and the helper scripts, so you can find your way around the codebase.</p>
+<p>The repository has four main areas:</p>
+<ul>
+<li><strong>Application source (<code>src/</code>)</strong>: COBOL, BMS, IMS, z/OS Connect API and web frontend code.</li>
+<li><strong>Setup and pipeline automation (<code>.setup/</code>)</strong>: Scripts and configuration that provision, build and deploy Bank of Z on z/OS.</li>
+<li><strong>Tooling scripts (<code>scripts/</code>, <code>.vscode/</code>)</strong>: Helpers for installing IDE extensions and triggering automation from VS Code.</li>
+<li><strong>Documentation (<code>docs/</code>)</strong>: Product documentation and the scripts that manage it.</li>
+</ul>
+<h3 id="11-top-level-layout" tabindex="-1">1.1 Top-Level Layout</h3>
+<table>
+<thead>
+<tr>
+<th>Directory / File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/</code></td>
+<td>Application source code: COBOL, BMS, IMS, z/OS Connect APIs, and the web frontend</td>
+</tr>
+<tr>
+<td><code>.setup/</code></td>
+<td>All automation for provisioning, building, and deploying Bank of Z</td>
+</tr>
+<tr>
+<td><code>.vscode/</code></td>
+<td>VS Code task definitions for triggering setup and pipeline scripts</td>
+</tr>
+<tr>
+<td><code>scripts/</code></td>
+<td>Utility scripts for downloading and installing IDE extensions</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>Product documentation</td>
+</tr>
+<tr>
+<td><code>zcodescan/</code></td>
+<td>ZCodeScan configuration for static analysis</td>
+</tr>
+<tr>
+<td><code>dbb-app.yaml</code></td>
+<td>DBB application descriptor</td>
+</tr>
+<tr>
+<td><code>zapp.yaml</code></td>
+<td>z/OS application manifest</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<p>The repository separates <em>what</em> is built (<code>src/</code>) from <em>how</em> it is provisioned, built and deployed (<code>.setup/</code>). Developer tooling (<code>.vscode/</code>, <code>scripts/</code>) sits on top of this and starts the automation. Local scripts run on the developer’s machine. Remote scripts run on z/OS UNIX System Services (USS).</p>
+<div class="mermaid">
+graph TD
+    Repo[Bank of Z Repository]
+    Repo --> SRC[src/ Application Source]
+    Repo --> SETUP[.setup/ Automation]
+    Repo --> VSC[.vscode/ Task Definitions]
+    Repo --> SCR[scripts/ IDE Extension Scripts]
+    Repo --> DOCS[docs/ Documentation]
+    Repo --> ZCS[zcodescan/ Static Analysis Config]
+    Repo --> DBBAPP[dbb-app.yaml]
+    Repo --> ZAPP[zapp.yaml]
+
+    SRC --> CICS[base/cics]
+    SRC --> IMS[base/ims]
+    SRC --> BATCH[base/batch]
+    SRC --> API[api]
+    SRC --> FE[frontend]
+
+    SETUP --> ORCH[Orchestration Scripts]
+    SETUP --> CFG[config / build / deploy / jcl / zconfig]
+    SETUP --> TASKS[tasks / setup / lib]
+</div>
+<h3 id="21-relationship-between-tooling-and-automation" tabindex="-1">2.1 Relationship Between Tooling and Automation</h3>
+<p>VS Code tasks in <code>.vscode/</code> trigger the local orchestration scripts. Those scripts use Zowe CLI to run the remote scripts on z/OS USS. The remote scripts then use the configuration and task assets under <code>.setup/</code>.</p>
+<div class="mermaid">
+graph LR
+    VSCode[.vscode tasks] --> LocalSetup[setup-local.sh]
+    VSCode --> LocalPipe[pipeline-local.sh]
+    LocalSetup -->|Zowe CLI| RemoteSetup[setup-remote.sh]
+    LocalPipe -->|Zowe CLI| RemotePipe[pipeline-remote.sh]
+    RemoteSetup --> Common[setup-common.sh]
+    RemotePipe --> DBB[DBB build]
+    RemotePipe --> WD[Wazi Deploy]
+    Common --> Assets[.setup config, build, deploy, jcl, zconfig, tasks, setup, lib]
+    DBB --> Assets
+    WD --> Assets
+</div>
+<h2 id="3-application-source-src" tabindex="-1">3. Application Source (<code>src/</code>)</h2>
+<p>The <code>src/</code> directory contains all deployable application code, grouped by transaction path and component type.</p>
+<table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/base/cics/</code></td>
+<td>COBOL programs, BMS maps, and copybooks for the CICS transaction path</td>
+</tr>
+<tr>
+<td><code>src/base/ims/</code></td>
+<td>COBOL programs and copybooks for the IMS transaction path</td>
+</tr>
+<tr>
+<td><code>src/base/batch/</code></td>
+<td>Batch application components</td>
+</tr>
+<tr>
+<td><code>src/api/</code></td>
+<td>z/OS Connect API project. It uses a Gradle-based build that produces the API deployment artifact.</td>
+</tr>
+<tr>
+<td><code>src/frontend/</code></td>
+<td>Browser-based frontend: HTML, CSS, JavaScript, and a Node.js dev server</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-source-component-relationships" tabindex="-1">3.1 Source Component Relationships</h3>
+<div class="mermaid">
+graph TD
+    Browser[Browser Frontend<br/>src/frontend] --> API[z/OS Connect API<br/>src/api]
+    API --> CICSPath[CICS Transaction Path<br/>src/base/cics]
+    API --> IMSPath[IMS Transaction Path<br/>src/base/ims]
+    Batch[Batch Components<br/>src/base/batch]
+</div>
+<p>The diagram shows the typical layering of the solution: frontend, then API, then the transaction paths. The repository layout puts each layer in its own directory.</p>
+<h2 id="4-setup-automation-setup" tabindex="-1">4. Setup Automation (<code>.setup/</code>)</h2>
+<p>The <code>.setup/</code> directory holds all automation for provisioning, building and deploying Bank of Z.</p>
+<h3 id="41-orchestration-scripts" tabindex="-1">4.1 Orchestration Scripts</h3>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Runs on</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setup-local.sh</code></td>
+<td>Local machine</td>
+<td>Creates the USS workspace, clones the repository on USS, and invokes <code>setup-remote.sh</code> via Zowe CLI. Used by the Zowe CLI workflow.</td>
+</tr>
+<tr>
+<td><code>setup-remote.sh</code></td>
+<td>z/OS USS</td>
+<td>Chains the three setup stages in sequence. Used by both the Zowe CLI and GRUB workflows.</td>
+</tr>
+<tr>
+<td><code>setup-common.sh</code></td>
+<td>z/OS USS</td>
+<td>Implements the three setup stages: <code>validate-prereqs</code>, <code>environment</code>, and <code>install-bank-of-z</code>.</td>
+</tr>
+<tr>
+<td><code>pipeline-local.sh</code></td>
+<td>Local machine</td>
+<td>Uploads pipeline assets and invokes <code>pipeline-remote.sh</code> via Zowe CLI. Used by the Zowe CLI workflow for incremental builds.</td>
+</tr>
+<tr>
+<td><code>pipeline-remote.sh</code></td>
+<td>z/OS USS</td>
+<td>Runs the DBB build and Wazi Deploy on USS. Used by both workflows for incremental builds.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-configuration-and-assets" tabindex="-1">4.2 Configuration and Assets</h3>
+<table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.setup/config/</code></td>
+<td><code>config.yaml</code>: environment configuration for all setup scripts</td>
+</tr>
+<tr>
+<td><code>.setup/build/</code></td>
+<td>DBB build configuration: <code>datasets.yaml</code>, <code>dbb-build.yaml</code>, language scripts, and zosattributes</td>
+</tr>
+<tr>
+<td><code>.setup/deploy/</code></td>
+<td>Wazi Deploy configuration and deployment method definitions</td>
+</tr>
+<tr>
+<td><code>.setup/jcl/</code></td>
+<td>JCL assets including <code>Db2-grant.jcl</code></td>
+</tr>
+<tr>
+<td><code>.setup/zconfig/</code></td>
+<td>zconfig definitions for provisioning CICS and IMS regions</td>
+</tr>
+<tr>
+<td><code>.setup/tasks/</code></td>
+<td>Individual task scripts for DBB build, Wazi Deploy, and ZCodeScan</td>
+</tr>
+<tr>
+<td><code>.setup/setup/</code></td>
+<td>Individual setup stage scripts (Db2, CICS, IMS, z/OS Connect, frontend)</td>
+</tr>
+<tr>
+<td><code>.setup/lib/</code></td>
+<td>Shared shell library functions used by the orchestration scripts</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-initial-setup-flow-zowe-cli-workflow" tabindex="-1">4.3 Initial Setup Flow (Zowe CLI Workflow)</h3>
+<p>In the Zowe CLI workflow, <code>setup-local.sh</code> prepares the USS workspace. It then hands over to <code>setup-remote.sh</code>, which chains the three stages implemented in <code>setup-common.sh</code>.</p>
+<div class="mermaid">
+sequenceDiagram
+    participant Dev as Developer
+    participant Local as setup-local.sh
+    participant Zowe as Zowe CLI
+    participant Remote as setup-remote.sh (USS)
+    participant Common as setup-common.sh (USS)
+
+    Dev->>Local: Run setup task
+    Local->>Zowe: Create USS workspace
+    Local->>Zowe: Clone repository on USS
+    Local->>Zowe: Invoke setup-remote.sh
+    Zowe->>Remote: Execute on z/OS USS
+    Remote->>Common: validate-prereqs
+    Remote->>Common: environment
+    Remote->>Common: install-bank-of-z
+    Common-->>Remote: Stages complete
+    Remote-->>Dev: Setup result
+</div>
+<p>In the GRUB workflow, <code>setup-local.sh</code> is not used. <code>setup-remote.sh</code> runs directly on USS and follows the same three-stage chain.</p>
+<h3 id="44-setup-stages" tabindex="-1">4.4 Setup Stages</h3>
+<div class="mermaid">
+graph LR
+    A[validate-prereqs] --> B[environment] --> C[install-bank-of-z]
+    C --> D[setup/ stage scripts<br/>Db2, CICS, IMS, z/OS Connect, frontend]
+</div>
+<ul>
+<li><strong><code>validate-prereqs</code></strong>: Checks that the prerequisites are in place.</li>
+<li><strong><code>environment</code></strong>: Prepares the environment, driven by <code>.setup/config/config.yaml</code>.</li>
+<li><strong><code>install-bank-of-z</code></strong>: Installs the application. It uses the individual stage scripts in <code>.setup/setup/</code> and the assets in <code>.setup/jcl/</code> and <code>.setup/zconfig/</code>.</li>
+</ul>
+<h3 id="45-incremental-build-and-deploy-flow" tabindex="-1">4.5 Incremental Build and Deploy Flow</h3>
+<p>After the initial setup, incremental builds go through the pipeline scripts. <code>pipeline-local.sh</code> uploads assets and starts <code>pipeline-remote.sh</code> through Zowe CLI. <code>pipeline-remote.sh</code> runs the DBB build and then Wazi Deploy on USS. In the GRUB workflow, <code>pipeline-remote.sh</code> runs directly on USS.</p>
+<div class="mermaid">
+sequenceDiagram
+    participant Dev as Developer
+    participant PL as pipeline-local.sh
+    participant Zowe as Zowe CLI
+    participant PR as pipeline-remote.sh (USS)
+    participant DBB as DBB Build
+    participant WD as Wazi Deploy
+
+    Dev->>PL: Run pipeline task
+    PL->>Zowe: Upload pipeline assets
+    PL->>Zowe: Invoke pipeline-remote.sh
+    Zowe->>PR: Execute on z/OS USS
+    PR->>DBB: Build (.setup/build config)
+    DBB-->>PR: Build output
+    PR->>WD: Deploy (.setup/deploy config)
+    WD-->>PR: Deployment result
+    PR-->>Dev: Pipeline result
+</div>
+<h3 id="46-workflow-comparison" tabindex="-1">4.6 Workflow Comparison</h3>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th style="text-align:center">Zowe CLI workflow</th>
+<th style="text-align:center">GRUB workflow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setup-local.sh</code></td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">No</td>
+</tr>
+<tr>
+<td><code>setup-remote.sh</code></td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+</tr>
+<tr>
+<td><code>setup-common.sh</code></td>
+<td style="text-align:center">Yes (through <code>setup-remote.sh</code>)</td>
+<td style="text-align:center">Yes (through <code>setup-remote.sh</code>)</td>
+</tr>
+<tr>
+<td><code>pipeline-local.sh</code></td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">No</td>
+</tr>
+<tr>
+<td><code>pipeline-remote.sh</code></td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-ide-extension-scripts-scripts" tabindex="-1">5. IDE Extension Scripts (<code>scripts/</code>)</h2>
+<p>The <code>scripts/</code> directory contains Node.js utilities for preparing a developer IDE.</p>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>download-vsix.js</code></td>
+<td>Downloads all required IDE extension VSIX packages</td>
+</tr>
+<tr>
+<td><code>install-bobide-vsix.js</code></td>
+<td>Installs downloaded VSIX packages into IBM Bob Premium Package for Z</td>
+</tr>
+<tr>
+<td><code>install-vscode-vsix.js</code></td>
+<td>Installs downloaded VSIX packages into VS Code</td>
+</tr>
+</tbody>
+</table>
+<div class="mermaid">
+graph TD
+    DL[download-vsix.js] --> VSIX[(VSIX packages)]
+    VSIX --> BOB[install-bobide-vsix.js]
+    VSIX --> VSC[install-vscode-vsix.js]
+    BOB --> BobIDE[IBM Bob Premium Package for Z]
+    VSC --> VSCode[VS Code]
+</div>
+<p>Run the download script first. Then run the install script that matches your IDE. For usage instructions, see <code>scripts/README.md</code>.</p>
+<h2 id="6-documentation-docs" tabindex="-1">6. Documentation (<code>docs/</code>)</h2>
+<p>Documentation is maintained alongside the application source. The architecture section describes the Bank of Z solution design. The installation and setup section describes how to deploy the application.</p>
+<h3 id="61-documentation-scripts" tabindex="-1">6.1 Documentation Scripts</h3>
+<p>The <code>docs/scripts/</code> directory contains scripts for managing the documentation. The main one is <code>convert_dita_to_md.py</code>. It converts DITA XML files to Markdown and generates a dynamic Table of Contents.</p>
+<p><strong>Usage</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">python3 scripts/convert_dita_to_md.py</code></pre>
+</div>
+<p><strong>Requirements</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">pip3 install pyyaml</code></pre>
+</div>
+<p><strong>What it does</strong></p>
+<ol>
+<li>Scans the <code>Docs/</code> folder for DITA files.</li>
+<li>Converts DITA XML to Markdown.</li>
+<li>Creates an organized folder structure in <code>docs/</code>.</li>
+<li>Generates <code>_data/toc.yml</code> automatically.</li>
+<li>Creates index pages for each section.</li>
+</ol>
+<div class="mermaid">
+graph LR
+    DITA[Docs/ DITA XML files] --> CONV[convert_dita_to_md.py]
+    CONV --> MD[Markdown files in docs/]
+    CONV --> TOC[_data/toc.yml]
+    CONV --> IDX[Section index pages]
+</div>
+<p><strong>Example</strong></p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">TEXT</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-text"># Before running
+Docs/com.ibm.tutorials.doc/getting-started.dita
+
+# After running
+docs/tutorials/getting-started.md
+docs/tutorials/index.md
+_data/toc.yml (updated)</code></pre>
+</div>
+<h3 id="62-adding-new-documentation-scripts" tabindex="-1">6.2 Adding New Documentation Scripts</h3>
+<p>Put additional documentation management scripts in <code>docs/scripts/</code>.</p>
+<p><strong>Naming convention</strong></p>
+<ul>
+<li>Use descriptive names, for example <code>convert_dita_to_md.py</code>.</li>
+<li>Use underscores instead of spaces, for example <code>generate_pdf_docs.py</code>.</li>
+<li>Include the <code>.py</code> extension for Python scripts.</li>
+</ul>
+<p><strong>Each script should include</strong></p>
+<ul>
+<li>A docstring explaining its purpose</li>
+<li>Usage instructions</li>
+<li>Requirements and dependencies</li>
+<li>Example output</li>
+</ul>
+<h3 id="63-related-guides" tabindex="-1">6.3 Related Guides</h3>
+<ul>
+<li><code>DYNAMIC_TOC_GUIDE.md</code>: Complete guide to the dynamic TOC system.</li>
+<li><code>TOC_GUIDE.md</code>: Original TOC customization guide.</li>
+</ul>
+<h2 id="7-quick-navigation-reference" tabindex="-1">7. Quick Navigation Reference</h2>
+<table>
+<thead>
+<tr>
+<th>If you want to…</th>
+<th>Look in…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Change CICS COBOL, BMS maps, or copybooks</td>
+<td><code>src/base/cics/</code></td>
+</tr>
+<tr>
+<td>Change IMS COBOL programs or copybooks</td>
+<td><code>src/base/ims/</code></td>
+</tr>
+<tr>
+<td>Change batch components</td>
+<td><code>src/base/batch/</code></td>
+</tr>
+<tr>
+<td>Change the z/OS Connect API</td>
+<td><code>src/api/</code></td>
+</tr>
+<tr>
+<td>Change the web UI</td>
+<td><code>src/frontend/</code></td>
+</tr>
+<tr>
+<td>Adjust environment settings for setup</td>
+<td><code>.setup/config/config.yaml</code></td>
+</tr>
+<tr>
+<td>Adjust DBB build behavior</td>
+<td><code>.setup/build/</code></td>
+</tr>
+<tr>
+<td>Adjust Wazi Deploy behavior</td>
+<td><code>.setup/deploy/</code></td>
+</tr>
+<tr>
+<td>Change Db2 grants</td>
+<td><code>.setup/jcl/Db2-grant.jcl</code></td>
+</tr>
+<tr>
+<td>Change CICS or IMS region provisioning</td>
+<td><code>.setup/zconfig/</code></td>
+</tr>
+<tr>
+<td>Install IDE extensions</td>
+<td><code>scripts/</code></td>
+</tr>
+<tr>
+<td>Regenerate documentation from DITA</td>
+<td><code>docs/scripts/convert_dita_to_md.py</code></td>
+</tr>
+</tbody>
+</table>
+
+                        <div class="related-pages">
+                            <p class="related-pages-title">Related Pages</p>
+                            <div class="card-grid">
+                                
+            <a href="application-components.html" class="card">
+                <span class="card-title">Application Components</span>
+                <span class="card-description">The main components of the application: CICS programs, BMS maps, DB2 tables and supporting services, and how they are organized.</span>
+            </a>
+            <a href="commands-reference.html" class="card">
+                <span class="card-title">Commands Reference</span>
+                <span class="card-description">A reference for the commands used to build, deploy and manage the project.</span>
+            </a>
+                            </div>
+                        </div>
+                    </div>
+                    <nav class="toc-panel" aria-label="On this page">
+  <span class="toc-panel-label">On this page</span>
+  <ul class="toc-list">
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a>
+<ul>
+<li class="toc-level-3"><a href="#11-top-level-layout">1.1 Top-Level Layout</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
+<ul>
+<li class="toc-level-3"><a href="#21-relationship-between-tooling-and-automation">2.1 Relationship Between Tooling and Automation</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#3-application-source-src">3. Application Source (src/)</a>
+<ul>
+<li class="toc-level-3"><a href="#31-source-component-relationships">3.1 Source Component Relationships</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#4-setup-automation-setup">4. Setup Automation (.setup/)</a>
+<ul>
+<li class="toc-level-3"><a href="#41-orchestration-scripts">4.1 Orchestration Scripts</a></li>
+<li class="toc-level-3"><a href="#42-configuration-and-assets">4.2 Configuration and Assets</a></li>
+<li class="toc-level-3"><a href="#43-initial-setup-flow-zowe-cli-workflow">4.3 Initial Setup Flow (Zowe CLI Workflow)</a></li>
+<li class="toc-level-3"><a href="#44-setup-stages">4.4 Setup Stages</a></li>
+<li class="toc-level-3"><a href="#45-incremental-build-and-deploy-flow">4.5 Incremental Build and Deploy Flow</a></li>
+<li class="toc-level-3"><a href="#46-workflow-comparison">4.6 Workflow Comparison</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#5-ide-extension-scripts-scripts">5. IDE Extension Scripts (scripts/)</a></li>
+<li class="toc-level-2"><a href="#6-documentation-docs">6. Documentation (docs/)</a>
+<ul>
+<li class="toc-level-3"><a href="#61-documentation-scripts">6.1 Documentation Scripts</a></li>
+<li class="toc-level-3"><a href="#62-adding-new-documentation-scripts">6.2 Adding New Documentation Scripts</a></li>
+<li class="toc-level-3"><a href="#63-related-guides">6.3 Related Guides</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#7-quick-navigation-reference">7. Quick Navigation Reference</a></li>
+</ul>
+
+</nav>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+    /* toc-spy.js — highlights the active heading in the TOC panel on scroll */
+    (function () {
+      function init() {
+        var panel = document.querySelector('.toc-panel');
+        if (!panel) return;
+        var links = Array.prototype.slice.call(panel.querySelectorAll('a[href^="#"]'));
+        if (!links.length) return;
+
+        var headingIds = links.map(function (a) { return a.getAttribute('href').slice(1); });
+        var headings = headingIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+        function clearActive() {
+          panel.querySelectorAll('.toc-active').forEach(function (el) { el.classList.remove('toc-active'); });
+          panel.querySelectorAll('.toc-parent-active').forEach(function (el) { el.classList.remove('toc-parent-active'); });
+        }
+
+        function setActive(id) {
+          clearActive();
+          var link = panel.querySelector('a[href="#' + id + '"]');
+          if (!link) return;
+          link.classList.add('toc-active');
+          var li = link.closest('li');
+          if (li) {
+            var parentLi = li.parentElement && li.parentElement.closest('li');
+            if (parentLi) parentLi.classList.add('toc-parent-active');
+          }
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+            }
+          });
+        }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+    </script>
+    <script>
+    /* sidebar-toggle.js — persists open/closed state across navigation */
+    (function () {
+
+      var STORAGE_KEY = 'sb_open';
+
+      function getOpenSet() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function saveOpenSet(set) {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(set)); } catch (e) {}
+      }
+
+      function findItems(toggle) {
+        var node = toggle.nextSibling;
+        while (node) {
+          if (node.nodeType === 1 && node.classList.contains('nav-section-items'))
+            return node;
+          node = node.nextSibling;
+        }
+        return null;
+      }
+
+      function toggleKey(toggle, index) {
+        var label = (toggle.querySelector('.nav-toggle-text') || toggle).textContent.trim().replace(/\s+/g, ' ');
+        return index + ':' + label;
+      }
+
+      function openSection(toggle, items, key, set) {
+        toggle.classList.add('open');
+        items.classList.add('open');
+        if (set) set[key] = true;
+      }
+
+      function closeSection(toggle, items, key, set) {
+        toggle.classList.remove('open');
+        items.classList.remove('open');
+        if (set) set[key] = false;
+      }
+
+      function init() {
+        var sidebar = document.getElementById('wiki-sidebar');
+        var toggles = Array.prototype.slice.call(
+          document.querySelectorAll('.nav-section-toggle')
+        );
+
+        var activeIdx = -1;
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+          if (items.querySelector('.nav-link.active')) {
+            activeIdx = idx;
+          }
+        });
+
+        var savedSet = getOpenSet();
+        var openSet = savedSet || {};
+
+        if (activeIdx !== -1) {
+          openSet[toggleKey(toggles[activeIdx], activeIdx)] = true;
+        }
+
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+
+          var key = toggleKey(toggle, idx);
+          var shouldOpen = openSet[key] === true;
+
+          if (shouldOpen) {
+            toggle.classList.add('open');
+            items.classList.add('open');
+          }
+
+          toggle.addEventListener('click', function () {
+            var nowOpen = toggle.classList.contains('open');
+            if (nowOpen) {
+              closeSection(toggle, items, key, openSet);
+            } else {
+              openSection(toggle, items, key, openSet);
+            }
+            saveOpenSet(openSet);
+          });
+        });
+
+        saveOpenSet(openSet);
+
+        /* Restore sidebar scroll position after sections are expanded so the
+           scroll height is correct when we apply scrollTop. */
+        if (sidebar) {
+          try {
+            var savedScroll = sessionStorage.getItem('sb_scroll');
+            if (savedScroll !== null) { sidebar.scrollTop = parseInt(savedScroll, 10) || 0; }
+          } catch (_e) {}
+        }
+
+        window.addEventListener('pagehide', function () {
+          saveOpenSet(openSet);
+          if (sidebar) {
+            try { sessionStorage.setItem('sb_scroll', String(sidebar.scrollTop)); } catch (_e) {}
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+    </script>
+    <script>
+    /* nav-tracking.js — only stamps sessionStorage when clicking a source-file link
+       that lives inside the "Source Files" disclosure section, not from sidebar or cards. */
+    (function () {
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href.indexOf('sources/') === -1) return;
+        /* Only set referrer when the click originates from inside the Source Files
+           disclosure (.source-files-disclosure). Any other path — sidebar, cards,
+           direct navigation — must not set a referrer. */
+        if (!link.closest('.source-files-disclosure')) return;
+        try {
+          sessionStorage.setItem('wiki_referrer', JSON.stringify({
+            href: location.href,
+            title: document.title,
+            file: location.pathname.split('/').pop()
+          }));
+        } catch (_e) {}
+      });
+    })();
+    </script>
+    <footer class="wiki-footer">Made by IBM Bob Premium Package for Z</footer>
+</body>
+</html>

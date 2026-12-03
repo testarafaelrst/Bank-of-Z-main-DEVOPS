@@ -1,0 +1,732 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorials: Deploying and Incremental Builds - Bank of Z – Architecture and Developer Knowledge Base</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <script src="../assets/mermaid.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            flowchart: { useMaxWidth: true }
+        });
+    </script>
+
+    <!-- Prism.js for syntax highlighting (bundled — no CDN required) -->
+    <link rel="stylesheet" href="../assets/prism-tomorrow.css">
+    <script src="../assets/prism-core.js"></script>
+    <script src="../assets/prism-languages.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z – Architecture and Developer Knowledge Base</a></span>
+        </div>
+        <div class="header-right">
+        </div>
+    </header>
+    <div class="shell">
+        <aside class="sidebar" id="wiki-sidebar">
+            <nav>
+                
+        <div class="nav-home-wrap">
+            <a href="../../index.html" class="nav-home">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6.5L8 2l6 4.5V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6.5z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M6 15V9h4v6" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Application Documentation</div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Overview</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="project-overview.html" class="nav-link" data-page-id="project-overview">Project Overview and Purpose</a>
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">High-Level Architecture Overview</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Getting Started</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites and Installation Overview</a>
+                <a href="local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Development Tools Setup</a>
+                <a href="environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
+                <a href="deployment-options.html" class="nav-link" data-page-id="deployment-options">Deployment Options</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verifying the Installation</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Architecture</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application and Transaction Flow</a>
+                <a href="build-and-deployment-architecture.html" class="nav-link" data-page-id="build-and-deployment-architecture">Build and Deployment Architecture</a>
+                <a href="cics-program-catalog.html" class="nav-link" data-page-id="cics-program-catalog">CICS COBOL Program Catalog</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle open" type="button">
+                <span class="nav-toggle-text">Development Guide</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items open">
+                <a href="development-workflows.html" class="nav-link" data-page-id="development-workflows">Development Workflows</a>
+                <a href="workflow-comparison-and-best-practices.html" class="nav-link" data-page-id="workflow-comparison-and-best-practices">Workflow Comparison and Best Practices</a>
+                <a href="tutorial-deploy-and-build.html" class="nav-link active" data-page-id="tutorial-deploy-and-build">Tutorials: Deploying and Incremental Builds</a>
+                <a href="tutorial-cics-debug-and-enhancement.html" class="nav-link" data-page-id="tutorial-cics-debug-and-enhancement">Tutorials: CICS Debugging and Enhancement</a>
+                <a href="devops-pipeline-explained.html" class="nav-link" data-page-id="devops-pipeline-explained">DevOps Pipeline Explained</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
+                <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="repository-structure-and-scripts.html" class="nav-link" data-page-id="repository-structure-and-scripts">Repository Structure and Scripts</a>
+                <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Troubleshooting</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="troubleshooting-guide.html" class="nav-link" data-page-id="troubleshooting-guide">Troubleshooting Guide</a>
+                <a href="omen-abend-fix.html" class="nav-link" data-page-id="omen-abend-fix">Fixing the OMEN Transaction Abend</a>
+            </div>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Program Documentation</div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">program</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">src</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+            <div class="nav-section">
+                <button class="nav-section-toggle" type="button">
+                    <span class="nav-toggle-text">base</span>
+                    <span class="nav-section-chevron">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+                <div class="nav-section-items">
+                <div class="nav-section">
+                    <button class="nav-section-toggle" type="button">
+                        <span class="nav-toggle-text">cics</span>
+                        <span class="nav-section-chevron">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="nav-section-items">
+                    <div class="nav-section">
+                        <button class="nav-section-toggle" type="button">
+                            <span class="nav-toggle-text">cobol</span>
+                            <span class="nav-section-chevron">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="nav-section-items">
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
+            </div>
+        </div>
+        </div>
+    </div>
+            </nav>
+        </aside>
+        <main class="main">
+            <div class="page-container">
+                <div class="content-layout">
+                    <div class="prose">
+                        <details class="source-files-disclosure">
+            <summary>
+                <svg class="sf-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Source Files
+                <span style="margin-left:4px;font-size:11px;color:var(--fg-subtle)">(1)</span>
+            </summary>
+            <div class="source-files-body">
+                <ul class="source-files-list">
+            <li><a href="../sources/docs/about-bank-of-z/index.html">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+                    <path d="M4 2h6l4 4v8a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M10 2v4h4" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                index
+            </a></li>
+                </ul>
+            </div>
+        </details>
+                        <h1 id="tutorials-deploying-and-incremental-builds" tabindex="-1">Tutorials: Deploying and Incremental Builds</h1>
+<h2 id="1-overview" tabindex="-1">1. Overview</h2>
+<p>This page covers the Bank of Z tutorials for deploying the application and running incremental builds. It also describes the tutorials index. After you install and verify Bank of Z, the tutorials show how application changes move from source code to deployment in a hybrid IBM Z environment. Each tutorial builds on the one before it.</p>
+<p>By completing the tutorials, you learn how to:</p>
+<ul>
+<li>Build and deploy Bank of Z application components.</li>
+<li>Modify and validate application code.</li>
+<li>Deploy changes to CICS and IMS environments.</li>
+<li>Use modern IBM Z development workflows and tooling.</li>
+<li>Verify application behavior after deployment.</li>
+</ul>
+<h3 id="11-available-tutorials" tabindex="-1">1.1 Available Tutorials</h3>
+<table>
+<thead>
+<tr>
+<th>Tutorial</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Deploy Bank of Z</strong></td>
+<td>Watch a complete first-time deployment of Bank of Z.</td>
+</tr>
+<tr>
+<td><strong>Incremental Build</strong></td>
+<td>Make a COBOL change and use the incremental build workflow to build and verify the affected component.</td>
+</tr>
+<tr>
+<td><strong>CICS Enhancement Scenario</strong></td>
+<td>Implement and deploy an enhancement to a CICS-based application component.</td>
+</tr>
+<tr>
+<td><strong>CICS Debugging Scenario</strong></td>
+<td>Debug a CICS transaction in the VS Code IDE.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-scope-of-this-page" tabindex="-1">1.2 Scope of This Page</h3>
+<p>This page covers two tutorials in detail:</p>
+<ul>
+<li><strong>Deploy Bank of Z</strong>: a video walkthrough of a first-time deployment that uses the Direct USS method.</li>
+<li><strong>Incremental Build</strong>: a two-part workflow in which you change a COBOL program and run an incremental build.</li>
+</ul>
+<p>It also describes the tutorials index, which lists all tutorials. The CICS Enhancement and CICS Debugging scenarios are listed there but are not covered here.</p>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<h3 id="21-application-stack" tabindex="-1">2.1 Application Stack</h3>
+<p>The first-time deployment provisions a full application stack from a z/OS environment that already meets the prerequisites. The stack includes:</p>
+<ul>
+<li>CICS</li>
+<li>IMS</li>
+<li>z/OS Connect</li>
+<li>A Liberty frontend server</li>
+</ul>
+<p>The build and deploy steps then build the application from source.</p>
+<div class="mermaid">
+graph TD
+    Dev[Developer] --> Git[Git Repository]
+    Git --> USS[z/OS USS Environment]
+    USS --> Setup[Three Setup Stages]
+    Setup --> CICS[CICS]
+    Setup --> IMS[IMS]
+    Setup --> ZCON[z/OS Connect]
+    Setup --> LIB[Liberty Frontend Server]
+    USS --> Pipe[pipeline-remote.sh]
+    Pipe --> DBB[DBB Change Detection]
+    DBB --> Build[Compile Affected Programs]
+    Build --> CICS
+</div>
+<p>The diagram shows two paths from the USS environment:</p>
+<ul>
+<li><strong>Full deployment:</strong> the three setup stages provision the whole stack.</li>
+<li><strong>Incremental build:</strong> <code>pipeline-remote.sh</code> uses DBB to detect changed files and compile only the affected programs.</li>
+</ul>
+<h3 id="22-tutorial-progression" tabindex="-1">2.2 Tutorial Progression</h3>
+<div class="mermaid">
+graph LR
+    A[Install and Verify Bank of Z] --> B[Deploy Bank of Z]
+    B --> C[Incremental Build]
+    C --> D[CICS Enhancement Scenario]
+    D --> E[CICS Debugging Scenario]
+</div>
+<p>The Incremental Build tutorial requires you to complete Deploy Bank of Z first. The tutorials index describes the full set as building on one another.</p>
+<h2 id="3-tutorials-index" tabindex="-1">3. Tutorials Index</h2>
+<p>The Tutorials landing page is the entry point after installation and verification. It describes the available workflows (development, deployment, and modernization) and links to each tutorial. Its stated goals are to help you:</p>
+<ul>
+<li>Build and deploy Bank of Z application components.</li>
+<li>Modify and validate application code.</li>
+<li>Deploy changes to CICS and IMS environments.</li>
+<li>Use modern IBM Z development workflows and tooling.</li>
+<li>Verify application behavior after deployment.</li>
+</ul>
+<h2 id="4-tutorial-deploy-bank-of-z" tabindex="-1">4. Tutorial: Deploy Bank of Z</h2>
+<h3 id="41-purpose" tabindex="-1">4.1 Purpose</h3>
+<p>This tutorial is a video demonstration of a complete first-time deployment of Bank of Z using the <strong>Direct USS</strong> method. It starts from a z/OS environment with all prerequisites in place.</p>
+<h3 id="42-what-the-demonstration-covers" tabindex="-1">4.2 What the Demonstration Covers</h3>
+<ol>
+<li>Clone the repository to USS.</li>
+<li>Run the three setup stages.</li>
+<li>Automatically provision the full application stack: CICS, IMS, z/OS Connect, and a Liberty frontend server.</li>
+<li>Build and deploy the application from source.</li>
+</ol>
+<div class="mermaid">
+sequenceDiagram
+    participant User
+    participant USS as z/OS USS
+    participant Setup as Setup Stages (1-3)
+    participant Stack as Application Stack
+    User->>USS: Clone Bank of Z repository
+    User->>Setup: Run three setup stages
+    Setup->>Stack: Provision CICS, IMS, z/OS Connect, Liberty
+    Setup->>Stack: Build application from source
+    Setup->>Stack: Deploy application
+    Stack-->>User: Bank of Z deployed
+</div>
+<h3 id="43-doing-the-deployment-yourself" tabindex="-1">4.3 Doing the Deployment Yourself</h3>
+<p>To deploy Bank of Z yourself, follow the <em>Deploying Bank of Z</em> page in the Installation and Setup section.</p>
+<h3 id="44-day-to-day-development-tip" tabindex="-1">4.4 Day-to-Day Development Tip</h3>
+<p>After a successful deployment, do not repeat the full deployment for every code change. Use the incremental build and deploy workflow, <code>pipeline-remote.sh</code>, instead.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">pipeline-remote.sh</code></pre>
+</div>
+<h2 id="5-tutorial-incremental-build" tabindex="-1">5. Tutorial: Incremental Build</h2>
+<h3 id="51-overview" tabindex="-1">5.1 Overview</h3>
+<p>In this tutorial you make a COBOL source change. You then use the Bank of Z incremental build workflow to build and verify the updated component. The demonstration runs from the COBOL change through the incremental build. It ends by verifying that DBB detects the change.</p>
+<h3 id="52-prerequisites" tabindex="-1">5.2 Prerequisites</h3>
+<p>Before you start, make sure you have:</p>
+<ul>
+<li>Completed the Deploy Bank of Z tutorial.</li>
+<li>Successfully built and deployed Bank of Z.</li>
+<li>A working Bank of Z development environment.</li>
+<li>Access to the Bank of Z Git repository and the z/OS USS environment.</li>
+</ul>
+<h3 id="53-learning-objectives" tabindex="-1">5.3 Learning Objectives</h3>
+<p>You learn how to:</p>
+<ul>
+<li>Make a change to a COBOL program.</li>
+<li>Commit and push the change to a Git branch.</li>
+<li>Pull the latest changes to z/OS USS.</li>
+<li>Run an incremental build using <code>pipeline-remote.sh</code>.</li>
+<li>Verify that DBB detects the changed COBOL source file.</li>
+<li>Confirm that the affected program is included in the build.</li>
+<li>Optionally verify the updated behavior in CICS.</li>
+</ul>
+<h3 id="54-end-to-end-workflow" tabindex="-1">5.4 End-to-End Workflow</h3>
+<div class="mermaid">
+sequenceDiagram
+    participant Dev as Developer
+    participant Git as Git Remote
+    participant USS as z/OS USS
+    participant DBB as DBB
+    participant CICS as CICS
+    Dev->>Dev: Edit BNKMENU.cbl
+    Dev->>Git: Commit and push to branch
+    Dev->>USS: Connect to z/OS environment
+    USS->>Git: Pull latest changes
+    Dev->>USS: Run pipeline-remote.sh
+    USS->>DBB: Start incremental build
+    DBB-->>USS: Report changed file
+    USS-->>Dev: BNKMENU in compiled programs
+    Dev->>CICS: (Optional) Verify updated message
+</div>
+<h3 id="55-part-1-make-and-push-the-cobol-change" tabindex="-1">5.5 Part 1: Make and Push the COBOL Change</h3>
+<p>This part of the demonstration covers:</p>
+<ul>
+<li>Updating the <code>BNKMENU.cbl</code> COBOL program.</li>
+<li>Changing the invalid-key message.</li>
+<li>Confirming the correct Git branch.</li>
+<li>Committing the source change.</li>
+<li>Pushing the change to the remote repository.</li>
+</ul>
+<h3 id="56-part-2-run-and-verify-the-incremental-build" tabindex="-1">5.6 Part 2: Run and Verify the Incremental Build</h3>
+<p>This part of the demonstration covers:</p>
+<ul>
+<li>Connecting to the z/OS environment.</li>
+<li>Confirming the correct Git branch.</li>
+<li>Pulling the latest source changes.</li>
+<li>Running <code>pipeline-remote.sh</code>.</li>
+<li>Verifying that DBB reports the changed file.</li>
+<li>Confirming that <code>BNKMENU</code> is included in the compiled programs.</li>
+<li>Optionally validating the updated message in CICS.</li>
+</ul>
+<div class="mermaid">
+graph TD
+    A[Pull latest changes on USS] --> B[Run pipeline-remote.sh]
+    B --> C{DBB detects changed file?}
+    C -->|Yes: BNKMENU.cbl| D[Compile BNKMENU]
+    C -->|No| E[Check branch and pulled changes]
+    D --> F[Optional: verify message in CICS]
+</div>
+<p>The “No” branch is a suggested troubleshooting step. The tutorial itself only asks you to confirm the correct Git branch and pull the latest source before the build.</p>
+<h3 id="57-outcome" tabindex="-1">5.7 Outcome</h3>
+<p>After completing the tutorial, you have made a COBOL source change and used the incremental build workflow to detect and build the affected component. You also understand how source changes move from the development environment to z/OS USS and through the incremental build process.</p>
+<h2 id="6-summary" tabindex="-1">6. Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Tutorial</th>
+<th>Key Tool or Concept</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First-time setup</td>
+<td>Deploy Bank of Z</td>
+<td>Direct USS method, three setup stages</td>
+<td>Full stack provisioned and application deployed</td>
+</tr>
+<tr>
+<td>Daily development</td>
+<td>Incremental Build</td>
+<td><code>pipeline-remote.sh</code>, DBB</td>
+<td>Only the changed component (<code>BNKMENU</code>) is rebuilt</td>
+</tr>
+<tr>
+<td>Next steps</td>
+<td>CICS Enhancement and Debugging scenarios</td>
+<td>CICS, VS Code</td>
+<td>Enhancement deployed and transaction debugged</td>
+</tr>
+</tbody>
+</table>
+
+                        <div class="related-pages">
+                            <p class="related-pages-title">Related Pages</p>
+                            <div class="card-grid">
+                                
+            <a href="build-and-deployment-architecture.html" class="card">
+                <span class="card-title">Build and Deployment Architecture</span>
+                <span class="card-description">The architecture of the build and deployment automation: how source is built, packaged and delivered to z/OS.</span>
+            </a>
+            <a href="deployment-options.html" class="card">
+                <span class="card-title">Deployment Options</span>
+                <span class="card-description">The ways to deploy Bank of Z: with GRUB, with Zowe CLI, or directly on z/OS. It also explains how to choose between them.</span>
+            </a>
+                            </div>
+                        </div>
+                    </div>
+                    <nav class="toc-panel" aria-label="On this page">
+  <span class="toc-panel-label">On this page</span>
+  <ul class="toc-list">
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a>
+<ul>
+<li class="toc-level-3"><a href="#11-available-tutorials">1.1 Available Tutorials</a></li>
+<li class="toc-level-3"><a href="#12-scope-of-this-page">1.2 Scope of This Page</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
+<ul>
+<li class="toc-level-3"><a href="#21-application-stack">2.1 Application Stack</a></li>
+<li class="toc-level-3"><a href="#22-tutorial-progression">2.2 Tutorial Progression</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#3-tutorials-index">3. Tutorials Index</a></li>
+<li class="toc-level-2"><a href="#4-tutorial-deploy-bank-of-z">4. Tutorial: Deploy Bank of Z</a>
+<ul>
+<li class="toc-level-3"><a href="#41-purpose">4.1 Purpose</a></li>
+<li class="toc-level-3"><a href="#42-what-the-demonstration-covers">4.2 What the Demonstration Covers</a></li>
+<li class="toc-level-3"><a href="#43-doing-the-deployment-yourself">4.3 Doing the Deployment Yourself</a></li>
+<li class="toc-level-3"><a href="#44-day-to-day-development-tip">4.4 Day-to-Day Development Tip</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#5-tutorial-incremental-build">5. Tutorial: Incremental Build</a>
+<ul>
+<li class="toc-level-3"><a href="#51-overview">5.1 Overview</a></li>
+<li class="toc-level-3"><a href="#52-prerequisites">5.2 Prerequisites</a></li>
+<li class="toc-level-3"><a href="#53-learning-objectives">5.3 Learning Objectives</a></li>
+<li class="toc-level-3"><a href="#54-end-to-end-workflow">5.4 End-to-End Workflow</a></li>
+<li class="toc-level-3"><a href="#55-part-1-make-and-push-the-cobol-change">5.5 Part 1: Make and Push the COBOL Change</a></li>
+<li class="toc-level-3"><a href="#56-part-2-run-and-verify-the-incremental-build">5.6 Part 2: Run and Verify the Incremental Build</a></li>
+<li class="toc-level-3"><a href="#57-outcome">5.7 Outcome</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#6-summary">6. Summary</a></li>
+</ul>
+
+</nav>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+    /* toc-spy.js — highlights the active heading in the TOC panel on scroll */
+    (function () {
+      function init() {
+        var panel = document.querySelector('.toc-panel');
+        if (!panel) return;
+        var links = Array.prototype.slice.call(panel.querySelectorAll('a[href^="#"]'));
+        if (!links.length) return;
+
+        var headingIds = links.map(function (a) { return a.getAttribute('href').slice(1); });
+        var headings = headingIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+        function clearActive() {
+          panel.querySelectorAll('.toc-active').forEach(function (el) { el.classList.remove('toc-active'); });
+          panel.querySelectorAll('.toc-parent-active').forEach(function (el) { el.classList.remove('toc-parent-active'); });
+        }
+
+        function setActive(id) {
+          clearActive();
+          var link = panel.querySelector('a[href="#' + id + '"]');
+          if (!link) return;
+          link.classList.add('toc-active');
+          var li = link.closest('li');
+          if (li) {
+            var parentLi = li.parentElement && li.parentElement.closest('li');
+            if (parentLi) parentLi.classList.add('toc-parent-active');
+          }
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+            }
+          });
+        }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+    </script>
+    <script>
+    /* sidebar-toggle.js — persists open/closed state across navigation */
+    (function () {
+
+      var STORAGE_KEY = 'sb_open';
+
+      function getOpenSet() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function saveOpenSet(set) {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(set)); } catch (e) {}
+      }
+
+      function findItems(toggle) {
+        var node = toggle.nextSibling;
+        while (node) {
+          if (node.nodeType === 1 && node.classList.contains('nav-section-items'))
+            return node;
+          node = node.nextSibling;
+        }
+        return null;
+      }
+
+      function toggleKey(toggle, index) {
+        var label = (toggle.querySelector('.nav-toggle-text') || toggle).textContent.trim().replace(/\s+/g, ' ');
+        return index + ':' + label;
+      }
+
+      function openSection(toggle, items, key, set) {
+        toggle.classList.add('open');
+        items.classList.add('open');
+        if (set) set[key] = true;
+      }
+
+      function closeSection(toggle, items, key, set) {
+        toggle.classList.remove('open');
+        items.classList.remove('open');
+        if (set) set[key] = false;
+      }
+
+      function init() {
+        var sidebar = document.getElementById('wiki-sidebar');
+        var toggles = Array.prototype.slice.call(
+          document.querySelectorAll('.nav-section-toggle')
+        );
+
+        var activeIdx = -1;
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+          if (items.querySelector('.nav-link.active')) {
+            activeIdx = idx;
+          }
+        });
+
+        var savedSet = getOpenSet();
+        var openSet = savedSet || {};
+
+        if (activeIdx !== -1) {
+          openSet[toggleKey(toggles[activeIdx], activeIdx)] = true;
+        }
+
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+
+          var key = toggleKey(toggle, idx);
+          var shouldOpen = openSet[key] === true;
+
+          if (shouldOpen) {
+            toggle.classList.add('open');
+            items.classList.add('open');
+          }
+
+          toggle.addEventListener('click', function () {
+            var nowOpen = toggle.classList.contains('open');
+            if (nowOpen) {
+              closeSection(toggle, items, key, openSet);
+            } else {
+              openSection(toggle, items, key, openSet);
+            }
+            saveOpenSet(openSet);
+          });
+        });
+
+        saveOpenSet(openSet);
+
+        /* Restore sidebar scroll position after sections are expanded so the
+           scroll height is correct when we apply scrollTop. */
+        if (sidebar) {
+          try {
+            var savedScroll = sessionStorage.getItem('sb_scroll');
+            if (savedScroll !== null) { sidebar.scrollTop = parseInt(savedScroll, 10) || 0; }
+          } catch (_e) {}
+        }
+
+        window.addEventListener('pagehide', function () {
+          saveOpenSet(openSet);
+          if (sidebar) {
+            try { sessionStorage.setItem('sb_scroll', String(sidebar.scrollTop)); } catch (_e) {}
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+    </script>
+    <script>
+    /* nav-tracking.js — only stamps sessionStorage when clicking a source-file link
+       that lives inside the "Source Files" disclosure section, not from sidebar or cards. */
+    (function () {
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href.indexOf('sources/') === -1) return;
+        /* Only set referrer when the click originates from inside the Source Files
+           disclosure (.source-files-disclosure). Any other path — sidebar, cards,
+           direct navigation — must not set a referrer. */
+        if (!link.closest('.source-files-disclosure')) return;
+        try {
+          sessionStorage.setItem('wiki_referrer', JSON.stringify({
+            href: location.href,
+            title: document.title,
+            file: location.pathname.split('/').pop()
+          }));
+        } catch (_e) {}
+      });
+    })();
+    </script>
+    <footer class="wiki-footer">Made by IBM Bob Premium Package for Z</footer>
+</body>
+</html>

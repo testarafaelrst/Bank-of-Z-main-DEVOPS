@@ -1,0 +1,849 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Development Workflows - Bank of Z – Architecture and Developer Knowledge Base</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <script src="../assets/mermaid.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            flowchart: { useMaxWidth: true }
+        });
+    </script>
+
+    <!-- Prism.js for syntax highlighting (bundled — no CDN required) -->
+    <link rel="stylesheet" href="../assets/prism-tomorrow.css">
+    <script src="../assets/prism-core.js"></script>
+    <script src="../assets/prism-languages.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z – Architecture and Developer Knowledge Base</a></span>
+        </div>
+        <div class="header-right">
+        </div>
+    </header>
+    <div class="shell">
+        <aside class="sidebar" id="wiki-sidebar">
+            <nav>
+                
+        <div class="nav-home-wrap">
+            <a href="../../index.html" class="nav-home">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6.5L8 2l6 4.5V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6.5z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M6 15V9h4v6" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Application Documentation</div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Overview</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="project-overview.html" class="nav-link" data-page-id="project-overview">Project Overview and Purpose</a>
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">High-Level Architecture Overview</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Getting Started</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites and Installation Overview</a>
+                <a href="local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Development Tools Setup</a>
+                <a href="environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
+                <a href="deployment-options.html" class="nav-link" data-page-id="deployment-options">Deployment Options</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verifying the Installation</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Architecture</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application and Transaction Flow</a>
+                <a href="build-and-deployment-architecture.html" class="nav-link" data-page-id="build-and-deployment-architecture">Build and Deployment Architecture</a>
+                <a href="cics-program-catalog.html" class="nav-link" data-page-id="cics-program-catalog">CICS COBOL Program Catalog</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle open" type="button">
+                <span class="nav-toggle-text">Development Guide</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items open">
+                <a href="development-workflows.html" class="nav-link active" data-page-id="development-workflows">Development Workflows</a>
+                <a href="workflow-comparison-and-best-practices.html" class="nav-link" data-page-id="workflow-comparison-and-best-practices">Workflow Comparison and Best Practices</a>
+                <a href="tutorial-deploy-and-build.html" class="nav-link" data-page-id="tutorial-deploy-and-build">Tutorials: Deploying and Incremental Builds</a>
+                <a href="tutorial-cics-debug-and-enhancement.html" class="nav-link" data-page-id="tutorial-cics-debug-and-enhancement">Tutorials: CICS Debugging and Enhancement</a>
+                <a href="devops-pipeline-explained.html" class="nav-link" data-page-id="devops-pipeline-explained">DevOps Pipeline Explained</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
+                <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="repository-structure-and-scripts.html" class="nav-link" data-page-id="repository-structure-and-scripts">Repository Structure and Scripts</a>
+                <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Troubleshooting</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="troubleshooting-guide.html" class="nav-link" data-page-id="troubleshooting-guide">Troubleshooting Guide</a>
+                <a href="omen-abend-fix.html" class="nav-link" data-page-id="omen-abend-fix">Fixing the OMEN Transaction Abend</a>
+            </div>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Program Documentation</div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">program</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">src</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+            <div class="nav-section">
+                <button class="nav-section-toggle" type="button">
+                    <span class="nav-toggle-text">base</span>
+                    <span class="nav-section-chevron">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+                <div class="nav-section-items">
+                <div class="nav-section">
+                    <button class="nav-section-toggle" type="button">
+                        <span class="nav-toggle-text">cics</span>
+                        <span class="nav-section-chevron">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="nav-section-items">
+                    <div class="nav-section">
+                        <button class="nav-section-toggle" type="button">
+                            <span class="nav-toggle-text">cobol</span>
+                            <span class="nav-section-chevron">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="nav-section-items">
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
+            </div>
+        </div>
+        </div>
+    </div>
+            </nav>
+        </aside>
+        <main class="main">
+            <div class="page-container">
+                <div class="content-layout">
+                    <div class="prose">
+                        <details class="source-files-disclosure">
+            <summary>
+                <svg class="sf-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Source Files
+                <span style="margin-left:4px;font-size:11px;color:var(--fg-subtle)">(1)</span>
+            </summary>
+            <div class="source-files-body">
+                <ul class="source-files-list">
+            <li><a href="../sources/docs/about-bank-of-z/index.html">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+                    <path d="M4 2h6l4 4v8a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M10 2v4h4" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                index
+            </a></li>
+                </ul>
+            </div>
+        </details>
+                        <h1 id="development-workflows" tabindex="-1">Development Workflows</h1>
+<p>Bank of Z supports modern Git-based development workflows that enable developers to modify application source assets, execute automated builds, and deploy updates to target z/OS runtime environments. These workflows combine standard developer tooling with enterprise z/OS technologies including IBM Dependency Based Build (DBB), Wazi Deploy, CICS, IMS, Db2, and z/OS Connect.</p>
+<hr>
+<h2 id="1-overview" tabindex="-1">1. Overview</h2>
+<p>The Bank of Z development model accommodates both rapid local iteration and structured branch-based development through two primary supported workflows:</p>
+<ul>
+<li><strong>Zowe CLI Workflow:</strong> A branch-based, task-driven workflow coordinated from the local machine using Zowe CLI. It manages environment setup, repository cloning on z/OS UNIX System Services (USS), and remote execution of build and deployment scripts.</li>
+<li><strong>GRUB Workflow:</strong> A rapid-iteration workflow optimized for local experimentation. It synchronizes modified local files directly to USS as patches and executes build/pipeline routines natively without requiring Git commits or remote pushes.</li>
+</ul>
+<p>Both workflows manage source artifacts across application tiers—such as COBOL programs, copybooks, BMS maps, z/OS Connect API configuration files, and web frontend assets—while ensuring consistent deployment and validation across z/OS subsystems.</p>
+<hr>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<p>The Bank of Z architecture links local development environments with z/OS USS and core mainframe middleware subsystems.</p>
+<h3 id="21-architectural-components" tabindex="-1">2.1. Architectural Components</h3>
+<div class="mermaid">
+graph TD
+    subgraph Local_Workstation [Developer Workstation]
+        DevFiles[Local Source Files\nCOBOL, BMS, APIs, Web]
+        VSCode[VS Code / CLI Tasks]
+        ZoweCLI[Zowe CLI Client]
+        GRUBEngine[GRUB Client]
+    end
+
+    subgraph Source_Control [Remote SCM]
+        GitHub[GitHub Repository]
+    end
+
+    subgraph zOS_USS [z/OS UNIX System Services]
+        RemoteScripts[setup-remote.sh\npipeline-remote.sh]
+        DBB[IBM Dependency Based Build]
+        WaziDeploy[Wazi Deploy]
+    end
+
+    subgraph zOS_Middleware [z/OS Subsystems]
+        CICS[CICS Region]
+        IMS[IMS Region]
+        Db2[Db2 Subsystem]
+        zOSConnect[z/OS Connect]
+        WebFrontend[Web Application Runtime\nPort 9080]
+    end
+
+    DevFiles --> VSCode
+    VSCode -->|Push branch| GitHub
+    VSCode -->|Trigger tasks| ZoweCLI
+    DevFiles -->|Sync patches| GRUBEngine
+
+    GitHub -->|git clone| zOS_USS
+    ZoweCLI -->|Invoke scripts| RemoteScripts
+    GRUBEngine -->|Direct patch apply| RemoteScripts
+
+    RemoteScripts --> DBB
+    DBB --> WaziDeploy
+    WaziDeploy --> CICS
+    WaziDeploy --> IMS
+    WaziDeploy --> Db2
+    WaziDeploy --> zOSConnect
+    WaziDeploy --> WebFrontend
+</div>
+<h3 id="22-component-interaction-model" tabindex="-1">2.2. Component Interaction Model</h3>
+<p>The architecture functions across three distinct layers:</p>
+<ol>
+<li><strong>Developer Workstation:</strong> Developers edit source code locally using standard editors like VS Code. Build triggers are initiated via Zowe CLI or GRUB synchronization.</li>
+<li><strong>z/OS USS Pipeline Engine:</strong> Build automation scripts (<code>setup-remote.sh</code> or <code>pipeline-remote.sh</code>) invoke IBM Dependency Based Build (DBB) to compile changed source files and package output binaries. Wazi Deploy then interprets deployment plans to deploy changes to target runtimes.</li>
+<li><strong>Target Subsystems:</strong> Changes are applied live to CICS transactions, IMS transaction programs, Db2 schemas and tables, z/OS Connect API interfaces, and the web application frontend.</li>
+</ol>
+<hr>
+<h2 id="3-end-to-end-development-lifecycle" tabindex="-1">3. End-to-End Development Lifecycle</h2>
+<p>Regardless of the chosen workflow tool, developing on Bank of Z follows a standard six-phase lifecycle:</p>
+<div class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Developer
+    participant Local as Local Workspace
+    participant SCM as Git / GRUB
+    participant USS as z/OS USS
+    participant Subsystems as Subsystems (CICS/IMS/Db2)
+    participant UI as Web Frontend
+
+    Developer->>Local: 1. Modify application assets (COBOL, BMS, APIs)
+    Developer->>SCM: 2. Commit & push branch OR trigger GRUB sync
+    Developer->>USS: 3. Trigger build/pipeline execution
+    USS->>USS: 4. DBB Build & Wazi Deploy package creation
+    USS->>Subsystems: 5. Deploy validated artifacts to runtime
+    Developer->>UI: 6. Validate live changes via web interface
+</div>
+<h3 id="31-step-1-make-changes" tabindex="-1">3.1. Step 1: Make Changes</h3>
+<p>Developers update source files, configuration settings, or deployment descriptors locally. Common modifications include:</p>
+<ul>
+<li>COBOL programs and copybooks</li>
+<li>BMS map definitions</li>
+<li>z/OS Connect API definitions</li>
+<li>Web application components and static assets</li>
+</ul>
+<h3 id="32-step-2-commit-or-sync-changes" tabindex="-1">3.2. Step 2: Commit or Sync Changes</h3>
+<p>Depending on the workflow:</p>
+<ul>
+<li><strong>Git-based workflows:</strong> Changes are staged, committed with descriptive messages, and pushed to the remote Git branch.</li>
+<li><strong>GRUB workflows:</strong> Local modifications are identified dynamically and transferred directly as incremental patches without requiring Git commits.</li>
+</ul>
+<h3 id="33-step-3-run-the-pipeline" tabindex="-1">3.3. Step 3: Run the Pipeline</h3>
+<p>The automated pipeline is triggered from the local terminal or IDE. The pipeline executes dependency analysis, compiles modified components, and generates deployment plans.</p>
+<h3 id="34-step-4-review-results" tabindex="-1">3.4. Step 4: Review Results</h3>
+<p>Build logs, dependency resolution outputs, and deployment logs are reviewed to resolve any compilation or binding errors before activation.</p>
+<h3 id="35-step-5-deploy-changes" tabindex="-1">3.5. Step 5: Deploy Changes</h3>
+<p>Validated artifacts are promoted and dynamically loaded into the appropriate target environments: CICS, Db2, IMS, and z/OS Connect.</p>
+<h3 id="36-step-6-validate-changes" tabindex="-1">3.6. Step 6: Validate Changes</h3>
+<p>The application is tested end-to-end using the frontend interface and runtime API endpoints to ensure functional correctness.</p>
+<hr>
+<h2 id="4-zowe-cli-workflow" tabindex="-1">4. Zowe CLI Workflow</h2>
+<p>The Zowe CLI workflow orchestrates build and deployment operations between the local environment and z/OS USS using local shell wrappers. It operates without requiring direct SSH credentials or terminal sessions to USS.</p>
+<h3 id="41-workflow-overview" tabindex="-1">4.1. Workflow Overview</h3>
+<p>The Zowe CLI workflow uses <code>setup-local.sh</code> and <code>pipeline-local.sh</code> locally to trigger remote scripts on z/OS USS. It relies on GitHub as the central intermediary: local branches must be pushed to GitHub so that z/OS USS can clone the target branch into its working directory.</p>
+<h3 id="42-full-and-incremental-builds" tabindex="-1">4.2. Full and Incremental Builds</h3>
+<ul>
+<li><strong>Full Setup (<code>setup-local.sh</code>):</strong> Used during initial workspace setup or after infrastructure changes. It validates prerequisites, configures environments, and executes complete application installations.</li>
+<li><strong>Incremental Build (<code>pipeline-local.sh</code>):</strong> Used for day-to-day modifications. It uploads pipeline assets and calls <code>pipeline-remote.sh</code> on USS to run DBB builds and Wazi Deploy for modified assets only, avoiding middleware re-provisioning overhead.</li>
+</ul>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash"># Execute incremental pipeline remotely
+pipeline-remote.sh</code></pre>
+</div>
+<h3 id="43-daily-development-cycle" tabindex="-1">4.3. Daily Development Cycle</h3>
+<h4 id="1-modify-source-code" tabindex="-1">1. Modify Source Code</h4>
+<p>Edit COBOL, BMS, API assets, or web components in your local IDE.</p>
+<h4 id="2-commit-and-push-changes" tabindex="-1">2. Commit and Push Changes</h4>
+<p>Push local commits to your remote feature branch:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">git add .
+git commit -m &quot;Implement account inquiry update&quot;
+git push origin feature/account-inquiry</code></pre>
+</div>
+<h4 id="3-execute-build--pipeline-scripts" tabindex="-1">3. Execute Build / Pipeline Scripts</h4>
+<p>Run the desired task from the terminal:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash"># Full environment setup
+bash .setup/setup-local.sh
+
+# Incremental build and deployment
+bash .setup/pipeline-local.sh</code></pre>
+</div>
+<h3 id="44-vs-code-task-configuration" tabindex="-1">4.4. VS Code Task Configuration</h3>
+<p>The workflow can be integrated directly into VS Code via <code>.vscode/tasks.json</code>, allowing execution through the Command Palette (<strong>Tasks: Run Task</strong>):</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">JSON</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-json">{
+  &quot;version&quot;: &quot;2.0.0&quot;,
+  &quot;tasks&quot;: [
+    {
+      &quot;label&quot;: &quot;Setup Bank of Z Environment&quot;,
+      &quot;type&quot;: &quot;shell&quot;,
+      &quot;command&quot;: &quot;bash .setup/setup-local.sh&quot;,
+      &quot;problemMatcher&quot;: [],
+      &quot;presentation&quot;: {
+        &quot;reveal&quot;: &quot;always&quot;,
+        &quot;panel&quot;: &quot;new&quot;
+      }
+    }
+  ]
+}</code></pre>
+</div>
+<h3 id="45-working-with-feature-branches" tabindex="-1">4.5. Working with Feature Branches</h3>
+<p>The local setup script detects the active Git branch automatically. Developers configure unique workspace paths in <code>config.yaml</code> to prevent collisions on z/OS USS:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash"># Switch to a feature branch before running the script
+git checkout feature/my-change
+git push origin feature/my-change
+bash .setup/setup-local.sh</code></pre>
+</div>
+<h3 id="46-zowe-cli-execution-flow" tabindex="-1">4.6. Zowe CLI Execution Flow</h3>
+<div class="mermaid">
+sequenceDiagram
+    autonumber
+    participant Dev as Developer / CLI
+    participant Script as setup-local.sh
+    participant GH as GitHub Remote
+    participant USS as z/OS USS (setup-remote.sh)
+
+    Dev->>GH: git push origin <branch>
+    Dev->>Script: bash .setup/setup-local.sh
+    Script->>USS: 1. Create USS Workspace Directory
+    Script->>USS: 2. Request Git Clone
+    USS->>GH: git clone <branch>
+    Script->>USS: 3. Invoke setup-remote.sh natively
+    Note over USS: Runs validate-prereqs<br/>Runs environment config<br/>Runs install-bank-of-z
+    USS-->>Script: Execution logs
+    Script-->>Dev: Success / Failure status
+</div>
+<hr>
+<h2 id="5-grub-workflow" tabindex="-1">5. GRUB Workflow</h2>
+<p>The GRUB workflow is optimized for rapid local iteration. It synchronizes changes from the local workstation directly to z/OS USS without requiring Git commits or remote pushes.</p>
+<h3 id="51-workflow-overview" tabindex="-1">5.1. Workflow Overview</h3>
+<p>GRUB computes incremental diffs on the developer’s workstation, packages modified files into patches, transfers them directly to USS, and triggers native execution. Because only changed files are transmitted, execution is significantly faster than branch-cloning workflows.</p>
+<h3 id="52-daily-iterative-development-cycle" tabindex="-1">5.2. Daily Iterative Development Cycle</h3>
+<ol>
+<li><strong>Make Changes:</strong> Update local source files (COBOL programs, copybooks, BMS maps, API definitions) without creating Git commits.</li>
+<li><strong>Trigger GRUB Sync:</strong> Initiate sync via the GRUB local CLI or UI action. GRUB creates patches and applies them directly to the USS workspace.</li>
+<li><strong>Automatic Execution:</strong> <code>setup-remote.sh</code> or the pipeline runs natively on USS against the patched workspace.</li>
+<li><strong>Validate Changes:</strong> Refresh the Bank of Z web application interface.</li>
+</ol>
+<h3 id="53-repository-stage-detection-mechanism" tabindex="-1">5.3. Repository Stage Detection Mechanism</h3>
+<p>When <code>setup-remote.sh</code> executes on USS following a GRUB sync, it evaluates whether it is already running inside an active <code>Bank-of-Z</code> repository. If detected, it bypasses Git clone routines and consumes the synchronized workspace files directly:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">if git rev-parse --git-dir &gt; /dev/null 2&gt;&amp;1; then
+    local repo_name=$(basename &quot;$(git rev-parse --show-toplevel)&quot;)
+    if [[ &quot;$repo_name&quot; == &quot;Bank-of-Z&quot; ]]; then
+        # GRUB workflow — use current repository location
+        BANK_DIR=&quot;$(git rev-parse --show-toplevel)&quot;
+    fi
+fi</code></pre>
+</div>
+<h3 id="54-grub-automated-execution-flow" tabindex="-1">5.4. GRUB Automated Execution Flow</h3>
+<div class="mermaid">
+sequenceDiagram
+    autonumber
+    participant Dev as Local Workspace
+    participant GRUB as GRUB Engine
+    participant USS as z/OS USS
+
+    Dev->>GRUB: Trigger sync (Uncommitted edits)
+    GRUB->>GRUB: 1. Analyze file modifications
+    GRUB->>GRUB: 2. Generate patch bundles
+    GRUB->>USS: 3. Transfer patches & apply to USS workspace
+    USS->>USS: 4. Execute setup-remote.sh natively
+    Note over USS: Detects existing Bank-of-Z repo<br/>validate-prereqs<br/>environment<br/>install-bank-of-z
+    USS-->>Dev: Return build/deploy results
+</div>
+<h3 id="55-benefits-of-grub" tabindex="-1">5.5. Benefits of GRUB</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Feature</th>
+<th style="text-align:left">Benefit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>No commits required</strong></td>
+<td style="text-align:left">Test modifications immediately without creating temporary or WIP Git commits.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Patch-based sync</strong></td>
+<td style="text-align:left">Transfers only changed bytes and files, enabling sub-minute build iterations.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Automatic setup</strong></td>
+<td style="text-align:left">Prepares and validates the environment as soon as the patch sync completes.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Native execution</strong></td>
+<td style="text-align:left">Executes build and deploy routines directly on USS without Zowe CLI overhead.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Offline resilience</strong></td>
+<td style="text-align:left">Functions without an active connection to GitHub after the initial environment configuration.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="6-workflow-performance-and-comparison" tabindex="-1">6. Workflow Performance and Comparison</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Metric / Feature</th>
+<th style="text-align:left">Zowe CLI Workflow</th>
+<th style="text-align:left">GRUB Workflow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Initial Setup Time</strong></td>
+<td style="text-align:left">~5–8 minutes</td>
+<td style="text-align:left">~3–6 minutes</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Incremental Update Time</strong></td>
+<td style="text-align:left">~5–8 minutes</td>
+<td style="text-align:left">~5–10 seconds</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Remote Push Required</strong></td>
+<td style="text-align:left">Yes (GitHub branch push mandatory)</td>
+<td style="text-align:left">No (Uncommitted local edits supported)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Sync Mechanism</strong></td>
+<td style="text-align:left">Remote <code>git clone</code> / <code>git pull</code> on USS</td>
+<td style="text-align:left">Local diff and USS patch application</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SSH Requirements</strong></td>
+<td style="text-align:left">None (Zowe CLI abstracted)</td>
+<td style="text-align:left">None (GRUB handled)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Primary Use Case</strong></td>
+<td style="text-align:left">Formal feature branching, PR validation, CI/CD traceability</td>
+<td style="text-align:left">Rapid local inner-loop development and prototyping</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="7-runtime-verification-and-validation" tabindex="-1">7. Runtime Verification and Validation</h2>
+<p>Once deployment completes under either workflow, verify that application changes are active in the target environment by navigating to the Bank of Z web frontend:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">TEXT</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-text">http://&lt;your-zos-host&gt;:9080/bank-frontend-vanilla</code></pre>
+</div>
+<p>Review application screens, execute test transactions against CICS/IMS backends, and monitor API responses to validate end-to-end system health.</p>
+
+                        <div class="related-pages">
+                            <p class="related-pages-title">Related Pages</p>
+                            <div class="card-grid">
+                                
+            <a href="workflow-comparison-and-best-practices.html" class="card">
+                <span class="card-title">Workflow Comparison and Best Practices</span>
+                <span class="card-description">A comparison of the workflows, guidance on which to choose, and recommended development practices.</span>
+            </a>
+            <a href="local-tools-setup.html" class="card">
+                <span class="card-title">Local Development Tools Setup</span>
+                <span class="card-description">How to set up the IDE, Zowe CLI, Zowe profiles and GRUB on a developer workstation.</span>
+            </a>
+                            </div>
+                        </div>
+                    </div>
+                    <nav class="toc-panel" aria-label="On this page">
+  <span class="toc-panel-label">On this page</span>
+  <ul class="toc-list">
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
+<ul>
+<li class="toc-level-3"><a href="#21-architectural-components">2.1. Architectural Components</a></li>
+<li class="toc-level-3"><a href="#22-component-interaction-model">2.2. Component Interaction Model</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#3-end-to-end-development-lifecycle">3. End-to-End Development Lifecycle</a>
+<ul>
+<li class="toc-level-3"><a href="#31-step-1-make-changes">3.1. Step 1: Make Changes</a></li>
+<li class="toc-level-3"><a href="#32-step-2-commit-or-sync-changes">3.2. Step 2: Commit or Sync Changes</a></li>
+<li class="toc-level-3"><a href="#33-step-3-run-the-pipeline">3.3. Step 3: Run the Pipeline</a></li>
+<li class="toc-level-3"><a href="#34-step-4-review-results">3.4. Step 4: Review Results</a></li>
+<li class="toc-level-3"><a href="#35-step-5-deploy-changes">3.5. Step 5: Deploy Changes</a></li>
+<li class="toc-level-3"><a href="#36-step-6-validate-changes">3.6. Step 6: Validate Changes</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#4-zowe-cli-workflow">4. Zowe CLI Workflow</a>
+<ul>
+<li class="toc-level-3"><a href="#41-workflow-overview">4.1. Workflow Overview</a></li>
+<li class="toc-level-3"><a href="#42-full-and-incremental-builds">4.2. Full and Incremental Builds</a></li>
+<li class="toc-level-3"><a href="#43-daily-development-cycle">4.3. Daily Development Cycle</a>
+<ul>
+<li class="toc-level-4"><a href="#1-modify-source-code">1. Modify Source Code</a></li>
+<li class="toc-level-4"><a href="#2-commit-and-push-changes">2. Commit and Push Changes</a></li>
+<li class="toc-level-4"><a href="#3-execute-build--pipeline-scripts">3. Execute Build / Pipeline Scripts</a></li>
+</ul>
+</li>
+<li class="toc-level-3"><a href="#44-vs-code-task-configuration">4.4. VS Code Task Configuration</a></li>
+<li class="toc-level-3"><a href="#45-working-with-feature-branches">4.5. Working with Feature Branches</a></li>
+<li class="toc-level-3"><a href="#46-zowe-cli-execution-flow">4.6. Zowe CLI Execution Flow</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#5-grub-workflow">5. GRUB Workflow</a>
+<ul>
+<li class="toc-level-3"><a href="#51-workflow-overview">5.1. Workflow Overview</a></li>
+<li class="toc-level-3"><a href="#52-daily-iterative-development-cycle">5.2. Daily Iterative Development Cycle</a></li>
+<li class="toc-level-3"><a href="#53-repository-stage-detection-mechanism">5.3. Repository Stage Detection Mechanism</a></li>
+<li class="toc-level-3"><a href="#54-grub-automated-execution-flow">5.4. GRUB Automated Execution Flow</a></li>
+<li class="toc-level-3"><a href="#55-benefits-of-grub">5.5. Benefits of GRUB</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#6-workflow-performance-and-comparison">6. Workflow Performance and Comparison</a></li>
+<li class="toc-level-2"><a href="#7-runtime-verification-and-validation">7. Runtime Verification and Validation</a></li>
+</ul>
+
+</nav>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+    /* toc-spy.js — highlights the active heading in the TOC panel on scroll */
+    (function () {
+      function init() {
+        var panel = document.querySelector('.toc-panel');
+        if (!panel) return;
+        var links = Array.prototype.slice.call(panel.querySelectorAll('a[href^="#"]'));
+        if (!links.length) return;
+
+        var headingIds = links.map(function (a) { return a.getAttribute('href').slice(1); });
+        var headings = headingIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+        function clearActive() {
+          panel.querySelectorAll('.toc-active').forEach(function (el) { el.classList.remove('toc-active'); });
+          panel.querySelectorAll('.toc-parent-active').forEach(function (el) { el.classList.remove('toc-parent-active'); });
+        }
+
+        function setActive(id) {
+          clearActive();
+          var link = panel.querySelector('a[href="#' + id + '"]');
+          if (!link) return;
+          link.classList.add('toc-active');
+          var li = link.closest('li');
+          if (li) {
+            var parentLi = li.parentElement && li.parentElement.closest('li');
+            if (parentLi) parentLi.classList.add('toc-parent-active');
+          }
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+            }
+          });
+        }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+    </script>
+    <script>
+    /* sidebar-toggle.js — persists open/closed state across navigation */
+    (function () {
+
+      var STORAGE_KEY = 'sb_open';
+
+      function getOpenSet() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function saveOpenSet(set) {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(set)); } catch (e) {}
+      }
+
+      function findItems(toggle) {
+        var node = toggle.nextSibling;
+        while (node) {
+          if (node.nodeType === 1 && node.classList.contains('nav-section-items'))
+            return node;
+          node = node.nextSibling;
+        }
+        return null;
+      }
+
+      function toggleKey(toggle, index) {
+        var label = (toggle.querySelector('.nav-toggle-text') || toggle).textContent.trim().replace(/\s+/g, ' ');
+        return index + ':' + label;
+      }
+
+      function openSection(toggle, items, key, set) {
+        toggle.classList.add('open');
+        items.classList.add('open');
+        if (set) set[key] = true;
+      }
+
+      function closeSection(toggle, items, key, set) {
+        toggle.classList.remove('open');
+        items.classList.remove('open');
+        if (set) set[key] = false;
+      }
+
+      function init() {
+        var sidebar = document.getElementById('wiki-sidebar');
+        var toggles = Array.prototype.slice.call(
+          document.querySelectorAll('.nav-section-toggle')
+        );
+
+        var activeIdx = -1;
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+          if (items.querySelector('.nav-link.active')) {
+            activeIdx = idx;
+          }
+        });
+
+        var savedSet = getOpenSet();
+        var openSet = savedSet || {};
+
+        if (activeIdx !== -1) {
+          openSet[toggleKey(toggles[activeIdx], activeIdx)] = true;
+        }
+
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+
+          var key = toggleKey(toggle, idx);
+          var shouldOpen = openSet[key] === true;
+
+          if (shouldOpen) {
+            toggle.classList.add('open');
+            items.classList.add('open');
+          }
+
+          toggle.addEventListener('click', function () {
+            var nowOpen = toggle.classList.contains('open');
+            if (nowOpen) {
+              closeSection(toggle, items, key, openSet);
+            } else {
+              openSection(toggle, items, key, openSet);
+            }
+            saveOpenSet(openSet);
+          });
+        });
+
+        saveOpenSet(openSet);
+
+        /* Restore sidebar scroll position after sections are expanded so the
+           scroll height is correct when we apply scrollTop. */
+        if (sidebar) {
+          try {
+            var savedScroll = sessionStorage.getItem('sb_scroll');
+            if (savedScroll !== null) { sidebar.scrollTop = parseInt(savedScroll, 10) || 0; }
+          } catch (_e) {}
+        }
+
+        window.addEventListener('pagehide', function () {
+          saveOpenSet(openSet);
+          if (sidebar) {
+            try { sessionStorage.setItem('sb_scroll', String(sidebar.scrollTop)); } catch (_e) {}
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+    </script>
+    <script>
+    /* nav-tracking.js — only stamps sessionStorage when clicking a source-file link
+       that lives inside the "Source Files" disclosure section, not from sidebar or cards. */
+    (function () {
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href.indexOf('sources/') === -1) return;
+        /* Only set referrer when the click originates from inside the Source Files
+           disclosure (.source-files-disclosure). Any other path — sidebar, cards,
+           direct navigation — must not set a referrer. */
+        if (!link.closest('.source-files-disclosure')) return;
+        try {
+          sessionStorage.setItem('wiki_referrer', JSON.stringify({
+            href: location.href,
+            title: document.title,
+            file: location.pathname.split('/').pop()
+          }));
+        } catch (_e) {}
+      });
+    })();
+    </script>
+    <footer class="wiki-footer">Made by IBM Bob Premium Package for Z</footer>
+</body>
+</html>

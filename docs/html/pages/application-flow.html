@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Application Flow - Bank of Z — IBM Z Banking Application</title>
+    <title>Application and Transaction Flow - Bank of Z – Architecture and Developer Knowledge Base</title>
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/mermaid.js"></script>
     <script>
@@ -23,7 +23,7 @@
 <body>
     <header class="header">
         <div class="header-left">
-            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Banking Application</a></span>
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z – Architecture and Developer Knowledge Base</a></span>
         </div>
         <div class="header-right">
         </div>
@@ -45,7 +45,7 @@
         <div class="nav-group-label">Application Documentation</div>
         <div class="nav-section">
             <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">About Bank of Z</span>
+                <span class="nav-toggle-text">Overview</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -53,9 +53,8 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="about-overview.html" class="nav-link" data-page-id="about-overview">What is Bank of Z?</a>
-                <a href="about-purpose.html" class="nav-link" data-page-id="about-purpose">Purpose &amp; Use Cases</a>
-                <a href="about-capabilities.html" class="nav-link" data-page-id="about-capabilities">Key Capabilities</a>
+                <a href="project-overview.html" class="nav-link" data-page-id="project-overview">Project Overview and Purpose</a>
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">High-Level Architecture Overview</a>
             </div>
         </div>
         <div class="nav-section">
@@ -68,10 +67,11 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
-                <a href="installation-setup.html" class="nav-link" data-page-id="installation-setup">Installation &amp; Deployment</a>
-                <a href="local-tools.html" class="nav-link" data-page-id="local-tools">Local Tools Setup</a>
-                <a href="verification.html" class="nav-link" data-page-id="verification">Verification &amp; Smoke Testing</a>
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites and Installation Overview</a>
+                <a href="local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Development Tools Setup</a>
+                <a href="environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
+                <a href="deployment-options.html" class="nav-link" data-page-id="deployment-options">Deployment Options</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verifying the Installation</a>
             </div>
         </div>
         <div class="nav-section">
@@ -84,15 +84,15 @@
                 </span>
             </button>
             <div class="nav-section-items open">
-                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
                 <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
-                <a href="application-flow.html" class="nav-link active" data-page-id="application-flow">Application Flow</a>
-                <a href="build-deployment.html" class="nav-link" data-page-id="build-deployment">Build &amp; Deployment Pipeline</a>
+                <a href="application-flow.html" class="nav-link active" data-page-id="application-flow">Application and Transaction Flow</a>
+                <a href="build-and-deployment-architecture.html" class="nav-link" data-page-id="build-and-deployment-architecture">Build and Deployment Architecture</a>
+                <a href="cics-program-catalog.html" class="nav-link" data-page-id="cics-program-catalog">CICS COBOL Program Catalog</a>
             </div>
         </div>
         <div class="nav-section">
             <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Program Reference</span>
+                <span class="nav-toggle-text">Development Guide</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -100,41 +100,11 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="cics-ui-programs.html" class="nav-link" data-page-id="cics-ui-programs">CICS Online (UI) Programs</a>
-                <a href="cics-service-programs.html" class="nav-link" data-page-id="cics-service-programs">CICS Service &amp; Backend Programs</a>
-                <a href="cics-credit-agency.html" class="nav-link" data-page-id="cics-credit-agency">Credit Agency Integration</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Development Workflows</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflow Overview</a>
-                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
-                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
-                <a href="best-practices.html" class="nav-link" data-page-id="best-practices">Development Best Practices</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Tutorials</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="tutorial-deploy.html" class="nav-link" data-page-id="tutorial-deploy">Tutorial: Deploy Bank of Z</a>
-                <a href="tutorial-cics-enhancement.html" class="nav-link" data-page-id="tutorial-cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
-                <a href="tutorial-incremental-build.html" class="nav-link" data-page-id="tutorial-incremental-build">Tutorial: Incremental Build</a>
-                <a href="tutorial-debug.html" class="nav-link" data-page-id="tutorial-debug">Tutorial: Debug a CICS Transaction</a>
+                <a href="development-workflows.html" class="nav-link" data-page-id="development-workflows">Development Workflows</a>
+                <a href="workflow-comparison-and-best-practices.html" class="nav-link" data-page-id="workflow-comparison-and-best-practices">Workflow Comparison and Best Practices</a>
+                <a href="tutorial-deploy-and-build.html" class="nav-link" data-page-id="tutorial-deploy-and-build">Tutorials: Deploying and Incremental Builds</a>
+                <a href="tutorial-cics-debug-and-enhancement.html" class="nav-link" data-page-id="tutorial-cics-debug-and-enhancement">Tutorials: CICS Debugging and Enhancement</a>
+                <a href="devops-pipeline-explained.html" class="nav-link" data-page-id="devops-pipeline-explained">DevOps Pipeline Explained</a>
             </div>
         </div>
         <div class="nav-section">
@@ -149,8 +119,22 @@
             <div class="nav-section-items">
                 <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
                 <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="repository-structure-and-scripts.html" class="nav-link" data-page-id="repository-structure-and-scripts">Repository Structure and Scripts</a>
                 <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
-                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Troubleshooting</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="troubleshooting-guide.html" class="nav-link" data-page-id="troubleshooting-guide">Troubleshooting Guide</a>
+                <a href="omen-abend-fix.html" class="nav-link" data-page-id="omen-abend-fix">Fixing the OMEN Transaction Abend</a>
             </div>
         </div>
         <div class="nav-divider"></div>
@@ -205,10 +189,10 @@
                             </span>
                         </button>
                         <div class="nav-section-items">
-                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
-                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
-                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
                             <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
                         </div>
                     </div>
                     </div>
@@ -250,122 +234,129 @@
             <div class="page-container">
                 <div class="content-layout">
                     <div class="prose">
-                        
-                        <h1 id="application-flow" tabindex="-1">Application Flow</h1>
+                        <details class="source-files-disclosure">
+            <summary>
+                <svg class="sf-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Source Files
+                <span style="margin-left:4px;font-size:11px;color:var(--fg-subtle)">(2)</span>
+            </summary>
+            <div class="source-files-body">
+                <ul class="source-files-list">
+            <li><a href="../sources/program/src/base/cics/cobol/BNKMENU.html">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+                    <path d="M4 2h6l4 4v8a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M10 2v4h4" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                BNKMENU
+            </a></li>
+            <li><a href="../sources/program/src/base/cics/cobol/BNK1CAC.html">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+                    <path d="M4 2h6l4 4v8a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M10 2v4h4" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                BNK1CAC
+            </a></li>
+                </ul>
+            </div>
+        </details>
+                        <h1 id="application-and-transaction-flow" tabindex="-1">Application and Transaction Flow</h1>
 <h2 id="1-overview" tabindex="-1">1. Overview</h2>
-<p>Bank of Z uses a hybrid architecture that combines a modern web interface with IBM Z transaction-processing systems. Users submit banking requests through a browser-based application. Either CICS or IMS Transaction Manager (IMS TM) processes each request, depending on the customer identifier.</p>
-<p>This page describes the end-to-end flow of a request, from user input in the Bank of Z UI to persistence in Db2 or IMS databases. It covers these areas:</p>
+<p>Bank of Z is a hybrid banking application. A browser-based UI and a 3270 terminal menu sit in front of IBM Z transaction-processing systems. This page follows a request from the entry point, through the transaction layer, to data access and the diagnostic (audit) trail.</p>
+<p>There are two entry paths:</p>
 <ul>
-<li>The components involved and how they relate to each other</li>
-<li>The step-by-step request processing flow</li>
-<li>The routing logic that selects CICS or IMS TM</li>
-<li>External integration with other systems through IBM MQ</li>
+<li><strong>Web path.</strong> The Bank of Z UI chooses a processing environment from the customer identifier. It sends a REST request to z/OS Connect, which forwards the request to CICS or IMS TM. The result returns by the same route.</li>
+<li><strong>Terminal path.</strong> The CICS menu program <code>BNKMENU</code> (transaction <code>OMEN</code>) shows a BMS menu and routes the user to one of eight CICS banking transactions. <code>BNK1CAC</code> (transaction <code>OCAC</code>, Create Account) is documented here as a worked example.</li>
 </ul>
-<h3 id="11-key-characteristics" tabindex="-1">1.1 Key Characteristics</h3>
-<table>
-<thead>
-<tr>
-<th>Characteristic</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Entry point</td>
-<td>Browser-based Bank of Z UI</td>
-</tr>
-<tr>
-<td>Integration layer</td>
-<td>z/OS Connect, exposed to the UI through a REST API</td>
-</tr>
-<tr>
-<td>Transaction managers</td>
-<td>CICS and IMS TM</td>
-</tr>
-<tr>
-<td>Data stores</td>
-<td>Db2 and IMS databases, depending on the processing path and operation</td>
-</tr>
-<tr>
-<td>Routing key</td>
-<td>Customer identifier</td>
-</tr>
-<tr>
-<td>External messaging</td>
-<td>IBM MQ, for selected operations</td>
-</tr>
-</tbody>
-</table>
+<p>Neither <code>BNKMENU</code> nor <code>BNK1CAC</code> issues SQL, VSAM I/O, or DL/I calls. The menu only dispatches. <code>BNK1CAC</code> validates input and links to the back-end subprogram <code>CREACC</code>, which owns the account datastore. Failures from any CICS command are recorded through the shared abend handler <code>ABNDPROC</code>, which is the audit and diagnostic trail described in this page.</p>
 <h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
-<p>The Bank of Z UI is the only user-facing component. It talks to z/OS Connect over REST. z/OS Connect forwards each request to CICS or IMS TM, which run the business logic and access the data sources.</p>
-<h3 id="21-architecture-components" tabindex="-1">2.1 Architecture Components</h3>
+<h3 id="21-architecture-diagram" tabindex="-1">2.1 Architecture Diagram</h3>
 <div class="mermaid">
 graph TD
-    U[User / Browser] --> UI[Bank of Z UI]
+    U[Browser User] --> UI[Bank of Z UI]
+    T[3270 Terminal User] --> MENU[BNKMENU - transaction OMEN]
     UI -->|REST API| ZC[z/OS Connect]
-    ZC -->|Customer ID Cnnnn| CICS[CICS Transaction Server]
-    ZC -->|Customer ID Innn| IMS[IMS Transaction Manager]
-    CICS --> DB2[(Db2)]
-    IMS --> IMSDB[(IMS Database)]
-    EXT[External Banking Applications] -->|IBM MQ| MQ[IBM MQ]
-    MQ --> CICS
-    MQ --> IMS
+    ZC -->|Customer id Cnnnn| CICS[CICS Transaction Server]
+    ZC -->|Customer id Innn| IMS[IMS TM]
+    MENU --> CICS
+    CICS --> CTX[CICS banking transactions<br>ODCS ODAC OCCS OCAC OUAC OCRA OTFN OCCA]
+    CTX --> SUB[Back-end subprograms<br>for example CREACC]
+    SUB --> DB[(Db2 / account datastore)]
+    IMS --> IMSDB[(IMS database)]
+    CTX -->|CICS LINK on failure| ABND[ABNDPROC abend handler]
+    MENU -->|CICS LINK on failure| ABND
+    ABND --> AUDIT[(Abend / audit records)]
+    EXT[External banking applications] -->|IBM MQ| ZC
 </div>
-<p>The diagram shows these relationships:</p>
+<p>The diagram shows the following:</p>
 <ul>
-<li>The UI chooses the processing path before it calls z/OS Connect.</li>
-<li>z/OS Connect passes the request to the selected transaction-processing environment.</li>
-<li>Each environment reaches its own data source. Which data source is used depends on the processing path and the operation.</li>
-<li>IBM MQ lets external systems exchange information with Bank of Z for selected operations. An example is inbound money transfer requests from external banking applications.</li>
+<li>Both entry paths converge on CICS.</li>
+<li>IMS TM is reached only through the web path.</li>
+<li>All CICS programs share one error and audit sink (<code>ABNDPROC</code>).</li>
 </ul>
-<p>The diagram’s MQ-to-CICS and MQ-to-IMS links show that MQ integration can apply to either environment. The exact destination of each MQ message depends on the operation.</p>
 <h3 id="22-component-responsibilities" tabindex="-1">2.2 Component Responsibilities</h3>
 <table>
 <thead>
 <tr>
 <th>Component</th>
-<th>Responsibility</th>
+<th>Role</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Bank of Z UI</td>
-<td>Captures user banking operations, decides the processing path from the customer identifier, sends the REST request, and displays results</td>
+<td>Browser front end. Picks the processing path from the customer identifier and displays results.</td>
 </tr>
 <tr>
 <td>z/OS Connect</td>
-<td>Receives REST requests from the UI, forwards them to the selected environment, and returns the transaction result</td>
+<td>REST gateway between the UI and CICS or IMS TM.</td>
 </tr>
 <tr>
 <td>CICS</td>
-<td>Runs business logic for customers on the CICS path and accesses the corresponding data sources</td>
+<td>Runs the BMS menu, banking transactions, and subprograms.</td>
 </tr>
 <tr>
 <td>IMS TM</td>
-<td>Runs business logic for customers on the IMS TM path and accesses the corresponding data sources</td>
+<td>Runs the equivalent business logic for <code>Innn</code> customers.</td>
 </tr>
 <tr>
 <td>Db2 / IMS database</td>
-<td>Persist or supply the data for the operation</td>
+<td>Persistent data, depending on the processing path and operation.</td>
+</tr>
+<tr>
+<td><code>BNKMENU</code> (<code>OMEN</code>)</td>
+<td>Pseudo-conversational terminal menu. Validates the option and dispatches.</td>
+</tr>
+<tr>
+<td><code>BNK1CAC</code> (<code>OCAC</code>)</td>
+<td>Create Account screen. Validates input and links to <code>CREACC</code>.</td>
+</tr>
+<tr>
+<td><code>CREACC</code></td>
+<td>Creates the account record, allocates the account number and sort code, and checks the customer and security.</td>
+</tr>
+<tr>
+<td><code>ABNDPROC</code></td>
+<td>Central abend handler. Records applid, tranid, task number, timestamp, RESP/RESP2, SQLCODE, and free-form text.</td>
 </tr>
 <tr>
 <td>IBM MQ</td>
-<td>Exchanges information with external systems for selected operations</td>
+<td>Carries inbound requests from external banking applications, such as money transfers.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="3-request-processing-flow" tabindex="-1">3. Request Processing Flow</h2>
-<h3 id="31-step-by-step-flow" tabindex="-1">3.1 Step-by-Step Flow</h3>
-<p>A typical request follows these steps:</p>
+<h2 id="3-end-to-end-request-flow" tabindex="-1">3. End-to-End Request Flow</h2>
+<h3 id="31-web-request-steps" tabindex="-1">3.1 Web Request Steps</h3>
 <ol>
-<li>A user performs a banking operation through the Bank of Z UI.</li>
-<li>The Bank of Z UI determines the appropriate transaction-processing path based on the customer identifier.</li>
-<li>The Bank of Z UI sends the request to z/OS Connect through a REST API.</li>
-<li>z/OS Connect forwards the request to the selected transaction-processing environment.</li>
-<li>CICS or IMS TM runs the required business logic and accesses the appropriate data sources.</li>
-<li>Data is retrieved from or updated in the corresponding Db2 or IMS database, depending on the processing path and operation.</li>
-<li>The transaction result is returned through z/OS Connect to the Bank of Z UI.</li>
-<li>The Bank of Z UI displays the results.</li>
+<li>The user performs a banking operation in the Bank of Z UI.</li>
+<li>The UI selects the processing path from the customer identifier.</li>
+<li>The UI sends the request to z/OS Connect through a REST API.</li>
+<li>z/OS Connect forwards the request to CICS or IMS TM.</li>
+<li>The chosen environment runs the business logic and accesses its data sources.</li>
+<li>Data is read from or updated in the Db2 or IMS database, depending on the path and operation.</li>
+<li>The result returns through z/OS Connect to the UI.</li>
+<li>The UI displays the result.</li>
 </ol>
 <h3 id="32-sequence-of-operations" tabindex="-1">3.2 Sequence of Operations</h3>
 <div class="mermaid">
@@ -374,34 +365,19 @@ sequenceDiagram
     participant UI as Bank of Z UI
     participant ZC as z/OS Connect
     participant TM as CICS or IMS TM
-    participant DB as Db2 or IMS Database
-
-    User->>UI: Perform banking operation
-    UI->>UI: Determine path from customer identifier
-    UI->>ZC: Send request (REST API)
-    ZC->>TM: Forward request to selected environment
-    TM->>DB: Retrieve or update data
-    DB-->>TM: Data / update status
+    participant DB as Db2 / IMS DB
+    User->>UI: Banking operation
+    UI->>UI: Select path from customer id
+    UI->>ZC: REST request
+    ZC->>TM: Forward request
+    TM->>DB: Read or update data
+    DB-->>TM: Data / status
     TM-->>ZC: Transaction result
-    ZC-->>UI: Return result
-    UI-->>User: Display results
-</div>
-<p>The UI selects the path before the request reaches z/OS Connect. z/OS Connect does not choose between CICS and IMS TM.</p>
-<h3 id="33-data-flow" tabindex="-1">3.3 Data Flow</h3>
-<div class="mermaid">
-graph LR
-    A[User input] --> B[Routing decision in UI]
-    B --> C[REST request]
-    C --> D[z/OS Connect]
-    D --> E[Business logic in CICS or IMS TM]
-    E --> F[Db2 or IMS database read/update]
-    F --> G[Transaction result]
-    G --> H[z/OS Connect response]
-    H --> I[UI displays results]
+    ZC-->>UI: REST response
+    UI-->>User: Display result
 </div>
 <h2 id="4-routing-logic" tabindex="-1">4. Routing Logic</h2>
-<p>Bank of Z routes requests to different transaction-processing environments based on the customer identifier.</p>
-<h3 id="41-routing-rules" tabindex="-1">4.1 Routing Rules</h3>
+<p>The UI routes by customer identifier pattern:</p>
 <table>
 <thead>
 <tr>
@@ -420,59 +396,613 @@ graph LR
 </tr>
 </tbody>
 </table>
-<p>For example:</p>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">TEXT</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-text">C1234  -&gt;  CICS application path
-I1234  -&gt;  IMS TM application path</code></pre>
-</div>
-<p>A customer with the identifier <code>C1234</code> is processed through the CICS application path. A customer with the identifier <code>I1234</code> is processed through the IMS TM application path.</p>
-<h3 id="42-routing-decision-diagram" tabindex="-1">4.2 Routing Decision Diagram</h3>
+<p>For example, <code>C1234</code> is processed through the CICS path and <code>I1234</code> through the IMS TM path.</p>
 <div class="mermaid">
 graph TD
-    A[Customer identifier received] --> B{Identifier pattern}
-    B -->|Cnnnn, for example C1234| C[CICS path]
-    B -->|Innn, for example I1234| D[IMS TM path]
-    C --> E[Db2 data access]
-    D --> F[IMS database data access]
-    E --> G[Result returned via z/OS Connect]
+    A[Request with customer id] --> B{First character}
+    B -->|C| C[CICS path]
+    B -->|I| D[IMS TM path]
+    C --> E[Db2 access via CICS programs]
+    D --> F[IMS database access]
+    E --> G[Result via z/OS Connect]
     F --> G
 </div>
-<p>This routing model shows how several IBM Z transaction-processing technologies can be integrated into a single application. The user experience stays consistent.</p>
-<h2 id="5-request-flow-diagram" tabindex="-1">5. Request Flow Diagram</h2>
-<p>The following image from the Bank of Z documentation shows the overall request flow.</p>
-<p><img src="images/request-flow-diagram.jpg" alt="Request Flow Diagram"></p>
-<p>It shows the same path as the sequence diagram in section 3.2. A request goes from the UI through z/OS Connect to CICS or IMS TM and then to the data layer. The result returns along the same path.</p>
-<h2 id="6-external-integration" tabindex="-1">6. External Integration</h2>
-<p>For selected operations, Bank of Z can exchange information with external systems through IBM MQ. This supports scenarios such as processing inbound money transfer requests from external banking applications.</p>
-<p><img src="images/external-integration.jpg" alt="External Integration"></p>
-<h3 id="61-external-integration-flow" tabindex="-1">6.1 External Integration Flow</h3>
+<p>Users get a consistent experience whichever technology processes their request.</p>
+<h2 id="5-terminal-menu-flow-bnkmenu--omen" tabindex="-1">5. Terminal Menu Flow (BNKMENU / OMEN)</h2>
+<h3 id="51-pseudo-conversational-behavior" tabindex="-1">5.1 Pseudo-Conversational Behavior</h3>
+<p><code>BNKMENU</code> is the entry program for the terminal application. It uses BMS map <code>BNK1ME</code> in mapset <code>BNK1MAI</code>. After every interaction it ends with <code>CICS RETURN TRANSID('OMEN')</code>, so CICS restarts the program on the next attention key and no resources are held while the user thinks.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">EXEC CICS RETURN TRANSID(&#039;OMEN&#039;) COMMAREA(COMMUNICATION-AREA) LENGTH(1)</code></pre>
+</div>
+<p>The COMMAREA is one byte. Its only purpose is to make <code>EIBCALEN</code> non-zero on re-entry.</p>
+<h3 id="52-attention-key-handling" tabindex="-1">5.2 Attention-Key Handling</h3>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EIBCALEN = 0</code></td>
+<td>First invocation. Initialize <code>BNK1MEO</code>, set the cursor on the action field, and send the map with <code>ERASE</code>.</td>
+</tr>
+<tr>
+<td>PA1/PA2/PA3</td>
+<td>Ignored (<code>CONTINUE</code>).</td>
+</tr>
+<tr>
+<td>PF3 or PF12</td>
+<td>Send <code>Session Ended</code> with <code>SEND TEXT</code>, then <code>CICS RETURN</code> with no TRANSID.</td>
+</tr>
+<tr>
+<td>CLEAR</td>
+<td><code>CICS SEND CONTROL ERASE FREEKB</code>, then <code>CICS RETURN</code>.</td>
+</tr>
+<tr>
+<td>ENTER</td>
+<td>Run <code>PROCESS-MENU-MAP</code> (receive, validate, dispatch).</td>
+</tr>
+<tr>
+<td>Any other key</td>
+<td>Show <code>Invalid key pressed.</code> with <code>DATAONLY ALARM</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-menu-processing-diagram" tabindex="-1">5.3 Menu Processing Diagram</h3>
+<div class="mermaid">
+graph TD
+    A([BNKMENU invoked]) --> B{EIBCALEN = 0}
+    B -->|Yes| C[Send blank menu with ERASE]
+    B -->|No| D{EIBAID}
+    D -->|PA1 PA2 PA3| E[Continue]
+    D -->|PF3 PF12| F[Send Session Ended and RETURN]
+    D -->|CLEAR| G[SEND CONTROL ERASE and RETURN]
+    D -->|ENTER| H[RECEIVE MAP BNK1ME]
+    D -->|Other| I[Invalid key message with alarm]
+    H --> J{RESP}
+    J -->|MAPFAIL| C
+    J -->|Other non-normal| X[Abend handling]
+    J -->|NORMAL| K[Validate ACTIONI 1-7 or A]
+    K -->|Valid| L[INVOKE-OTHER-TXNS]
+    K -->|Invalid| M[Error message with alarm]
+    L --> N[CICS RETURN TRANSID IMMEDIATE]
+    C --> R[RETURN TRANSID OMEN]
+    E --> R
+    I --> R
+    M --> R
+</div>
+<h3 id="54-transaction-dispatch" tabindex="-1">5.4 Transaction Dispatch</h3>
+<p>A valid option (<code>ACTIONI</code> = <code>1</code>–<code>7</code> or <code>A</code>) is mapped to one downstream transaction. The mapping is fixed at compile time.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Transaction</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td><code>ODCS</code></td>
+<td>Display customer</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td><code>ODAC</code></td>
+<td>Display account</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td><code>OCCS</code></td>
+<td>Create customer</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td><code>OCAC</code></td>
+<td>Create account</td>
+</tr>
+<tr>
+<td><code>5</code></td>
+<td><code>OUAC</code></td>
+<td>Update account</td>
+</tr>
+<tr>
+<td><code>6</code></td>
+<td><code>OCRA</code></td>
+<td>Credit/debit funds</td>
+</tr>
+<tr>
+<td><code>7</code></td>
+<td><code>OTFN</code></td>
+<td>Transfer funds</td>
+</tr>
+<tr>
+<td><code>A</code></td>
+<td><code>OCCA</code></td>
+<td>List accounts for a customer</td>
+</tr>
+</tbody>
+</table>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">EXEC CICS RETURN TRANSID(&#039;ODCS&#039;) IMMEDIATE</code></pre>
+</div>
+<p><code>IMMEDIATE</code> makes CICS start the named transaction on the same terminal. The menu passes no COMMAREA to the downstream transaction.</p>
+<h3 id="55-terminal-sequence" tabindex="-1">5.5 Terminal Sequence</h3>
 <div class="mermaid">
 sequenceDiagram
-    participant Ext as External Banking Application
-    participant MQ as IBM MQ
-    participant BoZ as Bank of Z (CICS / IMS TM)
-    participant DB as Db2 / IMS Database
-
-    Ext->>MQ: Send money transfer request
-    MQ->>BoZ: Deliver inbound message
-    BoZ->>DB: Apply transfer
-    DB-->>BoZ: Update status
-    BoZ-->>MQ: Optional response (operation dependent)
+    participant User as 3270 User
+    participant M as BNKMENU OMEN
+    participant CICS
+    participant T as Target transaction
+    User->>CICS: Enter OMEN
+    CICS->>M: Start, EIBCALEN = 0
+    M-->>User: SEND MAP BNK1ME ERASE
+    M->>CICS: RETURN TRANSID OMEN
+    User->>CICS: Type 4, press ENTER
+    CICS->>M: Restart, EIBCALEN = 1
+    M->>M: RECEIVE MAP, validate ACTIONI
+    M->>CICS: RETURN TRANSID OCAC IMMEDIATE
+    CICS->>T: Start OCAC on the same terminal
 </div>
-<p>This diagram is illustrative. The source material states that IBM MQ is used for selected operations such as inbound money transfer requests. It does not give message formats or queue definitions.</p>
-<h2 id="7-summary" tabindex="-1">7. Summary</h2>
+<h2 id="6-create-account-transaction-bnk1cac--ocac" tabindex="-1">6. Create Account Transaction (BNK1CAC / OCAC)</h2>
+<h3 id="61-overview" tabindex="-1">6.1 Overview</h3>
+<p><code>BNK1CAC</code> is the pseudo-conversational “Create Account” screen (map <code>BNK1CA</code>, mapset <code>BNK1CAM</code>). An operator enters:</p>
 <ul>
-<li>A single web application gives users a consistent experience.</li>
-<li>The customer identifier determines whether CICS (<code>Cnnnn</code>) or IMS TM (<code>Innn</code>) processes the request.</li>
-<li>z/OS Connect provides the REST integration layer between the UI and the transaction managers.</li>
-<li>Db2 or IMS databases persist and supply the data, depending on the path and operation.</li>
-<li>IBM MQ supports external integration for selected operations.</li>
+<li>a customer number,</li>
+<li>an account type,</li>
+<li>an interest rate,</li>
+<li>an optional overdraft limit.</li>
 </ul>
-<p>Together, these elements let business functions run across multiple IBM Z transaction-processing environments behind one web interface.</p>
+<p>The program validates the input and links to <code>CREACC</code>. It then displays either the new account details or a failure message.</p>
+<h3 id="62-key-handling" tabindex="-1">6.2 Key Handling</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First entry (<code>EIBCALEN = 0</code>)</td>
+<td>Blank map with <code>ERASE</code>. Cursor on the customer number.</td>
+</tr>
+<tr>
+<td>ENTER</td>
+<td><code>PROCESS-MAP</code> (receive, edit, create, send).</td>
+</tr>
+<tr>
+<td>PF3</td>
+<td><code>RETURN TRANSID('OMEN') IMMEDIATE</code>, back to the main menu.</td>
+</tr>
+<tr>
+<td>PF12</td>
+<td>Send <code>Session Ended</code> and end the session.</td>
+</tr>
+<tr>
+<td>CLEAR</td>
+<td>Erase the screen and return.</td>
+</tr>
+<tr>
+<td>PA1–PA3</td>
+<td>Ignored.</td>
+</tr>
+<tr>
+<td>Other</td>
+<td><code>Invalid key pressed.</code> with alarm.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-input-validation" tabindex="-1">6.3 Input Validation</h3>
+<p>The checks run in this order. The first failure sets <code>VALID-DATA-SW = 'N'</code>, places a message in <code>MESSAGEO</code>, sets the field length to -1 to position the cursor, and skips the remaining checks.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer number (<code>CUSTNOI</code>)</td>
+<td>Present and numeric (after <code>EXEC CICS BIF DEEDIT</code>). A 10-digit number is expected.</td>
+</tr>
+<tr>
+<td>Account type (<code>ACCTYPI</code>)</td>
+<td><code>ISA</code>, <code>CURRENT</code>, <code>LOAN</code>, <code>SAVING</code>, or <code>MORTGAGE</code>, in any case. Normalized to 8-character upper case.</td>
+</tr>
+<tr>
+<td>Interest rate (<code>INTRTI</code>)</td>
+<td>Numeric characters only (digits, <code>.</code>, <code>+</code>, <code>-</code>, spaces). At most one decimal point and two decimal places. Converted with <code>FUNCTION NUMVAL</code>. Range 0 to 9999.99.</td>
+</tr>
+<tr>
+<td>Overdraft (<code>OVERDRI</code>)</td>
+<td>Non-negative integer. Blank becomes zero.</td>
+</tr>
+<tr>
+<td>Completeness</td>
+<td>Customer number and account type must not be empty (<code>Missing expected data.</code>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-processing-diagram" tabindex="-1">6.4 Processing Diagram</h3>
+<div class="mermaid">
+graph TD
+    A([OCAC ENTER]) --> B[RECEIVE MAP BNK1CA]
+    B --> C[EDIT-DATA]
+    C --> D{VALID-DATA}
+    D -->|No| H[SEND MAP DATAONLY ALARM]
+    D -->|Yes| E[Build SUBPGM-PARMS<br>eyecatcher ACCT]
+    E --> F[LINK PROGRAM CREACC<br>SYNCONRETURN]
+    F --> G{SUBPGM-SUCCESS}
+    G -->|N| I[Map SUBPGM-FAIL-CODE to message]
+    G -->|Not N| J[Fill account details and balances]
+    I --> K[Echo inputs on map]
+    J --> K
+    K --> H
+    H --> L[RETURN TRANSID OCAC<br>COMMAREA 32 bytes]
+</div>
+<h3 id="65-calling-creacc" tabindex="-1">6.5 Calling CREACC</h3>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">EXEC CICS LINK PROGRAM(&#039;CREACC&#039;) COMMAREA(SUBPGM-PARMS) SYNCONRETURN</code></pre>
+</div>
+<ul>
+<li>The request carries <code>SUBPGM-CUSTNO</code>, <code>SUBPGM-ACC-TYPE</code>, <code>SUBPGM-INT-RT</code>, and <code>SUBPGM-OVERDR-LIM</code>.</li>
+<li>The sort code, account number, dates, and balances are sent as zeros. <code>SUBPGM-SUCCESS</code> is initialized to <code>'N'</code>.</li>
+<li><code>SYNCONRETURN</code> makes <code>CREACC</code> commit its changes when it returns.</li>
+</ul>
+<h3 id="66-failure-codes-returned-by-creacc" tabindex="-1">6.6 Failure Codes Returned by CREACC</h3>
+<table>
+<thead>
+<tr>
+<th><code>SUBPGM-FAIL-CODE</code></th>
+<th>Meaning shown to the user</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>Customer does not exist</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>Customer data cannot be accessed</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>Cannot ENQ the account number counter</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td>Cannot increment the counter</td>
+</tr>
+<tr>
+<td><code>5</code></td>
+<td>Cannot restore the counter</td>
+</tr>
+<tr>
+<td><code>6</code></td>
+<td>Cannot WRITE the ACCOUNT file</td>
+</tr>
+<tr>
+<td><code>7</code></td>
+<td>Cannot INSERT into ACCOUNT</td>
+</tr>
+<tr>
+<td><code>8</code></td>
+<td>Too many accounts</td>
+</tr>
+<tr>
+<td><code>9</code></td>
+<td>Cannot count accounts</td>
+</tr>
+<tr>
+<td><code>A</code></td>
+<td>Unsupported account type</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>Not authorized</td>
+</tr>
+<tr>
+<td><code>X</code></td>
+<td>Security check unavailable</td>
+</tr>
+<tr>
+<td>Other</td>
+<td>“The account was not created.”</td>
+</tr>
+</tbody>
+</table>
+<h3 id="67-sequence-of-the-create-account-flow" tabindex="-1">6.7 Sequence of the Create Account Flow</h3>
+<div class="mermaid">
+sequenceDiagram
+    participant U as Operator
+    participant P as BNK1CAC OCAC
+    participant C as CREACC
+    participant D as Account datastore
+    U->>P: ENTER with customer, type, rate, overdraft
+    P->>P: RECEIVE MAP and EDIT-DATA
+    P->>C: LINK with SUBPGM-PARMS
+    C->>D: Verify customer, allocate number, write account
+    D-->>C: Status
+    C-->>P: SUBPGM-SUCCESS, FAIL-CODE, key, dates, balances
+    P-->>U: SEND MAP with result and alarm
+    P->>P: RETURN TRANSID OCAC with COMMAREA
+</div>
+<p>On success the screen shows the message <code>The Account has been successfully created</code>, plus the sort code, account number, opened, last statement, and next statement dates, and the available and actual balances.</p>
+<h2 id="7-data-access-layer" tabindex="-1">7. Data Access Layer</h2>
+<p>The online programs documented here delegate persistence:</p>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Direct data access</th>
+<th>Delegated to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BNKMENU</code></td>
+<td>None (no Db2, VSAM, or IMS calls)</td>
+<td>Downstream transactions</td>
+</tr>
+<tr>
+<td><code>BNK1CAC</code></td>
+<td>None</td>
+<td><code>CREACC</code></td>
+</tr>
+<tr>
+<td><code>CREACC</code></td>
+<td>Customer verification, account number allocation, account record creation</td>
+<td>Account datastore</td>
+</tr>
+</tbody>
+</table>
+<p>The request and response block exchanged with <code>CREACC</code> has this logical shape:</p>
+<div class="mermaid">
+erDiagram
+    ACCOUNT_REQUEST_VIA_CREACC {
+        string CUSTNO "length 10"
+        string SORTCODE "length 6"
+        string ACCOUNT_NUMBER "length 8"
+        string ACCOUNT_TYPE "length 8"
+        decimal INTEREST_RATE "9999.99"
+        int OVERDRAFT_LIMIT "8 digits"
+        date OPENED "DDMMYYYY"
+        date LAST_STATEMENT_DATE "DDMMYYYY"
+        date NEXT_STATEMENT_DATE "DDMMYYYY"
+        decimal AVAILABLE_BALANCE "signed 2 decimals"
+        decimal ACTUAL_BALANCE "signed 2 decimals"
+    }
+    ABEND_INFO_VIA_ABNDPROC {
+        int UTIME_KEY "COMP-3"
+        int TASKNO_KEY
+        string APPLID "length 8"
+        string TRANID "length 4"
+        string ABEND_DATE "length 10"
+        string ABEND_TIME "length 8"
+        string ABEND_CODE "length 4"
+        string PROGRAM "length 8"
+        int RESPCODE
+        int RESP2CODE
+        int SQLCODE
+        string FREEFORM "length 600"
+    }
+</div>
+<h2 id="8-error-handling-and-audit-trail" tabindex="-1">8. Error Handling and Audit Trail</h2>
+<h3 id="81-uniform-failure-pattern" tabindex="-1">8.1 Uniform Failure Pattern</h3>
+<p>Every CICS command (<code>RECEIVE MAP</code>, <code>SEND MAP</code>, <code>SEND TEXT</code>, <code>LINK</code>, <code>RETURN</code>) captures <code>RESP</code> and <code>RESP2</code>. The program then tests the result against <code>DFHRESP(NORMAL)</code>. A non-normal response is fatal. The one exception is <code>MAPFAIL</code> on <code>RECEIVE MAP</code> in <code>BNKMENU</code>, which redisplays the blank menu.</p>
+<div class="mermaid">
+sequenceDiagram
+    participant P as BNKMENU or BNK1CAC
+    participant CICS
+    participant A as ABNDPROC
+    P->>CICS: Any CICS command
+    CICS-->>P: RESP not NORMAL
+    P->>CICS: ASSIGN APPLID and PROGRAM
+    P->>CICS: ASKTIME and FORMATTIME
+    P->>P: Fill ABNDINFO-REC with EIB values and free-form text
+    P->>A: LINK PROGRAM ABNDPROC COMMAREA ABNDINFO-REC
+    A-->>P: Abend recorded
+    P->>P: DISPLAY WS-FAIL-INFO
+    P->>CICS: ABEND ABCODE HBNK NODUMP
+</div>
+<h3 id="82-audit-record-content" tabindex="-1">8.2 Audit Record Content</h3>
+<p><code>ABNDINFO-REC</code> is passed to <code>ABNDPROC</code> as the COMMAREA and contains:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ABND-RESPCODE</code> / <code>ABND-RESP2CODE</code></td>
+<td><code>EIBRESP</code> / <code>EIBRESP2</code></td>
+</tr>
+<tr>
+<td><code>ABND-APPLID</code></td>
+<td><code>CICS ASSIGN APPLID</code></td>
+</tr>
+<tr>
+<td><code>ABND-TASKNO-KEY</code></td>
+<td><code>EIBTASKN</code></td>
+</tr>
+<tr>
+<td><code>ABND-TRANID</code></td>
+<td><code>EIBTRNID</code></td>
+</tr>
+<tr>
+<td><code>ABND-PROGRAM</code></td>
+<td><code>CICS ASSIGN PROGRAM</code></td>
+</tr>
+<tr>
+<td><code>ABND-DATE</code> / <code>ABND-TIME</code></td>
+<td><code>ASKTIME</code> and <code>FORMATTIME</code></td>
+</tr>
+<tr>
+<td><code>ABND-UTIME-KEY</code></td>
+<td>Absolute time, used as a unique key</td>
+</tr>
+<tr>
+<td><code>ABND-CODE</code></td>
+<td>Fixed <code>'HBNK'</code></td>
+</tr>
+<tr>
+<td><code>ABND-SQLCODE</code></td>
+<td>Zeros (neither program issues SQL)</td>
+</tr>
+<tr>
+<td><code>ABND-FREEFORM</code></td>
+<td>Up to 600 characters, such as <code>RMM010 - RECEIVE MAP FAIL</code> plus RESP and RESP2</td>
+</tr>
+</tbody>
+</table>
+<p>The final step terminates the task:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">EXEC CICS ABEND ABCODE(&#039;HBNK&#039;) NODUMP</code></pre>
+</div>
+<h3 id="83-known-observations" tabindex="-1">8.3 Known Observations</h3>
+<ul>
+<li><code>BNK1CAC</code> builds the abend time string using the minutes field twice, so seconds are never recorded.</li>
+<li>In <code>BNK1CAC</code>, the PF12 path is described as handled together with <code>DFHAID</code>. In practice PF12 sends <code>Session Ended</code>.</li>
+</ul>
+<h2 id="9-external-integration" tabindex="-1">9. External Integration</h2>
+<p>For selected operations, Bank of Z exchanges information with external systems through IBM MQ. An example is processing inbound money transfer requests from external banking applications. MQ is not used directly by <code>BNKMENU</code> or <code>BNK1CAC</code>.</p>
+<div class="mermaid">
+graph LR
+    EXT[External banking application] -->|Money transfer request| MQ[IBM MQ]
+    MQ --> ZOS[Bank of Z transaction processing]
+    ZOS --> DB[(Db2 / IMS)]
+</div>
+<h2 id="10-design-constraints-summary" tabindex="-1">10. Design Constraints Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Constraint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>State</td>
+<td><code>OMEN</code> uses a 1-byte COMMAREA. <code>OCAC</code> uses a fixed 32-byte COMMAREA (customer 10, type 8, rate 4+2 packed, overdraft 8).</td>
+</tr>
+<tr>
+<td>Routing</td>
+<td><code>ACTIONI</code> accepts only <code>1</code>–<code>7</code> or <code>A</code>. Each option maps to exactly one transaction.</td>
+</tr>
+<tr>
+<td>Screens</td>
+<td>The map and mapset names are fixed in code (<code>BNK1ME</code>/<code>BNK1MAI</code>, <code>BNK1CA</code>/<code>BNK1CAM</code>).</td>
+</tr>
+<tr>
+<td>Ordering</td>
+<td><code>RECEIVE-MAP</code>, then <code>EDIT-DATA</code>, then <code>CRE-ACC-DATA</code> (only if valid), then <code>SEND-MAP</code>. <code>ASKTIME</code> must precede <code>FORMATTIME</code>.</td>
+</tr>
+<tr>
+<td>Errors</td>
+<td>The abend code is always <code>HBNK</code>. <code>ABND-FREEFORM</code> is limited to 600 bytes and <code>WS-FAIL-INFO</code> to 70. <code>ABNDPROC</code> must be available.</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td><code>LINK</code> to <code>CREACC</code> uses <code>SYNCONRETURN</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-worked-examples" tabindex="-1">11. Worked Examples</h2>
+<h3 id="111-valid-menu-option" tabindex="-1">11.1 Valid Menu Option</h3>
+<p>The user types <code>1</code> and presses ENTER on the menu.</p>
+<ul>
+<li><code>EIBCALEN</code> = 1 and <code>EIBAID</code> = <code>DFHENTER</code>.</li>
+<li><code>EDIT-MENU-DATA</code> accepts <code>'1'</code> and <code>VALID-DATA-SW</code> stays <code>'Y'</code>.</li>
+<li><code>INVOKE-OTHER-TXNS</code> issues <code>EXEC CICS RETURN TRANSID('ODCS') IMMEDIATE</code>.</li>
+</ul>
+<h3 id="112-invalid-menu-option" tabindex="-1">11.2 Invalid Menu Option</h3>
+<p>The user types <code>9</code> and presses ENTER.</p>
+<ul>
+<li><code>VALID-DATA-SW</code> is set to <code>'N'</code>.</li>
+<li><code>MESSAGEO</code> shows <code>You must enter a valid value (1-7 or A).</code></li>
+<li>The map is resent with <code>DATAONLY ALARM</code>, and the program returns with <code>TRANSID('OMEN')</code>.</li>
+</ul>
+<h3 id="113-successful-account-creation" tabindex="-1">11.3 Successful Account Creation</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer Number</td>
+<td><code>0000000123</code></td>
+</tr>
+<tr>
+<td>Account Type</td>
+<td><code>saving</code></td>
+</tr>
+<tr>
+<td>Interest Rate</td>
+<td><code>2.5</code></td>
+</tr>
+<tr>
+<td>Overdraft Limit</td>
+<td><code>500</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The type is normalized to <code>SAVING</code>. The rate converts to 2.50 and displays as <code>0002.50</code>. The overdraft displays as <code>00000500</code>.</li>
+<li><code>CREACC</code> returns success, and the screen shows <code>The Account has been successfully created</code> with the account details.</li>
+<li>The program returns with <code>TRANSID('OCAC')</code>.</li>
+</ul>
+<h3 id="114-rejected-input" tabindex="-1">11.4 Rejected Input</h3>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account Type <code>GOLD</code></td>
+<td><code>Account Type should be ISA,CURRENT,LOAN,SAVING or MORTGAGE</code>. The cursor goes to the type field and <code>CREACC</code> is not called.</td>
+</tr>
+<tr>
+<td>Interest Rate <code>1.234</code></td>
+<td><code>Only up to two decimal places are supported</code>.</td>
+</tr>
+<tr>
+<td>Customer <code>9999999999</code> with <code>CREACC</code> fail code <code>1</code></td>
+<td><code>The supplied customer number does not exist.</code> The inputs are echoed and no account details are shown.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="115-session-end" tabindex="-1">11.5 Session End</h3>
+<p>PF3 in the menu sends <code>Session Ended</code> with <code>ERASE FREEKB</code> and then issues <code>CICS RETURN</code> with no <code>TRANSID</code>. <code>OMEN</code> is not requeued. PF3 inside <code>OCAC</code> instead returns to the menu with <code>RETURN TRANSID('OMEN') IMMEDIATE</code>.</p>
 
                         <div class="related-pages">
                             <p class="related-pages-title">Related Pages</p>
@@ -480,15 +1010,11 @@ sequenceDiagram
                                 
             <a href="application-components.html" class="card">
                 <span class="card-title">Application Components</span>
-                <span class="card-description">Detailed breakdown of all application components, including CICS programs, DB2 tables, BMS maps, and subprograms.</span>
+                <span class="card-description">The main components of the application: CICS programs, BMS maps, DB2 tables and supporting services, and how they are organized.</span>
             </a>
-            <a href="cics-ui-programs.html" class="card">
-                <span class="card-title">CICS Online (UI) Programs</span>
-                <span class="card-description">Reference for the CICS BMS online programs that drive the terminal UI: the main menu (BNKMENU) and the Create Account screen (BNK1CAC).</span>
-            </a>
-            <a href="cics-service-programs.html" class="card">
-                <span class="card-title">CICS Service &amp; Backend Programs</span>
-                <span class="card-description">Reference for backend CICS COBOL service programs, including DELACC (account deletion with RACF security and DB2 audit).</span>
+            <a href="cics-program-catalog.html" class="card">
+                <span class="card-title">CICS COBOL Program Catalog</span>
+                <span class="card-description">Program-level documentation for the CICS COBOL programs: the BNKMENU menu, BNK1CAC create account screen, DELACC account deletion and CRDTAGY2 credit agency simulation.</span>
             </a>
                             </div>
                         </div>
@@ -496,37 +1022,59 @@ sequenceDiagram
                     <nav class="toc-panel" aria-label="On this page">
   <span class="toc-panel-label">On this page</span>
   <ul class="toc-list">
-<li class="toc-level-2"><a href="#1-overview">1. Overview</a>
-<ul>
-<li class="toc-level-3"><a href="#11-key-characteristics">1.1 Key Characteristics</a></li>
-</ul>
-</li>
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
 <li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
 <ul>
-<li class="toc-level-3"><a href="#21-architecture-components">2.1 Architecture Components</a></li>
+<li class="toc-level-3"><a href="#21-architecture-diagram">2.1 Architecture Diagram</a></li>
 <li class="toc-level-3"><a href="#22-component-responsibilities">2.2 Component Responsibilities</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#3-request-processing-flow">3. Request Processing Flow</a>
+<li class="toc-level-2"><a href="#3-end-to-end-request-flow">3. End-to-End Request Flow</a>
 <ul>
-<li class="toc-level-3"><a href="#31-step-by-step-flow">3.1 Step-by-Step Flow</a></li>
+<li class="toc-level-3"><a href="#31-web-request-steps">3.1 Web Request Steps</a></li>
 <li class="toc-level-3"><a href="#32-sequence-of-operations">3.2 Sequence of Operations</a></li>
-<li class="toc-level-3"><a href="#33-data-flow">3.3 Data Flow</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#4-routing-logic">4. Routing Logic</a>
+<li class="toc-level-2"><a href="#4-routing-logic">4. Routing Logic</a></li>
+<li class="toc-level-2"><a href="#5-terminal-menu-flow-bnkmenu--omen">5. Terminal Menu Flow (BNKMENU / OMEN)</a>
 <ul>
-<li class="toc-level-3"><a href="#41-routing-rules">4.1 Routing Rules</a></li>
-<li class="toc-level-3"><a href="#42-routing-decision-diagram">4.2 Routing Decision Diagram</a></li>
+<li class="toc-level-3"><a href="#51-pseudo-conversational-behavior">5.1 Pseudo-Conversational Behavior</a></li>
+<li class="toc-level-3"><a href="#52-attention-key-handling">5.2 Attention-Key Handling</a></li>
+<li class="toc-level-3"><a href="#53-menu-processing-diagram">5.3 Menu Processing Diagram</a></li>
+<li class="toc-level-3"><a href="#54-transaction-dispatch">5.4 Transaction Dispatch</a></li>
+<li class="toc-level-3"><a href="#55-terminal-sequence">5.5 Terminal Sequence</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#5-request-flow-diagram">5. Request Flow Diagram</a></li>
-<li class="toc-level-2"><a href="#6-external-integration">6. External Integration</a>
+<li class="toc-level-2"><a href="#6-create-account-transaction-bnk1cac--ocac">6. Create Account Transaction (BNK1CAC / OCAC)</a>
 <ul>
-<li class="toc-level-3"><a href="#61-external-integration-flow">6.1 External Integration Flow</a></li>
+<li class="toc-level-3"><a href="#61-overview">6.1 Overview</a></li>
+<li class="toc-level-3"><a href="#62-key-handling">6.2 Key Handling</a></li>
+<li class="toc-level-3"><a href="#63-input-validation">6.3 Input Validation</a></li>
+<li class="toc-level-3"><a href="#64-processing-diagram">6.4 Processing Diagram</a></li>
+<li class="toc-level-3"><a href="#65-calling-creacc">6.5 Calling CREACC</a></li>
+<li class="toc-level-3"><a href="#66-failure-codes-returned-by-creacc">6.6 Failure Codes Returned by CREACC</a></li>
+<li class="toc-level-3"><a href="#67-sequence-of-the-create-account-flow">6.7 Sequence of the Create Account Flow</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#7-summary">7. Summary</a></li>
+<li class="toc-level-2"><a href="#7-data-access-layer">7. Data Access Layer</a></li>
+<li class="toc-level-2"><a href="#8-error-handling-and-audit-trail">8. Error Handling and Audit Trail</a>
+<ul>
+<li class="toc-level-3"><a href="#81-uniform-failure-pattern">8.1 Uniform Failure Pattern</a></li>
+<li class="toc-level-3"><a href="#82-audit-record-content">8.2 Audit Record Content</a></li>
+<li class="toc-level-3"><a href="#83-known-observations">8.3 Known Observations</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#9-external-integration">9. External Integration</a></li>
+<li class="toc-level-2"><a href="#10-design-constraints-summary">10. Design Constraints Summary</a></li>
+<li class="toc-level-2"><a href="#11-worked-examples">11. Worked Examples</a>
+<ul>
+<li class="toc-level-3"><a href="#111-valid-menu-option">11.1 Valid Menu Option</a></li>
+<li class="toc-level-3"><a href="#112-invalid-menu-option">11.2 Invalid Menu Option</a></li>
+<li class="toc-level-3"><a href="#113-successful-account-creation">11.3 Successful Account Creation</a></li>
+<li class="toc-level-3"><a href="#114-rejected-input">11.4 Rejected Input</a></li>
+<li class="toc-level-3"><a href="#115-session-end">11.5 Session End</a></li>
+</ul>
+</li>
 </ul>
 
 </nav>

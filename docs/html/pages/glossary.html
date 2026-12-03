@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Glossary - Bank of Z — IBM Z Banking Application</title>
+    <title>Glossary - Bank of Z – Architecture and Developer Knowledge Base</title>
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/mermaid.js"></script>
     <script>
@@ -23,7 +23,7 @@
 <body>
     <header class="header">
         <div class="header-left">
-            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Banking Application</a></span>
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z – Architecture and Developer Knowledge Base</a></span>
         </div>
         <div class="header-right">
         </div>
@@ -45,7 +45,7 @@
         <div class="nav-group-label">Application Documentation</div>
         <div class="nav-section">
             <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">About Bank of Z</span>
+                <span class="nav-toggle-text">Overview</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -53,9 +53,8 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="about-overview.html" class="nav-link" data-page-id="about-overview">What is Bank of Z?</a>
-                <a href="about-purpose.html" class="nav-link" data-page-id="about-purpose">Purpose &amp; Use Cases</a>
-                <a href="about-capabilities.html" class="nav-link" data-page-id="about-capabilities">Key Capabilities</a>
+                <a href="project-overview.html" class="nav-link" data-page-id="project-overview">Project Overview and Purpose</a>
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">High-Level Architecture Overview</a>
             </div>
         </div>
         <div class="nav-section">
@@ -68,10 +67,11 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
-                <a href="installation-setup.html" class="nav-link" data-page-id="installation-setup">Installation &amp; Deployment</a>
-                <a href="local-tools.html" class="nav-link" data-page-id="local-tools">Local Tools Setup</a>
-                <a href="verification.html" class="nav-link" data-page-id="verification">Verification &amp; Smoke Testing</a>
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites and Installation Overview</a>
+                <a href="local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Development Tools Setup</a>
+                <a href="environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
+                <a href="deployment-options.html" class="nav-link" data-page-id="deployment-options">Deployment Options</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verifying the Installation</a>
             </div>
         </div>
         <div class="nav-section">
@@ -84,15 +84,15 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
                 <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
-                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
-                <a href="build-deployment.html" class="nav-link" data-page-id="build-deployment">Build &amp; Deployment Pipeline</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application and Transaction Flow</a>
+                <a href="build-and-deployment-architecture.html" class="nav-link" data-page-id="build-and-deployment-architecture">Build and Deployment Architecture</a>
+                <a href="cics-program-catalog.html" class="nav-link" data-page-id="cics-program-catalog">CICS COBOL Program Catalog</a>
             </div>
         </div>
         <div class="nav-section">
             <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Program Reference</span>
+                <span class="nav-toggle-text">Development Guide</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -100,41 +100,11 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="cics-ui-programs.html" class="nav-link" data-page-id="cics-ui-programs">CICS Online (UI) Programs</a>
-                <a href="cics-service-programs.html" class="nav-link" data-page-id="cics-service-programs">CICS Service &amp; Backend Programs</a>
-                <a href="cics-credit-agency.html" class="nav-link" data-page-id="cics-credit-agency">Credit Agency Integration</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Development Workflows</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflow Overview</a>
-                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
-                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
-                <a href="best-practices.html" class="nav-link" data-page-id="best-practices">Development Best Practices</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Tutorials</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="tutorial-deploy.html" class="nav-link" data-page-id="tutorial-deploy">Tutorial: Deploy Bank of Z</a>
-                <a href="tutorial-cics-enhancement.html" class="nav-link" data-page-id="tutorial-cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
-                <a href="tutorial-incremental-build.html" class="nav-link" data-page-id="tutorial-incremental-build">Tutorial: Incremental Build</a>
-                <a href="tutorial-debug.html" class="nav-link" data-page-id="tutorial-debug">Tutorial: Debug a CICS Transaction</a>
+                <a href="development-workflows.html" class="nav-link" data-page-id="development-workflows">Development Workflows</a>
+                <a href="workflow-comparison-and-best-practices.html" class="nav-link" data-page-id="workflow-comparison-and-best-practices">Workflow Comparison and Best Practices</a>
+                <a href="tutorial-deploy-and-build.html" class="nav-link" data-page-id="tutorial-deploy-and-build">Tutorials: Deploying and Incremental Builds</a>
+                <a href="tutorial-cics-debug-and-enhancement.html" class="nav-link" data-page-id="tutorial-cics-debug-and-enhancement">Tutorials: CICS Debugging and Enhancement</a>
+                <a href="devops-pipeline-explained.html" class="nav-link" data-page-id="devops-pipeline-explained">DevOps Pipeline Explained</a>
             </div>
         </div>
         <div class="nav-section">
@@ -149,8 +119,22 @@
             <div class="nav-section-items open">
                 <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
                 <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="repository-structure-and-scripts.html" class="nav-link" data-page-id="repository-structure-and-scripts">Repository Structure and Scripts</a>
                 <a href="glossary.html" class="nav-link active" data-page-id="glossary">Glossary</a>
-                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Troubleshooting</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="troubleshooting-guide.html" class="nav-link" data-page-id="troubleshooting-guide">Troubleshooting Guide</a>
+                <a href="omen-abend-fix.html" class="nav-link" data-page-id="omen-abend-fix">Fixing the OMEN Transaction Abend</a>
             </div>
         </div>
         <div class="nav-divider"></div>
@@ -205,10 +189,10 @@
                             </span>
                         </button>
                         <div class="nav-section-items">
-                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
-                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
-                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
                             <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
                         </div>
                     </div>
                     </div>
@@ -252,221 +236,563 @@
                     <div class="prose">
                         
                         <h1 id="glossary" tabindex="-1">Glossary</h1>
-<p>This glossary defines the foundational terminology, system components, architectural concepts, middleware, databases, and DevOps tooling used across the <strong>Bank of Z</strong> enterprise application and its reference documentation.</p>
-<hr>
 <h2 id="1-overview" tabindex="-1">1. Overview</h2>
-<p><strong>Bank of Z</strong> is a sample hybrid banking application that demonstrates modern z/OS application development, deployment, API integration, and hybrid cloud workflows. The application demonstrates multi-environment transaction processing across <strong>CICS</strong> and <strong>IMS TM</strong>, relational and hierarchical data access via <strong>Db2</strong> and <strong>IMS DB</strong>, asynchronous messaging integration with external institutions like <strong>Bank of Q</strong> via <strong>IBM MQ</strong>, and modern REST API exposition through <strong>z/OS Connect</strong>.</p>
-<hr>
-<h2 id="2-system-architecture-and-component-relationships" tabindex="-1">2. System Architecture and Component Relationships</h2>
-<p>The Bank of Z architecture integrates disparate mainframe subsystem engines into a cohesive banking platform. Web and mobile channels interface through REST APIs managed by z/OS Connect, which parses incoming requests and routes them to CICS or IMS TM based on the customer prefix identifier.</p>
+<p>This glossary defines the terms, acronyms, and concepts used across the Bank of Z documentation. Bank of Z is a sample hybrid banking application. It demonstrates modern z/OS application development, integration, build, deployment, and operational workflows.</p>
+<p>The terms fall into these groups:</p>
+<ul>
+<li><strong>Application and business concepts</strong>: Bank of Z, Bank of Q, Hybrid Architecture, Customer Routing.</li>
+<li><strong>Runtime and transaction environments</strong>: CICS, IMS TM, BMS, z/OS Connect, JVM.</li>
+<li><strong>Data and messaging</strong>: Db2, the Account History Db2 Database, IMS DB, IBM MQ.</li>
+<li><strong>Languages and source assets</strong>: COBOL, Copybook.</li>
+<li><strong>Development tooling and workflows</strong>: VS Code, Bob IDE, Git, GRUB, Zowe CLI, RSE API, ZOAU, zconfig.</li>
+<li><strong>Build, deploy, and quality</strong>: DBB, zBuilder, Wazi Deploy, ZCodeScan, Pipeline, ODE, Workflow.</li>
+<li><strong>Platform services</strong>: USS, API.</li>
+</ul>
+<p>Section 2 shows how these terms relate to each other. Sections 3 to 9 define them by category. Section 10 shows how the terms fit together in practice. Section 11 is an alphabetical quick reference.</p>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<p>Bank of Z is a <strong>hybrid architecture</strong>. A web application calls <strong>z/OS Connect</strong>, which exposes REST APIs over the z/OS transaction environments. <strong>Customer Routing</strong> then sends each request to either <strong>CICS</strong> or <strong>IMS TM</strong>, based on the customer identifier. Both paths share common services and data resources.</p>
 <div class="mermaid">
 graph TD
-    Client[Web & Mobile Clients] -->|REST / JSON| zOSConnect[z/OS Connect Enterprise Edition]
-    
-    subgraph zOS [z/OS Hybrid Environment]
-        zOSConnect -->|Customer ID C*| CICS[CICS Transaction Server]
-        zOSConnect -->|Customer ID I*| IMSTM[IMS Transaction Manager]
-        
-        CICS -->|COBOL Business Logic| Db2[(Db2 Relational Database)]
-        CICS -->|History / Reports| AcctHistDb2[(Account History Db2 Database)]
-        CICS -->|BMS Terminals| BMSScreen[BMS Screen Support]
-        
-        IMSTM -->|COBOL Business Logic| IMSDB[(IMS Hierarchical Database)]
-        IMSTM -->|SQL Access| Db2
-        
-        CICS -->|Asynchronous Messaging| MQ[IBM MQ]
-        IMSTM -->|Asynchronous Messaging| MQ
-    end
-
-    MQ -->|Inter-Bank Transfer| BankOfQ[Bank of Q External Banking System]
+    WEB["Web Application"] --> ZC["z/OS Connect (REST API)"]
+    ZC --> ROUTE{"Customer Routing"}
+    ROUTE -->|"ID begins with C"| CICS["CICS Transactions (COBOL, BMS)"]
+    ROUTE -->|"ID begins with I"| IMSTM["IMS TM Transactions"]
+    CICS --> DB2[("Db2 for z/OS")]
+    IMSTM --> IMSDB[("IMS DB")]
+    IMSTM --> DB2
+    DB2 --> HIST[("Account History Db2 Database")]
+    CICS --> MQ["IBM MQ"]
+    IMSTM --> MQ
+    MQ --> BOQ["Bank of Q (external banking system)"]
 </div>
-<h3 id="21-architectural-flow-description" tabindex="-1">2.1 Architectural Flow Description</h3>
-<ol>
-<li><strong>API Exposition &amp; Ingestion</strong>: External applications interact with Bank of Z via REST APIs exposed through <strong>z/OS Connect</strong>.</li>
-<li><strong>Hybrid Workload Partitioning</strong>: Requests are routed dynamically between <strong>CICS</strong> and <strong>IMS TM</strong> based on predefined customer identifier prefixes.</li>
-<li><strong>Data Layer Persistence</strong>:
+<p>The diagram shows these points:</p>
 <ul>
-<li>Customer and core transactional state resides in <strong>Db2 for z/OS</strong> and <strong>IMS DB</strong>.</li>
-<li>Inquiry, audit trails, and historical reporting leverage the <strong>Account History Db2 Database</strong>.</li>
+<li>z/OS Connect is the interface between the web application and the CICS and IMS transaction environments.</li>
+<li>Customer Routing is the decision point of the Hybrid Architecture.</li>
+<li>Db2 is the shared relational store. The Account History Db2 Database holds historical account and transaction data.</li>
+<li>IMS DB is the hierarchical database used on the IMS processing path.</li>
+<li>IBM MQ provides asynchronous communication with external systems such as Bank of Q, for example for money transfers.</li>
 </ul>
-</li>
-<li><strong>External Interoperability</strong>: Outbound transactions and inter-bank transfers utilize <strong>IBM MQ</strong> message queues to communicate with simulated external partners such as <strong>Bank of Q</strong>.</li>
-</ol>
-<hr>
-<h2 id="3-customer-routing-and-transaction-execution" tabindex="-1">3. Customer Routing and Transaction Execution</h2>
-<p>Bank of Z uses pattern-based routing to segregate customer processing paths across different transaction runtimes while sharing core enterprise services.</p>
+<p>The development and delivery side of the project is a separate set of components:</p>
+<div class="mermaid">
+graph LR
+    DEV["Developer (VS Code or Bob IDE)"] --> GIT["Git"]
+    DEV --> GRUB["GRUB workflow"]
+    GIT --> PIPE["Pipeline"]
+    GRUB --> USS["USS (source, scripts, artifacts)"]
+    PIPE --> USS
+    USS --> DBB["DBB + zBuilder"]
+    DBB --> SCAN["ZCodeScan"]
+    DBB --> WD["Wazi Deploy"]
+    WD --> ODE["ODE (On-Demand Environment)"]
+    ZCFG["zconfig"] --> ODE
+    ZOWE["Zowe CLI / RSE API / ZOAU"] --> USS
+</div>
+<h2 id="3-application-and-business-concepts" tabindex="-1">3. Application and Business Concepts</h2>
+<h3 id="31-application-terms" tabindex="-1">3.1 Application Terms</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bank of Z</strong></td>
+<td>A sample hybrid banking application that demonstrates modern z/OS application development, integration, build, deployment, and operational workflows.</td>
+</tr>
+<tr>
+<td><strong>Bank of Q</strong></td>
+<td>A sample external banking system used to demonstrate inter-application communication and money transfer scenarios through IBM MQ.</td>
+</tr>
+<tr>
+<td><strong>Hybrid Architecture</strong></td>
+<td>An application architecture that integrates multiple transaction-processing environments and technologies into a unified user experience. In Bank of Z, requests are processed through either CICS or IMS TM while sharing common services and data resources.</td>
+</tr>
+<tr>
+<td><strong>Customer Routing</strong></td>
+<td>The Bank of Z mechanism that routes requests to either CICS or IMS TM based on the customer identifier pattern.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-customer-routing-rules" tabindex="-1">3.2 Customer Routing Rules</h3>
+<p>Customer Routing depends on the first character of the customer identifier.</p>
+<table>
+<thead>
+<tr>
+<th>Customer ID Prefix</th>
+<th>Target Environment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>C</code></td>
+<td>CICS transactions</td>
+</tr>
+<tr>
+<td><code>I</code></td>
+<td>IMS TM transactions</td>
+</tr>
+</tbody>
+</table>
+<div class="mermaid">
+flowchart TD
+    A["Incoming request with customer ID"] --> B{"First character of ID"}
+    B -->|"C"| C["Route to CICS transaction"]
+    B -->|"I"| D["Route to IMS TM transaction"]
+    C --> E["Shared services and data (Db2)"]
+    D --> E
+    E --> F["Response returned via z/OS Connect"]
+</div>
+<p>The following pseudocode is illustrative only. It restates the routing rule above and is not Bank of Z source code.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">TEXT</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-text">IF customer-id(1:1) = &quot;C&quot;
+    route request to CICS
+ELSE IF customer-id(1:1) = &quot;I&quot;
+    route request to IMS TM
+END-IF</code></pre>
+</div>
+<h2 id="4-runtime-and-transaction-environments" tabindex="-1">4. Runtime and Transaction Environments</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CICS</strong></td>
+<td>Customer Information Control System. An IBM transaction-processing system used to execute online business transactions. In Bank of Z, customers with identifiers beginning with <code>C</code> are routed to CICS transactions.</td>
+</tr>
+<tr>
+<td><strong>BMS</strong></td>
+<td>Basic Mapping Support. A CICS facility used to define terminal screen layouts and user interactions.</td>
+</tr>
+<tr>
+<td><strong>IMS TM</strong></td>
+<td>IBM Information Management System Transaction Manager. A transaction-processing environment used by Bank of Z. Customers with identifiers beginning with <code>I</code> are routed to IMS TM transactions.</td>
+</tr>
+<tr>
+<td><strong>z/OS Connect</strong></td>
+<td>An API framework that enables REST-based access to z/OS applications and services. In Bank of Z, it provides the interface between the web application and the CICS and IMS transaction environments.</td>
+</tr>
+<tr>
+<td><strong>JVM</strong></td>
+<td>Java Virtual Machine. The runtime environment used to execute Java applications and services.</td>
+</tr>
+<tr>
+<td><strong>API</strong></td>
+<td>Application Programming Interface. A defined interface that enables applications and services to communicate with each other.</td>
+</tr>
+<tr>
+<td><strong>USS</strong></td>
+<td>UNIX System Services. The POSIX-compliant environment within z/OS used to host source code, scripts, build artifacts, and application assets.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-data-and-messaging" tabindex="-1">5. Data and Messaging</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Db2</strong></td>
+<td>IBM Db2 for z/OS. A relational database used to store customer, account, and transaction information.</td>
+</tr>
+<tr>
+<td><strong>Account History Db2 Database</strong></td>
+<td>A Db2 database used by Bank of Z to store historical account and transaction information for inquiry and reporting functions.</td>
+</tr>
+<tr>
+<td><strong>IMS DB</strong></td>
+<td>IBM Information Management System Database. A hierarchical database used by the IMS processing path within Bank of Z.</td>
+</tr>
+<tr>
+<td><strong>IBM MQ</strong></td>
+<td>IBM messaging middleware used for asynchronous communication between applications and external systems.</td>
+</tr>
+</tbody>
+</table>
+<p>The sequence below shows a money transfer to an external system in the Bank of Z and Bank of Q scenario. It is a conceptual view based on the term definitions.</p>
 <div class="mermaid">
 sequenceDiagram
-    autonumber
-    actor User as Client / Web App
-    participant zCEE as z/OS Connect
-    participant CICS as CICS (COBOL)
-    participant IMS as IMS TM (COBOL)
-    participant DB as Db2 / IMS DB
-    participant MQ as IBM MQ (Bank of Q)
-
-    User->>zCEE: HTTP REST Request (Customer ID: C10293 / I40582)
-    alt Customer ID starts with 'C'
-        zCEE->>CICS: Route Transaction Request
-        CICS->>DB: Read / Write Account Data (Db2)
-        DB-->>CICS: Return Data
-        opt External Transfer
-            CICS->>MQ: Send Transfer Message (Bank of Q)
-            MQ-->>CICS: Message Acknowledged
-        end
-        CICS-->>zCEE: Response Payload
-    else Customer ID starts with 'I'
-        zCEE->>IMS: Route Transaction Request
-        IMS->>DB: Read / Write Account Data (IMS DB / Db2)
-        DB-->>IMS: Return Data
-        opt External Transfer
-            IMS->>MQ: Send Transfer Message (Bank of Q)
-            MQ-->>IMS: Message Acknowledged
-        end
-        IMS-->>zCEE: Response Payload
+    participant User
+    participant ZC as z/OS Connect
+    participant TX as CICS or IMS TM
+    participant DB as Db2
+    participant MQ as IBM MQ
+    participant BQ as Bank of Q
+    User->>ZC: Transfer request
+    ZC->>TX: Route by customer ID
+    TX->>DB: Update account and history
+    TX->>MQ: Put transfer message
+    MQ-->>BQ: Deliver message asynchronously
+    TX-->>ZC: Result
+    ZC-->>User: Response
+</div>
+<h2 id="6-languages-and-source-assets" tabindex="-1">6. Languages and Source Assets</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>COBOL</strong></td>
+<td>Common Business-Oriented Language. The primary programming language used for the Bank of Z business logic.</td>
+</tr>
+<tr>
+<td><strong>Copybook</strong></td>
+<td>A reusable source file containing data structure definitions shared across COBOL programs.</td>
+</tr>
+</tbody>
+</table>
+<p>COBOL programs share data layouts through copybooks. In general, a program includes a copybook with the <code>COPY</code> statement. The example below is generic and is not a Bank of Z copybook.</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">COBOL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-cobol">WORKING-STORAGE SECTION.
+       COPY CUSTREC.</code></pre>
+</div>
+<h2 id="7-development-tooling" tabindex="-1">7. Development Tooling</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VS Code</strong></td>
+<td>Visual Studio Code. A development environment commonly used to develop, build, and manage Bank of Z assets.</td>
+</tr>
+<tr>
+<td><strong>Bob IDE</strong></td>
+<td>IBM Premium Bob for Z, an integrated development environment that supports IBM Z application development workflows.</td>
+</tr>
+<tr>
+<td><strong>Git</strong></td>
+<td>A distributed version control system used to manage source code and support collaborative development.</td>
+</tr>
+<tr>
+<td><strong>GRUB</strong></td>
+<td>Git Remote User Build. A workflow that synchronizes local changes to z/OS USS and runs setup and build processes without requiring commits for every change.</td>
+</tr>
+<tr>
+<td><strong>Zowe CLI</strong></td>
+<td>A command-line interface used to interact with z/OS systems, services, datasets, USS files, and development workflows.</td>
+</tr>
+<tr>
+<td><strong>RSE API</strong></td>
+<td>Remote System Explorer API. A service used by Zowe CLI and development tools to interact with z/OS resources.</td>
+</tr>
+<tr>
+<td><strong>ZOAU</strong></td>
+<td>IBM Z Open Automation Utilities. A collection of utilities and APIs used to automate z/OS administration and development tasks.</td>
+</tr>
+<tr>
+<td><strong>zconfig</strong></td>
+<td>z/OS Middleware Configuration Tool. A command-line tool to configure and create artifacts for CICS Transaction Server for z/OS (CICS TS), Db2 for z/OS (Db2), Information Management System (IMS), and z/OS Connect. It introduces configuration as code to z/OS middleware.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="71-how-the-tools-interact" tabindex="-1">7.1 How the Tools Interact</h3>
+<div class="mermaid">
+graph TD
+    IDE["VS Code / Bob IDE"] --> ZOWE["Zowe CLI"]
+    ZOWE --> RSE["RSE API"]
+    RSE --> ZOS["z/OS resources (datasets, USS files)"]
+    ZOAU["ZOAU utilities"] --> ZOS
+    IDE --> GIT["Git"]
+    IDE --> GRUB["GRUB"]
+    GRUB --> ZOS
+</div>
+<h2 id="8-build-deployment-and-quality" tabindex="-1">8. Build, Deployment, and Quality</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DBB</strong></td>
+<td>IBM Dependency Based Build. A build framework used to compile, link, and manage z/OS application builds.</td>
+</tr>
+<tr>
+<td><strong>zBuilder</strong></td>
+<td>A build framework used with DBB to automate compilation, linking, and build orchestration for z/OS applications.</td>
+</tr>
+<tr>
+<td><strong>Wazi Deploy</strong></td>
+<td>IBM deployment automation tooling used to deploy application artifacts and configuration changes.</td>
+</tr>
+<tr>
+<td><strong>ZCodeScan</strong></td>
+<td>A static analysis tool used to analyze source code quality and identify potential issues.</td>
+</tr>
+<tr>
+<td><strong>ODE</strong></td>
+<td>On-Demand Environment. A preconfigured development and testing environment used to provision and run Bank of Z components.</td>
+</tr>
+<tr>
+<td><strong>Pipeline</strong></td>
+<td>An automated sequence of build, packaging, deployment, and validation activities executed through Bank of Z development workflows.</td>
+</tr>
+<tr>
+<td><strong>Workflow</strong></td>
+<td>A defined development process used to build, deploy, test, and validate application changes. Bank of Z supports VS Code and GRUB workflows.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="81-build-and-deploy-lifecycle" tabindex="-1">8.1 Build and Deploy Lifecycle</h3>
+<div class="mermaid">
+sequenceDiagram
+    participant Dev as Developer
+    participant WF as Workflow (VS Code or GRUB)
+    participant USS as USS
+    participant Build as DBB + zBuilder
+    participant Scan as ZCodeScan
+    participant Dep as Wazi Deploy
+    participant ODE as ODE
+    Dev->>WF: Change source
+    WF->>USS: Sync or commit changes
+    USS->>Build: Compile and link
+    Build->>Scan: Static analysis
+    Scan-->>Build: Findings
+    Build->>Dep: Package artifacts
+    Dep->>ODE: Deploy and validate
+    ODE-->>Dev: Test results
+</div>
+<h2 id="9-workflows-in-bank-of-z" tabindex="-1">9. Workflows in Bank of Z</h2>
+<p>Bank of Z supports two main development workflows, defined in the terms above:</p>
+<table>
+<thead>
+<tr>
+<th>Workflow</th>
+<th>Description</th>
+<th>Key Components</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VS Code workflow</strong></td>
+<td>Develop, build, and manage Bank of Z assets from Visual Studio Code.</td>
+<td>VS Code, Zowe CLI, Git, DBB, zBuilder</td>
+</tr>
+<tr>
+<td><strong>GRUB workflow</strong></td>
+<td>Synchronize local changes to z/OS USS and run setup and build processes without committing every change.</td>
+<td>GRUB, Git, USS, DBB</td>
+</tr>
+</tbody>
+</table>
+<div class="mermaid">
+flowchart LR
+    subgraph VSC["VS Code workflow"]
+        V1["Edit in VS Code"] --> V2["Commit with Git"] --> V3["Pipeline build and deploy"]
     end
-    zCEE-->>User: HTTP 200 OK (JSON Response)
+    subgraph GR["GRUB workflow"]
+        G1["Edit locally"] --> G2["GRUB syncs to USS"] --> G3["Setup and build on z/OS"]
+    end
+    V3 --> T["Validate in ODE"]
+    G3 --> T
 </div>
-<h3 id="31-customer-routing-code-pattern" tabindex="-1">3.1 Customer Routing Code Pattern</h3>
-<p>In Bank of Z, COBOL business routines evaluate customer identifier prefixes to ensure data consistency and runtime isolation.</p>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">COBOL</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-cobol">IDENTIFICATION DIVISION.
-       PROGRAM-ID. CUSTROUT.
-       DATA DIVISION.
-       WORKING-STORAGE SECTION.
-       01  WS-CUSTOMER-ID            PIC X(10).
-           88  CUSTOMER-IS-CICS      VALUE &#039;C&#039;.
-           88  CUSTOMER-IS-IMS       VALUE &#039;I&#039;.
-       01  WS-ROUTING-STATUS         PIC X(2).
-           88  ROUTE-SUCCESS         VALUE &#039;00&#039;.
-           88  ROUTE-INVALID-PREFIX  VALUE &#039;10&#039;.
-
-       PROCEDURE DIVISION USING WS-CUSTOMER-ID, WS-ROUTING-STATUS.
-       0000-EVALUATE-CUSTOMER.
-           EVALUATE WS-CUSTOMER-ID(1:1)
-               WHEN &#039;C&#039;
-                   SET CUSTOMER-IS-CICS TO TRUE
-                   SET ROUTE-SUCCESS TO TRUE
-                   PERFORM 1000-PROCESS-CICS-PATH
-               WHEN &#039;I&#039;
-                   SET CUSTOMER-IS-IMS TO TRUE
-                   SET ROUTE-SUCCESS TO TRUE
-                   PERFORM 2000-PROCESS-IMS-PATH
-               WHEN OTHER
-                   SET ROUTE-INVALID-PREFIX TO TRUE
-                   GOBACK
-           END-EVALUATE
-           GOBACK.
-
-       1000-PROCESS-CICS-PATH.
-           CONTINUE.
-
-       2000-PROCESS-IMS-PATH.
-           CONTINUE.</code></pre>
+<h2 id="10-putting-the-terms-together" tabindex="-1">10. Putting the Terms Together</h2>
+<p>The class diagram below shows how the main concepts relate. It is a conceptual model.</p>
+<div class="mermaid">
+classDiagram
+    class BankOfZ {
+        Hybrid Architecture
+    }
+    class CustomerRouting {
+        C prefix to CICS
+        I prefix to IMS TM
+    }
+    class CICS
+    class IMSTM
+    class Db2
+    class IMSDB
+    class IBMMQ
+    class BankOfQ
+    class ZOSConnect
+    BankOfZ --> ZOSConnect : exposes APIs via
+    ZOSConnect --> CustomerRouting
+    CustomerRouting --> CICS
+    CustomerRouting --> IMSTM
+    CICS --> Db2
+    IMSTM --> IMSDB
+    IMSTM --> Db2
+    BankOfZ --> IBMMQ
+    IBMMQ --> BankOfQ
 </div>
-<hr>
-<h2 id="4-key-terminology-and-definitions" tabindex="-1">4. Key Terminology and Definitions</h2>
-<h3 id="41-application-and-middleware-technologies" tabindex="-1">4.1 Application and Middleware Technologies</h3>
-<ul>
-<li><strong>Bank of Z</strong>: A sample hybrid banking application that demonstrates modern z/OS application development, integration, build, deployment, and operational workflows.</li>
-<li><strong>Bank of Q</strong>: A sample external banking system used to demonstrate inter-application communication and money transfer scenarios through IBM MQ.</li>
-<li><strong>BMS (Basic Mapping Support)</strong>: A CICS facility used to define 3270 terminal screen layouts and handle formatted user interactions.</li>
-<li><strong>CICS (Customer Information Control System)</strong>: An IBM transaction-processing system used to execute high-volume online business transactions. In Bank of Z, customers with identifiers beginning with <code>C</code> are routed to CICS transactions.</li>
-<li><strong>COBOL (Common Business-Oriented Language)</strong>: The primary programming language used for implementing Bank of Z core business logic.</li>
-<li><strong>Copybook</strong>: A reusable source file containing standardized data structure definitions shared across multiple COBOL programs.</li>
-<li><strong>Customer Routing</strong>: The Bank of Z mechanism that evaluates incoming customer identifier patterns (such as prefixes <code>C</code> or <code>I</code>) to route transactions dynamically to either CICS or IMS TM.</li>
-<li><strong>Hybrid Architecture</strong>: An application architecture that integrates multiple transaction-processing environments and technologies into a unified user experience. In Bank of Z, requests are processed through either CICS or IMS TM while sharing common services and data resources.</li>
-<li><strong>IBM MQ</strong>: IBM enterprise messaging middleware used for asynchronous, reliable communication between mainframe applications and external systems like Bank of Q.</li>
-<li><strong>IMS TM (Information Management System Transaction Manager)</strong>: A high-performance transaction-processing environment used by Bank of Z. Customers with identifiers beginning with <code>I</code> are routed to IMS TM transactions.</li>
-<li><strong>JVM (Java Virtual Machine)</strong>: The runtime environment used to execute Java-based applications, transformation services, and microservices on z/OS.</li>
-</ul>
-<h3 id="42-data-storage-and-persistence" tabindex="-1">4.2 Data Storage and Persistence</h3>
-<ul>
-<li><strong>Account History Db2 Database</strong>: A dedicated Db2 database instance used by Bank of Z to store historical account records, audit trails, and transaction summaries for inquiry and reporting functions.</li>
-<li><strong>Db2 (IBM Db2 for z/OS)</strong>: A high-performance relational database management system used to store core customer, account balance, and transactional records.</li>
-<li><strong>IMS DB (Information Management System Database)</strong>: A hierarchical database system used by the IMS processing path within Bank of Z for managing customer account structures.</li>
-</ul>
-<h3 id="43-modernization-apis-and-integration" tabindex="-1">4.3 Modernization, APIs, and Integration</h3>
-<ul>
-<li><strong>API (Application Programming Interface)</strong>: A formal interface specification that enables disparate applications, services, and platforms to communicate.</li>
-<li><strong>z/OS Connect</strong>: An API gateway framework that enables secure, bidirectional REST-based access to z/OS applications and data structures, translating JSON payloads into binary CICS/IMS commareas and containers.</li>
-</ul>
-<h3 id="44-devops-build-deployment-and-tooling" tabindex="-1">4.4 DevOps, Build, Deployment, and Tooling</h3>
-<ul>
-<li><strong>Bob IDE</strong>: IBM Premium Bob for Z, an integrated development environment tailored for IBM Z application development workflows.</li>
-<li><strong>DBB (IBM Dependency Based Build)</strong>: A framework for executing compilations, link-edits, and build dependency analyses for z/OS applications using scripting tools like Groovy.</li>
-<li><strong>Git</strong>: A distributed version control system used to track source code changes and coordinate collaborative development across teams.</li>
-<li><strong>GRUB (Git Remote User Build)</strong>: A developer workflow that synchronizes local workspace modifications directly to z/OS UNIX System Services (USS), running build and setup tasks without requiring intermediary Git commits.</li>
-<li><strong>ODE (On-Demand Environment)</strong>: A preconfigured, automated development and testing environment used to provision and run Bank of Z components on demand.</li>
-<li><strong>Pipeline</strong>: An automated sequence of build, static code analysis, packaging, deployment, and testing steps executed across the software delivery lifecycle.</li>
-<li><strong>RSE API (Remote System Explorer API)</strong>: A RESTful service layer on z/OS that enables development tools, IDEs, and Zowe CLI to interact with datasets, jobs, and USS files.</li>
-<li><strong>USS (UNIX System Services)</strong>: The POSIX-compliant environment within z/OS used to host Git repositories, build scripts, development tools, and application assets.</li>
-<li><strong>VS Code (Visual Studio Code)</strong>: A modern code editor used alongside mainframe extensions to develop, build, and debug Bank of Z assets.</li>
-<li><strong>Wazi Deploy</strong>: IBM deployment automation tooling designed to customize, orchestrate, and deploy z/OS application artifacts and configuration components.</li>
-<li><strong>Workflow</strong>: A formalized development process used to author, build, deploy, test, and validate application changes (supporting both VS Code and GRUB workflows).</li>
-<li><strong>zBuilder</strong>: A build automation framework built on top of IBM DBB to standardize compilation, link-editing, and build orchestration on z/OS.</li>
-<li><strong>ZCodeScan</strong>: A static code analysis tool used to evaluate source code against coding standards, identify potential defects, and enforce application quality.</li>
-<li><strong>zconfig (z/OS Middleware Configuration Tool)</strong>: A command-line utility used to generate and maintain artifacts for CICS TS, Db2, IMS, and z/OS Connect, bringing Configuration-as-Code practices to mainframe middleware.</li>
-<li><strong>ZOAU (IBM Z Open Automation Utilities)</strong>: A collection of command-line utilities and language APIs (such as Python) that enable modern scripting access to traditional z/OS datasets, jobs, and operator facilities.</li>
-<li><strong>Zowe CLI</strong>: An open-source command-line interface enabling developers and automated pipelines to interact with z/OS datasets, JES spool files, USS directories, and middleware services.</li>
-</ul>
-<hr>
-<h2 id="5-development-and-build-integration-artifacts" tabindex="-1">5. Development and Build Integration Artifacts</h2>
-<h3 id="51-shared-copybook-structure-example" tabindex="-1">5.1 Shared Copybook Structure Example</h3>
-<p>Bank of Z programs share standardized data layouts across CICS and IMS subprograms through COBOL copybooks:</p>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">COBOL</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-cobol">*****************************************************************
-      * BANK OF Z - CUSTOMER ACCOUNT DATA RECORD COPYBOOK             *
-      *****************************************************************
-       01  CUSTOMER-RECORD.
-           05  CR-CUSTOMER-ID          PIC X(10).
-           05  CR-CUSTOMER-TYPE        PIC X(01).
-               88  CR-TYPE-CICS        VALUE &#039;C&#039;.
-               88  CR-TYPE-IMS         VALUE &#039;I&#039;.
-           05  CR-NAME.
-               10  CR-FIRST-NAME       PIC X(20).
-               10  CR-LAST-NAME        PIC X(30).
-           05  CR-ACCOUNT-NUMBER       PIC X(12).
-           05  CR-ACCOUNT-BALANCE      PIC S9(9)V99 COMP-3.
-           05  CR-ACCOUNT-STATUS       PIC X(01).
-               88  CR-STATUS-ACTIVE    VALUE &#039;A&#039;.
-               88  CR-STATUS-CLOSED    VALUE &#039;C&#039;.</code></pre>
-</div>
-<h3 id="52-zowe-cli--zconfig-command-pattern" tabindex="-1">5.2 Zowe CLI &amp; zconfig Command Pattern</h3>
-<p>Developers use Zowe CLI and <code>zconfig</code> to provision middleware configurations and trigger remote builds through RSE API and USS:</p>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">BASH</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-bash"># Provision CICS, Db2, and IMS configurations using zconfig Configuration-as-Code
-zconfig apply --file ./middleware/bank-of-z-config.yaml
+<h2 id="11-quick-reference-alphabetical" tabindex="-1">11. Quick Reference (Alphabetical)</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Category</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account History Db2 Database</td>
+<td>Data and Messaging</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Platform Services</td>
+</tr>
+<tr>
+<td>Bank of Q</td>
+<td>Application</td>
+</tr>
+<tr>
+<td>Bank of Z</td>
+<td>Application</td>
+</tr>
+<tr>
+<td>BMS</td>
+<td>Runtime</td>
+</tr>
+<tr>
+<td>Bob IDE</td>
+<td>Tooling</td>
+</tr>
+<tr>
+<td>CICS</td>
+<td>Runtime</td>
+</tr>
+<tr>
+<td>COBOL</td>
+<td>Language</td>
+</tr>
+<tr>
+<td>Copybook</td>
+<td>Language</td>
+</tr>
+<tr>
+<td>Customer Routing</td>
+<td>Application</td>
+</tr>
+<tr>
+<td>DBB</td>
+<td>Build and Deploy</td>
+</tr>
+<tr>
+<td>Db2</td>
+<td>Data</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>Tooling</td>
+</tr>
+<tr>
+<td>GRUB</td>
+<td>Tooling</td>
+</tr>
+<tr>
+<td>Hybrid Architecture</td>
+<td>Application</td>
+</tr>
+<tr>
+<td>IBM MQ</td>
+<td>Messaging</td>
+</tr>
+<tr>
+<td>IMS DB</td>
+<td>Data</td>
+</tr>
+<tr>
+<td>IMS TM</td>
+<td>Runtime</td>
+</tr>
+<tr>
+<td>JVM</td>
+<td>Runtime</td>
+</tr>
+<tr>
+<td>ODE</td>
+<td>Build and Deploy</td>
+</tr>
+<tr>
+<td>Pipeline</td>
+<td>Build and Deploy</td>
+</tr>
+<tr>
+<td>RSE API</td>
+<td>Tooling</td>
+</tr>
+<tr>
+<td>USS</td>
+<td>Platform Services</td>
+</tr>
+<tr>
+<td>VS Code</td>
+<td>Tooling</td>
+</tr>
+<tr>
+<td>Wazi Deploy</td>
+<td>Build and Deploy</td>
+</tr>
+<tr>
+<td>Workflow</td>
+<td>Build and Deploy</td>
+</tr>
+<tr>
+<td>zBuilder</td>
+<td>Build and Deploy</td>
+</tr>
+<tr>
+<td>ZCodeScan</td>
+<td>Build and Deploy</td>
+</tr>
+<tr>
+<td>zconfig</td>
+<td>Tooling</td>
+</tr>
+<tr>
+<td>z/OS Connect</td>
+<td>Runtime</td>
+</tr>
+<tr>
+<td>ZOAU</td>
+<td>Tooling</td>
+</tr>
+<tr>
+<td>Zowe CLI</td>
+<td>Tooling</td>
+</tr>
+</tbody>
+</table>
 
-# Issue Zowe CLI commands to inspect jobs and trigger Dependency Based Build (DBB)
-zowe zos-jobs submit local-file &quot;./pipelines/run-dbb-build.jcl&quot;
-
-# Verify USS build outputs via Zowe CLI
-zowe zos-files list uss-file &quot;/var/bankofz/build/logs&quot;</code></pre>
-</div>
                         <div class="related-pages">
                             <p class="related-pages-title">Related Pages</p>
                             <div class="card-grid">
                                 
-            <a href="about-overview.html" class="card">
-                <span class="card-title">What is Bank of Z?</span>
-                <span class="card-description">High-level introduction to the Bank of Z project, its goals, and intended audiences.</span>
+            <a href="project-overview.html" class="card">
+                <span class="card-title">Project Overview and Purpose</span>
+                <span class="card-description">What Bank of Z is, who it is for, what it can be used for (learning, modernization, demonstration, build and deployment automation) and its key capabilities.</span>
             </a>
-            <a href="architecture-overview.html" class="card">
-                <span class="card-title">Architecture Overview</span>
-                <span class="card-description">High-level architectural overview of Bank of Z, covering the CICS, COBOL, DB2, and MQ stack on IBM Z.</span>
+            <a href="configuration-reference.html" class="card">
+                <span class="card-title">Configuration Reference</span>
+                <span class="card-description">Reference for configuration files, properties and settings, including the reference section index.</span>
             </a>
                             </div>
                         </div>
@@ -475,30 +801,29 @@ zowe zos-files list uss-file &quot;/var/bankofz/build/logs&quot;</code></pre>
   <span class="toc-panel-label">On this page</span>
   <ul class="toc-list">
 <li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
-<li class="toc-level-2"><a href="#2-system-architecture-and-component-relationships">2. System Architecture and Component Relationships</a>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a></li>
+<li class="toc-level-2"><a href="#3-application-and-business-concepts">3. Application and Business Concepts</a>
 <ul>
-<li class="toc-level-3"><a href="#21-architectural-flow-description">2.1 Architectural Flow Description</a></li>
+<li class="toc-level-3"><a href="#31-application-terms">3.1 Application Terms</a></li>
+<li class="toc-level-3"><a href="#32-customer-routing-rules">3.2 Customer Routing Rules</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#3-customer-routing-and-transaction-execution">3. Customer Routing and Transaction Execution</a>
+<li class="toc-level-2"><a href="#4-runtime-and-transaction-environments">4. Runtime and Transaction Environments</a></li>
+<li class="toc-level-2"><a href="#5-data-and-messaging">5. Data and Messaging</a></li>
+<li class="toc-level-2"><a href="#6-languages-and-source-assets">6. Languages and Source Assets</a></li>
+<li class="toc-level-2"><a href="#7-development-tooling">7. Development Tooling</a>
 <ul>
-<li class="toc-level-3"><a href="#31-customer-routing-code-pattern">3.1 Customer Routing Code Pattern</a></li>
+<li class="toc-level-3"><a href="#71-how-the-tools-interact">7.1 How the Tools Interact</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#4-key-terminology-and-definitions">4. Key Terminology and Definitions</a>
+<li class="toc-level-2"><a href="#8-build-deployment-and-quality">8. Build, Deployment, and Quality</a>
 <ul>
-<li class="toc-level-3"><a href="#41-application-and-middleware-technologies">4.1 Application and Middleware Technologies</a></li>
-<li class="toc-level-3"><a href="#42-data-storage-and-persistence">4.2 Data Storage and Persistence</a></li>
-<li class="toc-level-3"><a href="#43-modernization-apis-and-integration">4.3 Modernization, APIs, and Integration</a></li>
-<li class="toc-level-3"><a href="#44-devops-build-deployment-and-tooling">4.4 DevOps, Build, Deployment, and Tooling</a></li>
+<li class="toc-level-3"><a href="#81-build-and-deploy-lifecycle">8.1 Build and Deploy Lifecycle</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#5-development-and-build-integration-artifacts">5. Development and Build Integration Artifacts</a>
-<ul>
-<li class="toc-level-3"><a href="#51-shared-copybook-structure-example">5.1 Shared Copybook Structure Example</a></li>
-<li class="toc-level-3"><a href="#52-zowe-cli--zconfig-command-pattern">5.2 Zowe CLI &amp;amp; zconfig Command Pattern</a></li>
-</ul>
-</li>
+<li class="toc-level-2"><a href="#9-workflows-in-bank-of-z">9. Workflows in Bank of Z</a></li>
+<li class="toc-level-2"><a href="#10-putting-the-terms-together">10. Putting the Terms Together</a></li>
+<li class="toc-level-2"><a href="#11-quick-reference-alphabetical">11. Quick Reference (Alphabetical)</a></li>
 </ul>
 
 </nav>

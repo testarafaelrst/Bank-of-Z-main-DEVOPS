@@ -1,0 +1,1015 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixing the OMEN Transaction Abend - Bank of Z – Architecture and Developer Knowledge Base</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <script src="../assets/mermaid.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            flowchart: { useMaxWidth: true }
+        });
+    </script>
+
+    <!-- Prism.js for syntax highlighting (bundled — no CDN required) -->
+    <link rel="stylesheet" href="../assets/prism-tomorrow.css">
+    <script src="../assets/prism-core.js"></script>
+    <script src="../assets/prism-languages.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z – Architecture and Developer Knowledge Base</a></span>
+        </div>
+        <div class="header-right">
+        </div>
+    </header>
+    <div class="shell">
+        <aside class="sidebar" id="wiki-sidebar">
+            <nav>
+                
+        <div class="nav-home-wrap">
+            <a href="../../index.html" class="nav-home">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6.5L8 2l6 4.5V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6.5z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M6 15V9h4v6" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Application Documentation</div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Overview</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="project-overview.html" class="nav-link" data-page-id="project-overview">Project Overview and Purpose</a>
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">High-Level Architecture Overview</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Getting Started</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites and Installation Overview</a>
+                <a href="local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Development Tools Setup</a>
+                <a href="environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
+                <a href="deployment-options.html" class="nav-link" data-page-id="deployment-options">Deployment Options</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verifying the Installation</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Architecture</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application and Transaction Flow</a>
+                <a href="build-and-deployment-architecture.html" class="nav-link" data-page-id="build-and-deployment-architecture">Build and Deployment Architecture</a>
+                <a href="cics-program-catalog.html" class="nav-link" data-page-id="cics-program-catalog">CICS COBOL Program Catalog</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Development Guide</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="development-workflows.html" class="nav-link" data-page-id="development-workflows">Development Workflows</a>
+                <a href="workflow-comparison-and-best-practices.html" class="nav-link" data-page-id="workflow-comparison-and-best-practices">Workflow Comparison and Best Practices</a>
+                <a href="tutorial-deploy-and-build.html" class="nav-link" data-page-id="tutorial-deploy-and-build">Tutorials: Deploying and Incremental Builds</a>
+                <a href="tutorial-cics-debug-and-enhancement.html" class="nav-link" data-page-id="tutorial-cics-debug-and-enhancement">Tutorials: CICS Debugging and Enhancement</a>
+                <a href="devops-pipeline-explained.html" class="nav-link" data-page-id="devops-pipeline-explained">DevOps Pipeline Explained</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
+                <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="repository-structure-and-scripts.html" class="nav-link" data-page-id="repository-structure-and-scripts">Repository Structure and Scripts</a>
+                <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle open" type="button">
+                <span class="nav-toggle-text">Troubleshooting</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items open">
+                <a href="troubleshooting-guide.html" class="nav-link" data-page-id="troubleshooting-guide">Troubleshooting Guide</a>
+                <a href="omen-abend-fix.html" class="nav-link active" data-page-id="omen-abend-fix">Fixing the OMEN Transaction Abend</a>
+            </div>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Program Documentation</div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">program</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">src</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+            <div class="nav-section">
+                <button class="nav-section-toggle" type="button">
+                    <span class="nav-toggle-text">base</span>
+                    <span class="nav-section-chevron">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+                <div class="nav-section-items">
+                <div class="nav-section">
+                    <button class="nav-section-toggle" type="button">
+                        <span class="nav-toggle-text">cics</span>
+                        <span class="nav-section-chevron">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="nav-section-items">
+                    <div class="nav-section">
+                        <button class="nav-section-toggle" type="button">
+                            <span class="nav-toggle-text">cobol</span>
+                            <span class="nav-section-chevron">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="nav-section-items">
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
+            </div>
+        </div>
+        </div>
+    </div>
+            </nav>
+        </aside>
+        <main class="main">
+            <div class="page-container">
+                <div class="content-layout">
+                    <div class="prose">
+                        <details class="source-files-disclosure">
+            <summary>
+                <svg class="sf-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Source Files
+                <span style="margin-left:4px;font-size:11px;color:var(--fg-subtle)">(1)</span>
+            </summary>
+            <div class="source-files-body">
+                <ul class="source-files-list">
+            <li><a href="../sources/program/src/base/cics/cobol/BNKMENU.html">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+                    <path d="M4 2h6l4 4v8a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M10 2v4h4" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                BNKMENU
+            </a></li>
+                </ul>
+            </div>
+        </details>
+                        <h1 id="fixing-the-omen-transaction-abend" tabindex="-1">Fixing the OMEN Transaction Abend</h1>
+<h2 id="1-overview" tabindex="-1">1. Overview</h2>
+<p>This page documents how the abend in the <strong>OMEN</strong> main menu transaction on CICS region <strong>CICSAOR1</strong> was diagnosed and fixed. OMEN runs the COBOL program <code>BNKMENU</code>, the entry point of the Bank of Z terminal application. It displays the BMS menu <code>BNK1ME</code> and routes the user to one of eight banking transactions. Command failures in <code>BNKMENU</code> are passed to the central abend handler <code>ABNDPROC</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>JOBID</strong></td>
+<td>STC02872</td>
+</tr>
+<tr>
+<td><strong>CICS region</strong></td>
+<td>CICSAOR1</td>
+</tr>
+<tr>
+<td><strong>Transaction</strong></td>
+<td>OMEN</td>
+</tr>
+<tr>
+<td><strong>Program</strong></td>
+<td>BNKMENU</td>
+</tr>
+<tr>
+<td><strong>Abend code</strong></td>
+<td>4038 (IOERR)</td>
+</tr>
+<tr>
+<td><strong>Timestamps</strong></td>
+<td>24/10/2026 17:14:56 and 17:15:33</td>
+</tr>
+<tr>
+<td><strong>User / terminals</strong></td>
+<td>RAFAELT (terminals 0189 and 0190)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Summary of the problem and fix</strong></p>
+<ul>
+<li><strong>Root cause:</strong> the Transient Data queue <code>CINO</code> was <strong>closed</strong> in CICSAOR1. A <code>SET TDQUEUE(CINO) OPENSTATUS(OPEN)</code> request issued during the OMEN task returned <code>RESP(IOERR) RESP2(14)</code>, and the task abended with code <code>4038</code>.</li>
+<li><strong>Fix:</strong> a CICS administrator with RACF <code>UPDATE</code> authority must open the queue with <code>CEMT S TDQUEUE(CINO) OPEN</code>.</li>
+<li><strong>Why it is not self-service:</strong> user RAFAELT only has <code>READ</code> access to the OPERCMDS resource needed to issue MODIFY commands to the region.</li>
+</ul>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<h3 id="21-components" tabindex="-1">2.1 Components</h3>
+<p>The failure involves the CICS region, the OMEN menu transaction and its program, the shared abend handler, the CINO Transient Data queue and its VSAM dataset, and the RACF resource that controls operator commands.</p>
+<div class="mermaid">
+graph TD
+    U[User RAFAELT<br>Terminals 0189 / 0190] --> T[Transaction OMEN]
+    T --> P[Program BNKMENU]
+    P --> M[BMS Map BNK1ME<br>Mapset BNK1MAI]
+    P --> A[ABNDPROC<br>Central Abend Handler]
+    P --> D[Downstream Transactions<br>ODCS ODAC OCCS OCAC<br>OUAC OCRA OTFN OCCA]
+    T -.-> Q[TDQUEUE CINO<br>Closed]
+    Q --> V[(VSAM dataset<br>associated with CINO)]
+    R[RACF OPERCMDS<br>MVS.MODIFY.STC.CICSAOR1.CICSAOR1] -.controls.-> C[MVS Console / CEMT]
+    C -.opens.-> Q
+    L[MSGUSR DD 106<br>DFHAP1900 / DFHAC2236] -.records failure.-> T
+    subgraph CICS Region CICSAOR1
+        T
+        P
+        M
+        A
+        D
+        Q
+    end
+</div>
+<h3 id="22-component-responsibilities" tabindex="-1">2.2 Component Responsibilities</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OMEN</strong></td>
+<td>CICS transaction ID that starts <code>BNKMENU</code>. The program re-queues it with <code>RETURN TRANSID('OMEN')</code>, so the menu runs pseudo-conversationally.</td>
+</tr>
+<tr>
+<td><strong>BNKMENU</strong></td>
+<td>Sends and receives the <code>BNK1ME</code> map, validates the single <code>ACTIONI</code> field (<code>1</code>–<code>7</code> or <code>A</code>) and dispatches with <code>RETURN TRANSID(...) IMMEDIATE</code>.</td>
+</tr>
+<tr>
+<td><strong>ABNDPROC</strong></td>
+<td>Central abend handler. <code>BNKMENU</code> links to it with <code>ABNDINFO-REC</code> as the COMMAREA whenever a CICS command returns a non-normal response.</td>
+</tr>
+<tr>
+<td><strong>TDQUEUE CINO</strong></td>
+<td>Extrapartition output queue. It was closed, and its associated VSAM dataset could not be found in the catalog.</td>
+</tr>
+<tr>
+<td><strong>RACF OPERCMDS</strong></td>
+<td>Protects operator commands issued to the region. RAFAELT lacks <code>UPDATE</code> access.</td>
+</tr>
+<tr>
+<td><strong>MSGUSR (DD 106)</strong></td>
+<td>Region message log that holds the diagnostic messages <code>DFHAP1900</code> and <code>DFHAC2236</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-menu-routing-in-bnkmenu" tabindex="-1">2.3 Menu Routing in BNKMENU</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Transaction</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td><code>ODCS</code></td>
+<td>Display customer</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td><code>ODAC</code></td>
+<td>Display account</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td><code>OCCS</code></td>
+<td>Create customer</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td><code>OCAC</code></td>
+<td>Create account</td>
+</tr>
+<tr>
+<td><code>5</code></td>
+<td><code>OUAC</code></td>
+<td>Update account</td>
+</tr>
+<tr>
+<td><code>6</code></td>
+<td><code>OCRA</code></td>
+<td>Credit / debit funds</td>
+</tr>
+<tr>
+<td><code>7</code></td>
+<td><code>OTFN</code></td>
+<td>Transfer funds</td>
+</tr>
+<tr>
+<td><code>A</code></td>
+<td><code>OCCA</code></td>
+<td>Look up accounts for a customer</td>
+</tr>
+</tbody>
+</table>
+<p><code>BNKMENU</code> does not access DB2, VSAM or IMS itself. All persistent data access happens in the downstream transactions.</p>
+<h2 id="3-problem-description" tabindex="-1">3. Problem Description</h2>
+<h3 id="31-symptoms" tabindex="-1">3.1 Symptoms</h3>
+<p>When RAFAELT ran transaction <code>OMEN</code> from terminals 0189 and 0190, the task abended with code <code>4038</code>. The failure occurred at 17:14:56 and again at 17:15:33. The region log shows two related messages:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">CODE</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code>DFHAP1900 10/24/2026 17:14:56 CICSAOR1 MVS10189 RAFAELT OMEN
+          SET TDQUEUE(CINO) OPENSTATUS(OPEN) RESP(IOERR) RESP2(14).
+
+DFHAC2236 10/24/2026 17:14:56 CICSAOR1
+          Transaction OMEN transaction number 69904 abend 4038
+          in program BNKMENU term 0189.</code></pre>
+</div>
+<h3 id="32-reading-the-messages" tabindex="-1">3.2 Reading the Messages</h3>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Meaning in this incident</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DFHAP1900</code></td>
+<td>Records the failed <code>SET TDQUEUE(CINO) OPENSTATUS(OPEN)</code> request. The response was <code>IOERR</code> with <code>RESP2(14)</code>.</td>
+</tr>
+<tr>
+<td><code>DFHAC2236</code></td>
+<td>Records the abend of transaction OMEN (task 69904) with code <code>4038</code> in program <code>BNKMENU</code> on terminal 0189.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-root-cause" tabindex="-1">3.3 Root Cause</h3>
+<p>The <code>CINO</code> Transient Data queue was <strong>closed</strong> in CICSAOR1. The attempt to open it failed with <code>RESP(IOERR) RESP2(14)</code>. The incident analysis reads <code>RESP2(14)</code> as <strong>SYSIDERR</strong>: the VSAM dataset associated with the queue was not found in the catalog. That failure surfaced as abend <code>4038</code> (<code>IOERR</code>) in <code>BNKMENU</code>.</p>
+<h3 id="34-observations-when-reading-the-bnkmenu-source" tabindex="-1">3.4 Observations When Reading the BNKMENU Source</h3>
+<p>Two points help avoid confusion when correlating the log with the program source:</p>
+<ul>
+<li><strong>Abend codes.</strong> Inside <code>BNKMENU</code>, command failures are handled with the application abend code <code>HBNK</code> (<code>CICS ABEND ABCODE('HBNK') NODUMP</code>). The <code>4038</code> code in <code>DFHAC2236</code> is a CICS-reported abend code, not the application’s own <code>HBNK</code>.</li>
+<li><strong>No TDQUEUE logic in the program.</strong> The documented logic of <code>BNKMENU</code> contains no <code>SET TDQUEUE</code> command. The <code>DFHAP1900</code> message names the OMEN task and user, but the open request is not part of the menu’s documented processing. The fix therefore targets the CICS resource state, not the program source.</li>
+</ul>
+<h2 id="4-process-flows" tabindex="-1">4. Process Flows</h2>
+<h3 id="41-failure-sequence" tabindex="-1">4.1 Failure Sequence</h3>
+<div class="mermaid">
+sequenceDiagram
+    participant User as User RAFAELT
+    participant CICS as CICS CICSAOR1
+    participant Menu as BNKMENU (OMEN)
+    participant TDQ as TDQUEUE CINO
+    participant Log as MSGUSR DD 106
+    User->>CICS: Enter transaction OMEN
+    CICS->>Menu: Attach task 69904
+    Menu->>TDQ: SET TDQUEUE(CINO) OPENSTATUS(OPEN)
+    TDQ-->>Menu: RESP(IOERR) RESP2(14)
+    CICS->>Log: DFHAP1900 (failed SET TDQUEUE)
+    CICS->>Log: DFHAC2236 (abend 4038 in BNKMENU)
+    CICS-->>User: Transaction abended, terminal 0189
+</div>
+<h3 id="42-normal-bnkmenu-processing" tabindex="-1">4.2 Normal BNKMENU Processing</h3>
+<p>The abend interrupts an otherwise simple pseudo-conversational loop. Understanding that loop shows where failures are normally caught and handled.</p>
+<div class="mermaid">
+graph TD
+    A([BNKMENU invoked]) --> B{EIBCALEN = 0?}
+    B -- Yes --> C[SEND MAP BNK1ME<br>ERASE FREEKB]
+    B -- No --> D{EIBAID}
+    D -- PA1/PA2/PA3 --> E[CONTINUE]
+    D -- PF3/PF12 --> F[SEND TEXT 'Session Ended'<br>RETURN]
+    D -- CLEAR --> G[SEND CONTROL ERASE FREEKB<br>RETURN]
+    D -- ENTER --> H[PROCESS-MENU-MAP]
+    D -- Other --> I[Invalid key pressed<br>SEND MAP DATAONLY ALARM]
+    H --> J[RECEIVE MAP]
+    J --> K[EDIT-MENU-DATA]
+    K --> L{Valid 1-7 or A?}
+    L -- Yes --> M[RETURN TRANSID target IMMEDIATE]
+    L -- No --> N[Error message + alarm]
+    C --> O[RETURN TRANSID OMEN<br>COMMAREA 1 byte]
+    E --> O
+    I --> O
+    N --> O
+</div>
+<h3 id="43-program-level-error-handling" tabindex="-1">4.3 Program-Level Error Handling</h3>
+<p>For any non-normal CICS response, other than a handled <code>MAPFAIL</code>, <code>BNKMENU</code> follows a fixed protocol and centralizes the diagnostics in <code>ABNDPROC</code>.</p>
+<div class="mermaid">
+sequenceDiagram
+    participant Menu as BNKMENU
+    participant CICS as CICS Services
+    participant Abnd as ABNDPROC
+    Menu->>CICS: CICS command (RESP / RESP2)
+    CICS-->>Menu: Non-normal response
+    Menu->>CICS: ASSIGN APPLID / PROGRAM
+    Menu->>CICS: ASKTIME / FORMATTIME
+    Menu->>Menu: Populate ABNDINFO-REC
+    Menu->>Abnd: LINK PROGRAM('ABNDPROC') COMMAREA(ABNDINFO-REC)
+    Abnd-->>Menu: Abend info recorded
+    Menu->>Menu: DISPLAY WS-FAIL-INFO
+    Menu->>CICS: ABEND ABCODE('HBNK') NODUMP
+</div>
+<p>The diagnostic record <code>ABNDINFO-REC</code> carries these fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ABND-RESPCODE</code> / <code>ABND-RESP2CODE</code></td>
+<td><code>EIBRESP</code> and <code>EIBRESP2</code> of the failing command</td>
+</tr>
+<tr>
+<td><code>ABND-APPLID</code></td>
+<td>CICS region application ID</td>
+</tr>
+<tr>
+<td><code>ABND-TRANID</code></td>
+<td>Transaction ID from <code>EIBTRNID</code></td>
+</tr>
+<tr>
+<td><code>ABND-TASKNO-KEY</code></td>
+<td>Task number from <code>EIBTASKN</code></td>
+</tr>
+<tr>
+<td><code>ABND-DATE</code> / <code>ABND-TIME</code></td>
+<td>Formatted timestamp</td>
+</tr>
+<tr>
+<td><code>ABND-CODE</code></td>
+<td>Fixed value <code>'HBNK'</code></td>
+</tr>
+<tr>
+<td><code>ABND-PROGRAM</code></td>
+<td>Program name from <code>CICS ASSIGN PROGRAM</code></td>
+</tr>
+<tr>
+<td><code>ABND-FREEFORM</code></td>
+<td>Free-text description, up to 600 characters</td>
+</tr>
+</tbody>
+</table>
+<p>A typical response check in <code>BNKMENU</code> looks like this:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">CODE</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code>EXEC CICS RETURN TRANSID(&#039;OMEN&#039;) COMMAREA(COMMUNICATION-AREA) LENGTH(1)</code></pre>
+</div>
+<p>If this <code>RETURN</code> fails, the program builds the diagnostic message <code>A010 - RETURN TRANSID(MENU) FAIL. EIBRESP=... RESP2=...</code> and links to <code>ABNDPROC</code>.</p>
+<h2 id="5-resolution-actions" tabindex="-1">5. Resolution Actions</h2>
+<h3 id="51-debug-sessions" tabindex="-1">5.1 Debug Sessions</h3>
+<p>This step is <strong>completed</strong>.</p>
+<ul>
+<li>Terminals 0189 and 0190 of RAFAELT were terminated by the system (<code>DFHZC3462</code> and <code>DFHZC6966</code>).</li>
+<li>The <code>EQADPFMB</code> file contains only one active profile (<code>JCMARCA</code>), so no profiles are pending for RAFAELT.</li>
+</ul>
+<h3 id="52-reopening-tdqueue-cino-requires-cics-administrator" tabindex="-1">5.2 Reopening TDQUEUE CINO (Requires CICS Administrator)</h3>
+<p>This step is <strong>pending</strong>. RAFAELT does not have the RACF authority needed to run it:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">CODE</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code>MVS.MODIFY.STC.CICSAOR1.CICSAOR1  CL(OPERCMDS)
+ACCESS INTENT(UPDATE)  ACCESS ALLOWED(READ)</code></pre>
+</div>
+<div class="mermaid">
+graph TD
+    A[Abend 4038 diagnosed] --> B{User has RACF UPDATE<br>on OPERCMDS resource?}
+    B -- No: READ only --> C[Escalate to CICS Administrator]
+    B -- Yes --> D[Issue CEMT command]
+    C --> D
+    D --> E[F CICSAOR1,CEMT S TDQUEUE CINO OPEN]
+    E --> F[F CICSAOR1,CEMT I TDQUEUE CINO]
+    F --> G{STATUS OPEN?}
+    G -- Yes --> H[User re-runs OMEN]
+    G -- No --> I[Investigate VSAM dataset / catalog]
+    H --> J[Confirm no DFHAC2236 4038 in MSGUSR]
+</div>
+<p>The administrator can run the following command from the MVS console (or through CEMT):</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">CODE</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code>F CICSAOR1,CEMT S TDQUEUE(CINO) OPEN</code></pre>
+</div>
+<p>Alternatively, the administrator can submit this JCL under a user ID that has <code>UPDATE</code> authority on OPERCMDS:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">JCL</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-jcl">//FIXCINO  JOB (ACCT),&#039;FIX CINO TDQUEUE&#039;,CLASS=A,MSGCLASS=H,
+//         MSGLEVEL=(1,1),NOTIFY=&amp;SYSUID
+//*---------------------------------------------------------*
+//* CORRECAO: ABRIR TDQUEUE CINO NA REGIAO CICSAOR1         *
+//* ABEND 4038 TRANSACAO OMEN / PROGRAMA BNKMENU            *
+//*---------------------------------------------------------*
+//STEP1    EXEC PGM=IKJEFT01,REGION=0M
+//SYSTSPRT DD SYSOUT=*
+//SYSTSIN  DD *
+  CONSOLE
+  F CICSAOR1,CEMT S TDQUEUE(CINO) OPEN
+  F CICSAOR1,CEMT I TDQUEUE(CINO)
+  END
+/*</code></pre>
+</div>
+<p>The job issues two commands:</p>
+<ul>
+<li>It first opens the queue.</li>
+<li>It then inquires on the queue to show its status.</li>
+</ul>
+<h3 id="53-post-fix-verification" tabindex="-1">5.3 Post-Fix Verification</h3>
+<ol>
+<li>
+<p>Confirm that the queue is open:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">CODE</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code>F CICSAOR1,CEMT I TDQUEUE(CINO)</code></pre>
+</div>
+<p>The expected result is:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">CODE</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code>STATUS(  OPEN ) ...</code></pre>
+</div>
+</li>
+<li>
+<p>Ask RAFAELT to run transaction <code>OMEN</code> again.</p>
+</li>
+<li>
+<p>Check MSGUSR to confirm that no new <code>DFHAC2236</code> message with abend <code>4038</code> appears.</p>
+</li>
+</ol>
+<p>If the open request fails again with <code>SYSIDERR</code>-type conditions, the underlying VSAM dataset or its catalog entry must be investigated. Reopening the queue cannot fix a missing dataset.</p>
+<h2 id="6-verification-scenarios-for-the-menu" tabindex="-1">6. Verification Scenarios for the Menu</h2>
+<p>After the fix, confirm that the menu transaction behaves as designed. The scenarios below cover normal <code>BNKMENU</code> behavior.</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Input</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial display</td>
+<td><code>EIBCALEN = 0</code></td>
+<td>Map <code>BNK1ME</code> is sent with <code>ERASE</code> and <code>FREEKB</code>. The program returns with <code>TRANSID('OMEN')</code>.</td>
+</tr>
+<tr>
+<td>Valid option</td>
+<td>ENTER with <code>ACTIONI = '1'</code></td>
+<td><code>RETURN TRANSID('ODCS') IMMEDIATE</code> transfers control to Display Customer.</td>
+</tr>
+<tr>
+<td>Invalid option</td>
+<td>ENTER with <code>ACTIONI = '9'</code></td>
+<td>The message <code>You must enter a valid value (1-7 or A).</code> is shown with an alarm. The map is resent with <code>DATAONLY ALARM</code>.</td>
+</tr>
+<tr>
+<td>Session end</td>
+<td>PF3</td>
+<td><code>Session Ended</code> is shown through <code>SEND TEXT</code>, then a plain <code>RETURN</code> ends the session.</td>
+</tr>
+</tbody>
+</table>
+<p>The validation and dispatch code path is the same for all options:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">CODE</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code>IF ACTIONI = &#039;1&#039;
+   EXEC CICS RETURN TRANSID(&#039;ODCS&#039;) IMMEDIATE</code></pre>
+</div>
+<p>An invalid value sets <code>VALID-DATA-SW</code> to <code>'N'</code>. This blocks <code>INVOKE-OTHER-TXNS</code> without causing an abend.</p>
+<h2 id="7-prevention" tabindex="-1">7. Prevention</h2>
+<div class="mermaid">
+graph TD
+    A[Prevention Measures] --> B[Find why CINO was closed]
+    A --> C[Review DEBUGTOOL=NO in SIT]
+    A --> D[Define CINO VSAM dataset as RECOVERABLE]
+    B --> B1[VSAM dataset failure?]
+    B --> B2[Manual CEMT S TDQUEUE CINO CLOSE?]
+    C --> C1[Abruptly ended z/OS Debugger sessions<br>can leave the enclave inconsistent CEE2529S]
+    D --> D1[Queue reopens automatically after failure]
+</div>
+<ol>
+<li><strong>Find out why <code>CINO</code> was closed.</strong> Check whether the associated VSAM dataset failed, or whether someone ran <code>CEMT S TDQUEUE(CINO) CLOSE</code> on purpose.</li>
+<li><strong>Review <code>DEBUGTOOL=NO</code> in the SIT of CICSAOR1.</strong> With this parameter in place, z/OS Debugger sessions that end abruptly can leave the enclave in an inconsistent state (<code>CEE2529S</code>) and cause cascading failures.</li>
+<li><strong>Consider defining the CINO VSAM dataset as <code>RECOVERABLE</code> in the CSD.</strong> This helps the queue reopen automatically after a failure.</li>
+</ol>
+<h2 id="8-quick-reference" tabindex="-1">8. Quick Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Failing request</td>
+<td><code>SET TDQUEUE(CINO) OPENSTATUS(OPEN)</code></td>
+</tr>
+<tr>
+<td>Response</td>
+<td><code>RESP(IOERR) RESP2(14)</code></td>
+</tr>
+<tr>
+<td>Abend message</td>
+<td><code>DFHAC2236</code>, abend <code>4038</code>, program <code>BNKMENU</code></td>
+</tr>
+<tr>
+<td>Fix command</td>
+<td><code>F CICSAOR1,CEMT S TDQUEUE(CINO) OPEN</code></td>
+</tr>
+<tr>
+<td>Verification command</td>
+<td><code>F CICSAOR1,CEMT I TDQUEUE(CINO)</code></td>
+</tr>
+<tr>
+<td>Required authority</td>
+<td>RACF <code>UPDATE</code> on <code>MVS.MODIFY.STC.CICSAOR1.CICSAOR1</code> in class <code>OPERCMDS</code></td>
+</tr>
+<tr>
+<td>Application abend code in BNKMENU</td>
+<td><code>HBNK</code> (<code>NODUMP</code>)</td>
+</tr>
+<tr>
+<td>Central abend handler</td>
+<td><code>ABNDPROC</code> (via <code>CICS LINK</code>)</td>
+</tr>
+<tr>
+<td>Log location</td>
+<td>MSGUSR (DD 106)</td>
+</tr>
+</tbody>
+</table>
+
+                        <div class="related-pages">
+                            <p class="related-pages-title">Related Pages</p>
+                            <div class="card-grid">
+                                
+            <a href="troubleshooting-guide.html" class="card">
+                <span class="card-title">Troubleshooting Guide</span>
+                <span class="card-description">Common problems and how to resolve them across installation, deployment and runtime.</span>
+            </a>
+            <a href="cics-program-catalog.html" class="card">
+                <span class="card-title">CICS COBOL Program Catalog</span>
+                <span class="card-description">Program-level documentation for the CICS COBOL programs: the BNKMENU menu, BNK1CAC create account screen, DELACC account deletion and CRDTAGY2 credit agency simulation.</span>
+            </a>
+            <a href="tutorial-cics-debug-and-enhancement.html" class="card">
+                <span class="card-title">Tutorials: CICS Debugging and Enhancement</span>
+                <span class="card-description">Hands-on tutorials for debugging a CICS transaction and making an enhancement to the CICS application.</span>
+            </a>
+                            </div>
+                        </div>
+                    </div>
+                    <nav class="toc-panel" aria-label="On this page">
+  <span class="toc-panel-label">On this page</span>
+  <ul class="toc-list">
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
+<ul>
+<li class="toc-level-3"><a href="#21-components">2.1 Components</a></li>
+<li class="toc-level-3"><a href="#22-component-responsibilities">2.2 Component Responsibilities</a></li>
+<li class="toc-level-3"><a href="#23-menu-routing-in-bnkmenu">2.3 Menu Routing in BNKMENU</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#3-problem-description">3. Problem Description</a>
+<ul>
+<li class="toc-level-3"><a href="#31-symptoms">3.1 Symptoms</a></li>
+<li class="toc-level-3"><a href="#32-reading-the-messages">3.2 Reading the Messages</a></li>
+<li class="toc-level-3"><a href="#33-root-cause">3.3 Root Cause</a></li>
+<li class="toc-level-3"><a href="#34-observations-when-reading-the-bnkmenu-source">3.4 Observations When Reading the BNKMENU Source</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#4-process-flows">4. Process Flows</a>
+<ul>
+<li class="toc-level-3"><a href="#41-failure-sequence">4.1 Failure Sequence</a></li>
+<li class="toc-level-3"><a href="#42-normal-bnkmenu-processing">4.2 Normal BNKMENU Processing</a></li>
+<li class="toc-level-3"><a href="#43-program-level-error-handling">4.3 Program-Level Error Handling</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#5-resolution-actions">5. Resolution Actions</a>
+<ul>
+<li class="toc-level-3"><a href="#51-debug-sessions">5.1 Debug Sessions</a></li>
+<li class="toc-level-3"><a href="#52-reopening-tdqueue-cino-requires-cics-administrator">5.2 Reopening TDQUEUE CINO (Requires CICS Administrator)</a></li>
+<li class="toc-level-3"><a href="#53-post-fix-verification">5.3 Post-Fix Verification</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#6-verification-scenarios-for-the-menu">6. Verification Scenarios for the Menu</a></li>
+<li class="toc-level-2"><a href="#7-prevention">7. Prevention</a></li>
+<li class="toc-level-2"><a href="#8-quick-reference">8. Quick Reference</a></li>
+</ul>
+
+</nav>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+    /* toc-spy.js — highlights the active heading in the TOC panel on scroll */
+    (function () {
+      function init() {
+        var panel = document.querySelector('.toc-panel');
+        if (!panel) return;
+        var links = Array.prototype.slice.call(panel.querySelectorAll('a[href^="#"]'));
+        if (!links.length) return;
+
+        var headingIds = links.map(function (a) { return a.getAttribute('href').slice(1); });
+        var headings = headingIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+        function clearActive() {
+          panel.querySelectorAll('.toc-active').forEach(function (el) { el.classList.remove('toc-active'); });
+          panel.querySelectorAll('.toc-parent-active').forEach(function (el) { el.classList.remove('toc-parent-active'); });
+        }
+
+        function setActive(id) {
+          clearActive();
+          var link = panel.querySelector('a[href="#' + id + '"]');
+          if (!link) return;
+          link.classList.add('toc-active');
+          var li = link.closest('li');
+          if (li) {
+            var parentLi = li.parentElement && li.parentElement.closest('li');
+            if (parentLi) parentLi.classList.add('toc-parent-active');
+          }
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+            }
+          });
+        }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+    </script>
+    <script>
+    /* sidebar-toggle.js — persists open/closed state across navigation */
+    (function () {
+
+      var STORAGE_KEY = 'sb_open';
+
+      function getOpenSet() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function saveOpenSet(set) {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(set)); } catch (e) {}
+      }
+
+      function findItems(toggle) {
+        var node = toggle.nextSibling;
+        while (node) {
+          if (node.nodeType === 1 && node.classList.contains('nav-section-items'))
+            return node;
+          node = node.nextSibling;
+        }
+        return null;
+      }
+
+      function toggleKey(toggle, index) {
+        var label = (toggle.querySelector('.nav-toggle-text') || toggle).textContent.trim().replace(/\s+/g, ' ');
+        return index + ':' + label;
+      }
+
+      function openSection(toggle, items, key, set) {
+        toggle.classList.add('open');
+        items.classList.add('open');
+        if (set) set[key] = true;
+      }
+
+      function closeSection(toggle, items, key, set) {
+        toggle.classList.remove('open');
+        items.classList.remove('open');
+        if (set) set[key] = false;
+      }
+
+      function init() {
+        var sidebar = document.getElementById('wiki-sidebar');
+        var toggles = Array.prototype.slice.call(
+          document.querySelectorAll('.nav-section-toggle')
+        );
+
+        var activeIdx = -1;
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+          if (items.querySelector('.nav-link.active')) {
+            activeIdx = idx;
+          }
+        });
+
+        var savedSet = getOpenSet();
+        var openSet = savedSet || {};
+
+        if (activeIdx !== -1) {
+          openSet[toggleKey(toggles[activeIdx], activeIdx)] = true;
+        }
+
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+
+          var key = toggleKey(toggle, idx);
+          var shouldOpen = openSet[key] === true;
+
+          if (shouldOpen) {
+            toggle.classList.add('open');
+            items.classList.add('open');
+          }
+
+          toggle.addEventListener('click', function () {
+            var nowOpen = toggle.classList.contains('open');
+            if (nowOpen) {
+              closeSection(toggle, items, key, openSet);
+            } else {
+              openSection(toggle, items, key, openSet);
+            }
+            saveOpenSet(openSet);
+          });
+        });
+
+        saveOpenSet(openSet);
+
+        /* Restore sidebar scroll position after sections are expanded so the
+           scroll height is correct when we apply scrollTop. */
+        if (sidebar) {
+          try {
+            var savedScroll = sessionStorage.getItem('sb_scroll');
+            if (savedScroll !== null) { sidebar.scrollTop = parseInt(savedScroll, 10) || 0; }
+          } catch (_e) {}
+        }
+
+        window.addEventListener('pagehide', function () {
+          saveOpenSet(openSet);
+          if (sidebar) {
+            try { sessionStorage.setItem('sb_scroll', String(sidebar.scrollTop)); } catch (_e) {}
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+    </script>
+    <script>
+    /* nav-tracking.js — only stamps sessionStorage when clicking a source-file link
+       that lives inside the "Source Files" disclosure section, not from sidebar or cards. */
+    (function () {
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href.indexOf('sources/') === -1) return;
+        /* Only set referrer when the click originates from inside the Source Files
+           disclosure (.source-files-disclosure). Any other path — sidebar, cards,
+           direct navigation — must not set a referrer. */
+        if (!link.closest('.source-files-disclosure')) return;
+        try {
+          sessionStorage.setItem('wiki_referrer', JSON.stringify({
+            href: location.href,
+            title: document.title,
+            file: location.pathname.split('/').pop()
+          }));
+        } catch (_e) {}
+      });
+    })();
+    </script>
+    <footer class="wiki-footer">Made by IBM Bob Premium Package for Z</footer>
+</body>
+</html>

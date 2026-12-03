@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Troubleshooting Guide - Bank of Z – Project Wiki</title>
+    <title>Troubleshooting Guide - Bank of Z – Architecture and Developer Knowledge Base</title>
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/mermaid.js"></script>
     <script>
@@ -23,7 +23,7 @@
 <body>
     <header class="header">
         <div class="header-left">
-            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z – Project Wiki</a></span>
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z – Architecture and Developer Knowledge Base</a></span>
         </div>
         <div class="header-right">
         </div>
@@ -53,13 +53,13 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="project-introduction.html" class="nav-link" data-page-id="project-introduction">Project Introduction</a>
-                <a href="capabilities-and-architecture-summary.html" class="nav-link" data-page-id="capabilities-and-architecture-summary">Key Capabilities &amp; Architecture Summary</a>
+                <a href="project-overview.html" class="nav-link" data-page-id="project-overview">Project Overview and Purpose</a>
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">High-Level Architecture Overview</a>
             </div>
         </div>
         <div class="nav-section">
             <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Installation &amp; Setup</span>
+                <span class="nav-toggle-text">Getting Started</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -67,10 +67,11 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="prerequisites-and-environment.html" class="nav-link" data-page-id="prerequisites-and-environment">Prerequisites &amp; Environment Configuration</a>
-                <a href="local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Tools Setup</a>
-                <a href="deployment-methods.html" class="nav-link" data-page-id="deployment-methods">Deployment Methods</a>
-                <a href="installation-verification.html" class="nav-link" data-page-id="installation-verification">Installation Verification</a>
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites and Installation Overview</a>
+                <a href="local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Development Tools Setup</a>
+                <a href="environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
+                <a href="deployment-options.html" class="nav-link" data-page-id="deployment-options">Deployment Options</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verifying the Installation</a>
             </div>
         </div>
         <div class="nav-section">
@@ -83,16 +84,15 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="architecture-introduction.html" class="nav-link" data-page-id="architecture-introduction">Architecture Introduction</a>
                 <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
-                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
-                <a href="build-and-deployment-architecture.html" class="nav-link" data-page-id="build-and-deployment-architecture">Build &amp; Deployment Architecture</a>
-                <a href="cics-program-examples.html" class="nav-link" data-page-id="cics-program-examples">CICS COBOL Program Examples</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application and Transaction Flow</a>
+                <a href="build-and-deployment-architecture.html" class="nav-link" data-page-id="build-and-deployment-architecture">Build and Deployment Architecture</a>
+                <a href="cics-program-catalog.html" class="nav-link" data-page-id="cics-program-catalog">CICS COBOL Program Catalog</a>
             </div>
         </div>
         <div class="nav-section">
             <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Development Workflows</span>
+                <span class="nav-toggle-text">Development Guide</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -100,25 +100,11 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="workflows-overview.html" class="nav-link" data-page-id="workflows-overview">Development Workflows Overview</a>
-                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
-                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Tutorials</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="tutorials-overview.html" class="nav-link" data-page-id="tutorials-overview">Tutorials Overview &amp; Deployment Walkthrough</a>
-                <a href="debug-cics-transaction-tutorial.html" class="nav-link" data-page-id="debug-cics-transaction-tutorial">Tutorial: Debug a CICS Transaction</a>
-                <a href="cics-enhancement-tutorial.html" class="nav-link" data-page-id="cics-enhancement-tutorial">Tutorial: CICS Enhancement Scenario</a>
-                <a href="incremental-build-tutorial.html" class="nav-link" data-page-id="incremental-build-tutorial">Tutorial: Incremental Build</a>
+                <a href="development-workflows.html" class="nav-link" data-page-id="development-workflows">Development Workflows</a>
+                <a href="workflow-comparison-and-best-practices.html" class="nav-link" data-page-id="workflow-comparison-and-best-practices">Workflow Comparison and Best Practices</a>
+                <a href="tutorial-deploy-and-build.html" class="nav-link" data-page-id="tutorial-deploy-and-build">Tutorials: Deploying and Incremental Builds</a>
+                <a href="tutorial-cics-debug-and-enhancement.html" class="nav-link" data-page-id="tutorial-cics-debug-and-enhancement">Tutorials: CICS Debugging and Enhancement</a>
+                <a href="devops-pipeline-explained.html" class="nav-link" data-page-id="devops-pipeline-explained">DevOps Pipeline Explained</a>
             </div>
         </div>
         <div class="nav-section">
@@ -132,8 +118,8 @@
             </button>
             <div class="nav-section-items">
                 <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
-                <a href="commands-and-scripts-reference.html" class="nav-link" data-page-id="commands-and-scripts-reference">Commands &amp; Scripts Reference</a>
-                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
+                <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="repository-structure-and-scripts.html" class="nav-link" data-page-id="repository-structure-and-scripts">Repository Structure and Scripts</a>
                 <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
             </div>
         </div>
@@ -148,7 +134,7 @@
             </button>
             <div class="nav-section-items open">
                 <a href="troubleshooting-guide.html" class="nav-link active" data-page-id="troubleshooting-guide">Troubleshooting Guide</a>
-                <a href="abend-cino-fix.html" class="nav-link" data-page-id="abend-cino-fix">Fixing the CINO Abend</a>
+                <a href="omen-abend-fix.html" class="nav-link" data-page-id="omen-abend-fix">Fixing the OMEN Transaction Abend</a>
             </div>
         </div>
         <div class="nav-divider"></div>
@@ -203,7 +189,9 @@
                             </span>
                         </button>
                         <div class="nav-section-items">
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
                             <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
                             <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
                         </div>
                     </div>
@@ -267,127 +255,84 @@
             </div>
         </details>
                         <h1 id="troubleshooting-guide" tabindex="-1">Troubleshooting Guide</h1>
-<p>This guide covers common problems and their resolutions when you install, configure, build, deploy, and develop Bank of Z. It is organized by problem area: Zowe CLI connectivity, configuration files, Git and repository access, USS permissions, and build and setup validation. Each entry follows the same pattern of <strong>Symptom</strong>, <strong>Possible cause</strong>, and <strong>Resolution</strong>.</p>
+<p>This guide covers common problems you might meet when you install, configure, build, deploy, or develop Bank of Z. Each entry follows the same pattern: <strong>Symptom</strong>, <strong>Possible cause</strong>, and <strong>Resolution</strong>. The topics are Zowe CLI connectivity, configuration files, Git and repository access, USS permissions, and build and setup validation.</p>
 <h2 id="1-overview" tabindex="-1">1. Overview</h2>
-<p>Bank of Z uses a setup process that runs on z/OS Unix System Services (USS) and on a developer workstation. The process depends on these components:</p>
-<ul>
-<li><strong>Zowe CLI</strong>, which connects the workstation to z/OS through z/OSMF.</li>
-<li><strong><code>config.yaml</code></strong>, the central configuration file at <code>.setup/config/config.yaml</code>.</li>
-<li><strong>Git</strong>, which clones and synchronizes repositories on USS.</li>
-<li><strong>IBM Dependency Based Build (DBB)</strong> and <strong>Java</strong>, which run the builds.</li>
-<li><strong>zBuilder</strong>, the build framework that the setup deploys.</li>
-<li>A writable <strong>sandbox directory</strong> on USS.</li>
-</ul>
-<p>Most failures come from one of these prerequisites being missing, misconfigured, or inaccessible. The recommended approach is:</p>
-<ol>
-<li>Identify the stage that failed from the setup output.</li>
-<li>Find the matching problem area in this guide.</li>
-<li>Apply the resolution and rerun the setup or build.</li>
-</ol>
-<h3 id="11-problem-categories" tabindex="-1">1.1 Problem Categories</h3>
+<p>Bank of Z runs a setup and build workflow that spans a developer workstation and a z/OS system. Problems usually fall into one of these categories:</p>
 <table>
 <thead>
 <tr>
 <th>Category</th>
-<th>Typical problems</th>
+<th>Typical failure point</th>
+<th>Section</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Zowe CLI</td>
-<td>CLI not found, profile not found, unable to connect to z/OS</td>
+<td>CLI is missing, no profile, or no connection to z/OS</td>
+<td><a href="#3-zowe-cli-issues">3</a></td>
 </tr>
 <tr>
 <td>Configuration</td>
 <td>Missing <code>config.yaml</code>, unresolved variables, relative paths</td>
+<td><a href="#4-configuration-issues">4</a></td>
 </tr>
 <tr>
 <td>Git and repository</td>
-<td>Git missing on USS, clone failures</td>
+<td>Git is missing on USS, or clone operations fail</td>
+<td><a href="#5-git-and-repository-issues">5</a></td>
 </tr>
 <tr>
 <td>USS permissions</td>
-<td>Permission denied on the sandbox directory</td>
+<td>The sandbox directory can’t be written to</td>
+<td><a href="#6-uss-permission-issues">6</a></td>
 </tr>
 <tr>
 <td>Build and setup</td>
-<td>Setup completes with errors, DBB validation, Java validation</td>
+<td>DBB, Java, or zBuilder prerequisites are missing or misconfigured</td>
+<td><a href="#7-build-and-setup-issues">7</a></td>
 </tr>
 </tbody>
 </table>
+<p>Work through the categories roughly in this order. Connectivity and configuration problems tend to cause later failures in the build and setup stages.</p>
 <h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
-<p>The diagram below shows how the components involved in setup, build, and deployment relate to each other. Troubleshooting usually means finding which link in this chain is broken.</p>
+<p>Two environments take part: the developer workstation, where Zowe CLI runs, and the z/OS system, where USS, Git, DBB, Java, and zBuilder run. The configuration file <code>.setup/config/config.yaml</code> drives the setup and build processes on both sides.</p>
 <div class="mermaid">
 graph TD
-    DEV[Developer Workstation] --> ZCLI[Zowe CLI]
-    ZCLI --> PROF[z/OSMF Profile]
-    PROF --> ZOSMF[z/OSMF on z/OS]
+    Dev[Developer Workstation] --> ZCLI[Zowe CLI]
+    ZCLI --> Profile[z/OSMF Profile]
+    Profile --> ZOSMF[z/OSMF on z/OS]
     ZOSMF --> USS[USS Environment]
-    USS --> CFG[config.yaml]
-    USS --> GIT[Git]
-    USS --> SBX[Sandbox Directory]
-    USS --> JAVA[Java Runtime - JAVA_HOME]
-    USS --> DBB[DBB - DBB_HOME]
-    DBB --> ZB[zBuilder]
-    GIT --> REPO[Remote Repositories]
-    CFG --> SBX
-    CFG --> DBB
-    CFG --> JAVA
+    Config[config.yaml] --> Setup[Setup and Build Scripts]
+    Setup --> USS
+    USS --> Git[Git]
+    USS --> Sandbox[Sandbox Directory]
+    USS --> DBB[DBB]
+    USS --> Java[Java Runtime]
+    USS --> ZB[zBuilder]
+    Git --> Repo[Remote Repository Hosting Service]
 </div>
-<h3 id="21-component-responsibilities" tabindex="-1">2.1 Component Responsibilities</h3>
-<table>
-<thead>
-<tr>
-<th>Component</th>
-<th>Role</th>
-<th>Failure area</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Zowe CLI</td>
-<td>Workstation access to z/OS</td>
-<td>Section 3</td>
-</tr>
-<tr>
-<td><code>config.yaml</code></td>
-<td>Holds sandbox, DBB, and Java settings</td>
-<td>Section 4</td>
-</tr>
-<tr>
-<td>Git</td>
-<td>Clones and synchronizes repositories</td>
-<td>Section 5</td>
-</tr>
-<tr>
-<td>Sandbox directory</td>
-<td>Workspace for builds and artifacts</td>
-<td>Section 6</td>
-</tr>
-<tr>
-<td>DBB, Java, zBuilder</td>
-<td>Build execution</td>
-<td>Section 7</td>
-</tr>
-</tbody>
-</table>
-<h3 id="22-troubleshooting-decision-flow" tabindex="-1">2.2 Troubleshooting Decision Flow</h3>
-<p>This flow shows a practical order for diagnosing a failed setup.</p>
+<p>The diagram shows the dependencies that matter when you troubleshoot:</p>
+<ul>
+<li>The workstation reaches z/OS only through Zowe CLI and a valid z/OSMF profile.</li>
+<li>The setup scripts read <code>config.yaml</code> to find the sandbox path, <code>dbb_home</code>, and <code>java_home</code>.</li>
+<li>Git on USS must be able to reach the remote repository host.</li>
+<li>DBB, Java, and zBuilder must be available and correctly configured for the build to succeed.</li>
+</ul>
+<h3 id="21-troubleshooting-decision-flow" tabindex="-1">2.1 Troubleshooting Decision Flow</h3>
 <div class="mermaid">
-graph TD
-    START[Setup or build fails] --> Q1{zowe --version works?}
-    Q1 -- No --> A1[Install Zowe CLI]
-    Q1 -- Yes --> Q2{zowe zosmf check status OK?}
-    Q2 -- No --> A2[Fix profile, host, credentials, network]
-    Q2 -- Yes --> Q3{config.yaml found and valid?}
-    Q3 -- No --> A3[Fix path, variables, absolute paths]
-    Q3 -- Yes --> Q4{Git available and repos reachable?}
-    Q4 -- No --> A4[Contact admin or fix access]
-    Q4 -- Yes --> Q5{Sandbox writable?}
+flowchart TD
+    Start[Problem encountered] --> Q1{Does zowe --version work?}
+    Q1 -- No --> A1[Install Zowe CLI and fix PATH]
+    Q1 -- Yes --> Q2{Does zowe zosmf check status succeed?}
+    Q2 -- No --> A2[Fix profile, host, port, credentials, network]
+    Q2 -- Yes --> Q3{Does config.yaml exist and validate?}
+    Q3 -- No --> A3[Fix file location, variables, absolute paths]
+    Q3 -- Yes --> Q4{Is Git available and can it clone?}
+    Q4 -- No --> A4[Fix Git installation or repository access]
+    Q4 -- Yes --> Q5{Is the sandbox writable?}
     Q5 -- No --> A5[Fix USS permissions]
-    Q5 -- Yes --> Q6{DBB and Java valid?}
-    Q6 -- No --> A6[Fix dbb_home and java_home]
-    Q6 -- Yes --> DONE[Rerun setup]
+    Q5 -- Yes --> A6[Validate DBB, Java, and zBuilder]
 </div>
 <h2 id="3-zowe-cli-issues" tabindex="-1">3. Zowe CLI Issues</h2>
 <h3 id="31-zowe-cli-not-found" tabindex="-1">3.1 Zowe CLI Not Found</h3>
@@ -401,7 +346,7 @@ graph TD
   <pre><code class="language-bash">zowe --version</code></pre>
 </div>
 <p><strong>Possible cause</strong></p>
-<p>Zowe CLI is not installed, or it is not on your system path.</p>
+<p>Zowe CLI isn’t installed, or it isn’t on your system path.</p>
 <p><strong>Resolution</strong></p>
 <p>Verify the installation:</p>
 <div class="code-block">
@@ -411,7 +356,7 @@ graph TD
   </div>
   <pre><code class="language-bash">zowe --version</code></pre>
 </div>
-<p>If Zowe CLI is not installed, install it with npm:</p>
+<p>If Zowe CLI isn’t installed, install it with npm:</p>
 <div class="code-block">
   <div class="code-block-header">
     <span class="code-block-lang">BASH</span>
@@ -419,12 +364,12 @@ graph TD
   </div>
   <pre><code class="language-bash">npm install -g @zowe/cli</code></pre>
 </div>
-<p>Make sure the npm global installation directory is included in your system path.</p>
+<p>Make sure the npm global installation directory is on your system path.</p>
 <h3 id="32-zowe-profile-not-found" tabindex="-1">3.2 Zowe Profile Not Found</h3>
 <p><strong>Symptom</strong></p>
-<p>Zowe commands fail because a profile cannot be located.</p>
+<p>Zowe commands fail because a profile can’t be located.</p>
 <p><strong>Possible cause</strong></p>
-<p>A z/OSMF profile has not been created or configured correctly.</p>
+<p>A z/OSMF profile hasn’t been created, or it isn’t configured correctly.</p>
 <p><strong>Resolution</strong></p>
 <p>List the available profiles:</p>
 <div class="code-block">
@@ -446,7 +391,7 @@ graph TD
 <p><strong>Symptom</strong></p>
 <p>Connection validation commands fail.</p>
 <p><strong>Possible cause</strong></p>
-<p>The host information is incorrect, the credentials are invalid, the network is unavailable, or a firewall blocks the connection.</p>
+<p>Incorrect host information, invalid credentials, network connectivity problems, or firewall restrictions.</p>
 <p><strong>Resolution</strong></p>
 <p>Verify the configured profile settings and test connectivity:</p>
 <div class="code-block">
@@ -457,27 +402,30 @@ graph TD
   <pre><code class="language-bash">zowe zosmf check status</code></pre>
 </div>
 <p>Confirm that the host, port, and credentials are correct. Also confirm that the target system is reachable from your workstation.</p>
-<p>The following sequence shows what a successful connectivity check involves.</p>
 <div class="mermaid">
 sequenceDiagram
     participant User
     participant CLI as Zowe CLI
-    participant Profile as z/OSMF Profile
-    participant ZOSMF as z/OSMF Server
+    participant Prof as z/OSMF Profile
+    participant ZOS as z/OSMF on z/OS
     User->>CLI: zowe zosmf check status
-    CLI->>Profile: Read host, port, credentials
-    Profile-->>CLI: Connection settings
-    CLI->>ZOSMF: Status request
-    ZOSMF-->>CLI: Status response
-    CLI-->>User: Connection result
+    CLI->>Prof: Load host, port, credentials
+    Prof-->>CLI: Connection settings
+    CLI->>ZOS: Connection request
+    alt Connection succeeds
+        ZOS-->>CLI: Status response
+        CLI-->>User: Connectivity verified
+    else Connection fails
+        ZOS--xCLI: Error or no response
+        CLI-->>User: Failure (check host, credentials, network, firewall)
+    end
 </div>
-<p>If the check fails, the problem is in one of three places: the profile settings, the credentials, or the network path between the workstation and the server.</p>
 <h2 id="4-configuration-issues" tabindex="-1">4. Configuration Issues</h2>
 <h3 id="41-configuration-file-not-found" tabindex="-1">4.1 Configuration File Not Found</h3>
 <p><strong>Symptom</strong></p>
-<p>Setup or build processes fail because the configuration file cannot be located.</p>
+<p>Setup or build processes fail because the configuration file can’t be located.</p>
 <p><strong>Possible cause</strong></p>
-<p>The <code>config.yaml</code> file is missing, or it is stored in an unexpected location.</p>
+<p>The <code>config.yaml</code> file is missing or stored in an unexpected location.</p>
 <p><strong>Resolution</strong></p>
 <p>Verify that the file exists:</p>
 <div class="code-block">
@@ -492,7 +440,7 @@ sequenceDiagram
 <p><strong>Symptom</strong></p>
 <p>Setup validation reports unresolved variables.</p>
 <p><strong>Possible cause</strong></p>
-<p>A referenced configuration value or environment variable does not exist.</p>
+<p>A referenced configuration value or environment variable doesn’t exist.</p>
 <p><strong>Resolution</strong></p>
 <p>Verify all variable references. For example:</p>
 <div class="code-block">
@@ -503,7 +451,7 @@ sequenceDiagram
   <pre><code class="language-yaml">dbb:
   build_dir: ${sandbox.path}/build</code></pre>
 </div>
-<p>Make sure the referenced sections and keys, such as <code>sandbox.path</code> in this example, are defined in the configuration file.</p>
+<p>Make sure the referenced sections and keys are defined in the configuration file. Here, <code>sandbox.path</code> must be defined.</p>
 <h3 id="43-invalid-path-format" tabindex="-1">4.3 Invalid Path Format</h3>
 <p><strong>Symptom</strong></p>
 <p>Setup validation fails when it processes directory paths.</p>
@@ -519,23 +467,22 @@ sequenceDiagram
   <pre><code class="language-yaml">sandbox:
   path: /usr/local/sandboxes/bank-of-z</code></pre>
 </div>
-<h3 id="44-configuration-dependencies" tabindex="-1">4.4 Configuration Dependencies</h3>
-<p>Several settings depend on each other. Because <code>dbb.build_dir</code> references <code>sandbox.path</code>, an error in the sandbox path can show up as a variable or path error in other sections.</p>
 <div class="mermaid">
-graph TD
-    SP[sandbox.path - absolute USS path] --> BD[dbb.build_dir]
-    DH[dbb_home] --> DV[DBB validation]
-    JH[java_home] --> JV[Java validation]
-    BD --> SETUP[Setup validation]
-    DV --> SETUP
-    JV --> SETUP
+flowchart LR
+    CFG[config.yaml] --> V1{File found?}
+    V1 -- No --> E1[Configuration file not found]
+    V1 -- Yes --> V2{Variables resolve?}
+    V2 -- No --> E2[Variable reference cannot be resolved]
+    V2 -- Yes --> V3{Paths absolute?}
+    V3 -- No --> E3[Invalid path format]
+    V3 -- Yes --> OK[Configuration valid]
 </div>
 <h2 id="5-git-and-repository-issues" tabindex="-1">5. Git and Repository Issues</h2>
 <h3 id="51-git-not-available-on-uss" tabindex="-1">5.1 Git Not Available on USS</h3>
 <p><strong>Symptom</strong></p>
 <p>Repository cloning or synchronization fails on USS.</p>
 <p><strong>Possible cause</strong></p>
-<p>Git is not installed, or it is not on the USS path.</p>
+<p>Git isn’t installed, or it isn’t on the USS path.</p>
 <p><strong>Resolution</strong></p>
 <p>Verify the installation:</p>
 <div class="code-block">
@@ -546,7 +493,7 @@ graph TD
   <pre><code class="language-bash">which git
 git --version</code></pre>
 </div>
-<p>If Git is not available, contact your z/OS administrator.</p>
+<p>If Git isn’t available, contact your z/OS administrator.</p>
 <h3 id="52-unable-to-clone-repositories" tabindex="-1">5.2 Unable to Clone Repositories</h3>
 <p><strong>Symptom</strong></p>
 <p>Repository clone operations fail during setup.</p>
@@ -559,9 +506,9 @@ git --version</code></pre>
 <p><strong>Symptom</strong></p>
 <p>Setup scripts fail when they create directories or deploy artifacts.</p>
 <p><strong>Possible cause</strong></p>
-<p>You do not have sufficient USS permissions.</p>
+<p>Insufficient USS permissions.</p>
 <p><strong>Resolution</strong></p>
-<p>Verify that you have write access to the configured sandbox directory. Review the configured <code>sandbox.path</code> value. If you need more permissions, contact your z/OS administrator.</p>
+<p>Verify that you have write access to the configured sandbox directory. Review the configured <code>sandbox.path</code> value. Contact your z/OS administrator if you need more permissions.</p>
 <h2 id="7-build-and-setup-issues" tabindex="-1">7. Build and Setup Issues</h2>
 <h3 id="71-setup-completes-with-errors" tabindex="-1">7.1 Setup Completes with Errors</h3>
 <p><strong>Symptom</strong></p>
@@ -579,9 +526,27 @@ git --version</code></pre>
 <li>Configuration settings</li>
 </ul>
 <p>Correct the reported issue and rerun the setup process.</p>
+<div class="mermaid">
+sequenceDiagram
+    participant User
+    participant Setup as Setup Process
+    participant Cfg as config.yaml
+    participant Git
+    participant DBB
+    participant Java
+    participant ZB as zBuilder
+    User->>Setup: Run setup
+    Setup->>Cfg: Read and validate settings
+    Setup->>Git: Verify availability and repository access
+    Setup->>DBB: Validate dbb_home
+    Setup->>Java: Validate java_home
+    Setup->>ZB: Deploy zBuilder
+    Setup-->>User: Stage results (failures or warnings)
+    User->>Setup: Correct issue and rerun
+</div>
 <h3 id="72-dbb-validation-fails" tabindex="-1">7.2 DBB Validation Fails</h3>
 <p><strong>Symptom</strong></p>
-<p>Build processes cannot locate DBB components.</p>
+<p>Build processes can’t locate DBB components.</p>
 <p><strong>Possible cause</strong></p>
 <p>The configured DBB installation path is incorrect.</p>
 <p><strong>Resolution</strong></p>
@@ -608,92 +573,71 @@ git --version</code></pre>
   </div>
   <pre><code class="language-bash">$JAVA_HOME/bin/java -version</code></pre>
 </div>
-<p>Confirm that the <code>java_home</code> value points to a supported Java installation.</p>
-<h3 id="74-setup-stage-validation-sequence" tabindex="-1">7.4 Setup Stage Validation Sequence</h3>
-<p>This sequence shows how the setup process validates prerequisites and where each failure type surfaces.</p>
-<div class="mermaid">
-sequenceDiagram
-    participant User
-    participant Setup as Setup Process
-    participant Cfg as config.yaml
-    participant Git
-    participant DBB
-    participant Java
-    User->>Setup: Run setup
-    Setup->>Cfg: Load and resolve variables
-    Cfg-->>Setup: Validated settings
-    Setup->>Git: Check availability and clone
-    Git-->>Setup: Result
-    Setup->>DBB: Validate dbb_home
-    DBB-->>Setup: Result
-    Setup->>Java: Validate java_home
-    Java-->>Setup: Result
-    Setup-->>User: Completed, or completed with errors
-</div>
+<p>Confirm that the configured <code>java_home</code> value points to a supported Java installation.</p>
 <h2 id="8-quick-reference" tabindex="-1">8. Quick Reference</h2>
 <table>
 <thead>
 <tr>
 <th>Symptom</th>
-<th>Likely cause</th>
-<th>Check</th>
+<th>First check</th>
+<th>Command</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>zowe: command not found</code></td>
-<td>CLI not installed or not on path</td>
+<td>Zowe CLI install and PATH</td>
 <td><code>zowe --version</code></td>
 </tr>
 <tr>
-<td>Profile not found</td>
-<td>z/OSMF profile missing</td>
+<td>Profile can’t be located</td>
+<td>z/OSMF profiles</td>
 <td><code>zowe profiles list zosmf</code></td>
 </tr>
 <tr>
-<td>Connection failure</td>
-<td>Host, credentials, network, or firewall</td>
+<td>Can’t connect to z/OS</td>
+<td>Profile and network</td>
 <td><code>zowe zosmf check status</code></td>
 </tr>
 <tr>
 <td>Config file missing</td>
-<td>Wrong location or file absent</td>
+<td>File location</td>
 <td><code>ls -la .setup/config/config.yaml</code></td>
 </tr>
 <tr>
-<td>Unresolved variable</td>
-<td>Missing key or variable</td>
-<td>Review <code>${...}</code> references</td>
+<td>Unresolved variables</td>
+<td>Referenced keys in <code>config.yaml</code></td>
+<td>Review the <code>${...}</code> references</td>
 </tr>
 <tr>
 <td>Invalid path</td>
-<td>Relative path used</td>
-<td>Use absolute USS paths</td>
+<td>Absolute USS paths</td>
+<td>Review <code>sandbox.path</code></td>
 </tr>
 <tr>
-<td>Git not found</td>
-<td>Git not on USS path</td>
+<td>Git missing on USS</td>
+<td>Git install</td>
 <td><code>which git</code> and <code>git --version</code></td>
 </tr>
 <tr>
 <td>Permission denied</td>
-<td>No write access to sandbox</td>
+<td>Sandbox write access</td>
 <td>Review <code>sandbox.path</code></td>
 </tr>
 <tr>
 <td>DBB validation fails</td>
-<td>Wrong <code>dbb_home</code></td>
+<td><code>dbb_home</code></td>
 <td><code>ls $DBB_HOME/lib</code></td>
 </tr>
 <tr>
 <td>Java validation fails</td>
-<td>Wrong <code>java_home</code></td>
+<td><code>java_home</code></td>
 <td><code>$JAVA_HOME/bin/java -version</code></td>
 </tr>
 </tbody>
 </table>
 <h2 id="9-getting-additional-help" tabindex="-1">9. Getting Additional Help</h2>
-<p>If this guide does not resolve the issue:</p>
+<p>If this guide doesn’t resolve the issue:</p>
 <ul>
 <li>Review the setup output and error messages.</li>
 <li>Verify the configuration settings in <code>config.yaml</code>.</li>
@@ -706,17 +650,13 @@ sequenceDiagram
                             <p class="related-pages-title">Related Pages</p>
                             <div class="card-grid">
                                 
-            <a href="installation-verification.html" class="card">
-                <span class="card-title">Installation Verification</span>
-                <span class="card-description">How to confirm that Bank of Z has been installed and deployed correctly.</span>
+            <a href="verification.html" class="card">
+                <span class="card-title">Verifying the Installation</span>
+                <span class="card-description">How to confirm that the deployment succeeded and that the application runs in CICS.</span>
             </a>
-            <a href="debug-cics-transaction-tutorial.html" class="card">
-                <span class="card-title">Tutorial: Debug a CICS Transaction</span>
-                <span class="card-description">Walkthrough of debugging a CICS transaction in Bank of Z.</span>
-            </a>
-            <a href="abend-cino-fix.html" class="card">
-                <span class="card-title">Fixing the CINO Abend</span>
-                <span class="card-description">Diagnosis and fix notes for a specific abend (CINO) encountered in the environment.</span>
+            <a href="omen-abend-fix.html" class="card">
+                <span class="card-title">Fixing the OMEN Transaction Abend</span>
+                <span class="card-description">Diagnosing and fixing the abend in the OMEN main menu transaction, with the related menu and abend-handling programs.</span>
             </a>
                             </div>
                         </div>
@@ -724,15 +664,10 @@ sequenceDiagram
                     <nav class="toc-panel" aria-label="On this page">
   <span class="toc-panel-label">On this page</span>
   <ul class="toc-list">
-<li class="toc-level-2"><a href="#1-overview">1. Overview</a>
-<ul>
-<li class="toc-level-3"><a href="#11-problem-categories">1.1 Problem Categories</a></li>
-</ul>
-</li>
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
 <li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
 <ul>
-<li class="toc-level-3"><a href="#21-component-responsibilities">2.1 Component Responsibilities</a></li>
-<li class="toc-level-3"><a href="#22-troubleshooting-decision-flow">2.2 Troubleshooting Decision Flow</a></li>
+<li class="toc-level-3"><a href="#21-troubleshooting-decision-flow">2.1 Troubleshooting Decision Flow</a></li>
 </ul>
 </li>
 <li class="toc-level-2"><a href="#3-zowe-cli-issues">3. Zowe CLI Issues</a>
@@ -747,7 +682,6 @@ sequenceDiagram
 <li class="toc-level-3"><a href="#41-configuration-file-not-found">4.1 Configuration File Not Found</a></li>
 <li class="toc-level-3"><a href="#42-variable-reference-cannot-be-resolved">4.2 Variable Reference Cannot Be Resolved</a></li>
 <li class="toc-level-3"><a href="#43-invalid-path-format">4.3 Invalid Path Format</a></li>
-<li class="toc-level-3"><a href="#44-configuration-dependencies">4.4 Configuration Dependencies</a></li>
 </ul>
 </li>
 <li class="toc-level-2"><a href="#5-git-and-repository-issues">5. Git and Repository Issues</a>
@@ -766,7 +700,6 @@ sequenceDiagram
 <li class="toc-level-3"><a href="#71-setup-completes-with-errors">7.1 Setup Completes with Errors</a></li>
 <li class="toc-level-3"><a href="#72-dbb-validation-fails">7.2 DBB Validation Fails</a></li>
 <li class="toc-level-3"><a href="#73-java-validation-fails">7.3 Java Validation Fails</a></li>
-<li class="toc-level-3"><a href="#74-setup-stage-validation-sequence">7.4 Setup Stage Validation Sequence</a></li>
 </ul>
 </li>
 <li class="toc-level-2"><a href="#8-quick-reference">8. Quick Reference</a></li>

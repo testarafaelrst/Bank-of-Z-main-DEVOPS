@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Application Components - Bank of Z — IBM Z Banking Application</title>
+    <title>Application Components - Bank of Z – Architecture and Developer Knowledge Base</title>
     <link rel="stylesheet" href="../assets/style.css">
     <script src="../assets/mermaid.js"></script>
     <script>
@@ -23,7 +23,7 @@
 <body>
     <header class="header">
         <div class="header-left">
-            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z — IBM Z Banking Application</a></span>
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z – Architecture and Developer Knowledge Base</a></span>
         </div>
         <div class="header-right">
         </div>
@@ -45,7 +45,7 @@
         <div class="nav-group-label">Application Documentation</div>
         <div class="nav-section">
             <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">About Bank of Z</span>
+                <span class="nav-toggle-text">Overview</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -53,9 +53,8 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="about-overview.html" class="nav-link" data-page-id="about-overview">What is Bank of Z?</a>
-                <a href="about-purpose.html" class="nav-link" data-page-id="about-purpose">Purpose &amp; Use Cases</a>
-                <a href="about-capabilities.html" class="nav-link" data-page-id="about-capabilities">Key Capabilities</a>
+                <a href="project-overview.html" class="nav-link" data-page-id="project-overview">Project Overview and Purpose</a>
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">High-Level Architecture Overview</a>
             </div>
         </div>
         <div class="nav-section">
@@ -68,10 +67,11 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites</a>
-                <a href="installation-setup.html" class="nav-link" data-page-id="installation-setup">Installation &amp; Deployment</a>
-                <a href="local-tools.html" class="nav-link" data-page-id="local-tools">Local Tools Setup</a>
-                <a href="verification.html" class="nav-link" data-page-id="verification">Verification &amp; Smoke Testing</a>
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites and Installation Overview</a>
+                <a href="local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Development Tools Setup</a>
+                <a href="environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
+                <a href="deployment-options.html" class="nav-link" data-page-id="deployment-options">Deployment Options</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verifying the Installation</a>
             </div>
         </div>
         <div class="nav-section">
@@ -84,15 +84,15 @@
                 </span>
             </button>
             <div class="nav-section-items open">
-                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">Architecture Overview</a>
                 <a href="application-components.html" class="nav-link active" data-page-id="application-components">Application Components</a>
-                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application Flow</a>
-                <a href="build-deployment.html" class="nav-link" data-page-id="build-deployment">Build &amp; Deployment Pipeline</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application and Transaction Flow</a>
+                <a href="build-and-deployment-architecture.html" class="nav-link" data-page-id="build-and-deployment-architecture">Build and Deployment Architecture</a>
+                <a href="cics-program-catalog.html" class="nav-link" data-page-id="cics-program-catalog">CICS COBOL Program Catalog</a>
             </div>
         </div>
         <div class="nav-section">
             <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Program Reference</span>
+                <span class="nav-toggle-text">Development Guide</span>
                 <span class="nav-section-chevron">
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -100,41 +100,11 @@
                 </span>
             </button>
             <div class="nav-section-items">
-                <a href="cics-ui-programs.html" class="nav-link" data-page-id="cics-ui-programs">CICS Online (UI) Programs</a>
-                <a href="cics-service-programs.html" class="nav-link" data-page-id="cics-service-programs">CICS Service &amp; Backend Programs</a>
-                <a href="cics-credit-agency.html" class="nav-link" data-page-id="cics-credit-agency">Credit Agency Integration</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Development Workflows</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="workflow-overview.html" class="nav-link" data-page-id="workflow-overview">Development Workflow Overview</a>
-                <a href="zowe-cli-workflow.html" class="nav-link" data-page-id="zowe-cli-workflow">Zowe CLI Workflow</a>
-                <a href="grub-workflow.html" class="nav-link" data-page-id="grub-workflow">GRUB Workflow</a>
-                <a href="best-practices.html" class="nav-link" data-page-id="best-practices">Development Best Practices</a>
-            </div>
-        </div>
-        <div class="nav-section">
-            <button class="nav-section-toggle" type="button">
-                <span class="nav-toggle-text">Tutorials</span>
-                <span class="nav-section-chevron">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </span>
-            </button>
-            <div class="nav-section-items">
-                <a href="tutorial-deploy.html" class="nav-link" data-page-id="tutorial-deploy">Tutorial: Deploy Bank of Z</a>
-                <a href="tutorial-cics-enhancement.html" class="nav-link" data-page-id="tutorial-cics-enhancement">Tutorial: CICS Enhancement Scenario</a>
-                <a href="tutorial-incremental-build.html" class="nav-link" data-page-id="tutorial-incremental-build">Tutorial: Incremental Build</a>
-                <a href="tutorial-debug.html" class="nav-link" data-page-id="tutorial-debug">Tutorial: Debug a CICS Transaction</a>
+                <a href="development-workflows.html" class="nav-link" data-page-id="development-workflows">Development Workflows</a>
+                <a href="workflow-comparison-and-best-practices.html" class="nav-link" data-page-id="workflow-comparison-and-best-practices">Workflow Comparison and Best Practices</a>
+                <a href="tutorial-deploy-and-build.html" class="nav-link" data-page-id="tutorial-deploy-and-build">Tutorials: Deploying and Incremental Builds</a>
+                <a href="tutorial-cics-debug-and-enhancement.html" class="nav-link" data-page-id="tutorial-cics-debug-and-enhancement">Tutorials: CICS Debugging and Enhancement</a>
+                <a href="devops-pipeline-explained.html" class="nav-link" data-page-id="devops-pipeline-explained">DevOps Pipeline Explained</a>
             </div>
         </div>
         <div class="nav-section">
@@ -149,8 +119,22 @@
             <div class="nav-section-items">
                 <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
                 <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="repository-structure-and-scripts.html" class="nav-link" data-page-id="repository-structure-and-scripts">Repository Structure and Scripts</a>
                 <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
-                <a href="repository-structure.html" class="nav-link" data-page-id="repository-structure">Repository Structure</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Troubleshooting</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="troubleshooting-guide.html" class="nav-link" data-page-id="troubleshooting-guide">Troubleshooting Guide</a>
+                <a href="omen-abend-fix.html" class="nav-link" data-page-id="omen-abend-fix">Fixing the OMEN Transaction Abend</a>
             </div>
         </div>
         <div class="nav-divider"></div>
@@ -205,10 +189,10 @@
                             </span>
                         </button>
                         <div class="nav-section-items">
-                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
-                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
-                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
                             <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
                         </div>
                     </div>
                     </div>
@@ -250,231 +234,312 @@
             <div class="page-container">
                 <div class="content-layout">
                     <div class="prose">
-                        
-                        <h1 id="1-application-components" tabindex="-1">1. Application Components</h1>
-<p>Bank of Z consists of several application and infrastructure components that work together to provide a unified banking experience. These components enable the application to deliver modern web-based banking services while leveraging IBM Z transaction-processing technologies.</p>
-<hr>
-<h2 id="11-overview" tabindex="-1">1.1. Overview</h2>
-<p>The Bank of Z application is a hybrid mainframe solution designed to demonstrate the modernization of core banking systems. It bridges the gap between modern cloud-native frontends and robust, high-performance IBM Z backend engines. The application supports two distinct execution paths: a <strong>CICS-based processing path</strong> utilizing relational Db2 databases and an <strong>IMS-based processing path</strong> utilizing hierarchical IMS databases. By integrating these systems with RESTful APIs via z/OS Connect and asynchronous messaging via IBM MQ, the application showcases a resilient, real-time enterprise banking architecture.</p>
-<hr>
-<h2 id="12-system-architecture" tabindex="-1">1.2. System Architecture</h2>
-<p>The Bank of Z architecture is structured into multiple logical tiers: the presentation tier, the API integration tier, the transaction processing tier, the database tier, and the asynchronous messaging tier.</p>
-<h3 id="121-architectural-representation" tabindex="-1">1.2.1. Architectural Representation</h3>
-<p>The following block diagram illustrates the relationships, protocols, and data pathways among all the components of the Bank of Z application:</p>
+                        <details class="source-files-disclosure">
+            <summary>
+                <svg class="sf-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Source Files
+                <span style="margin-left:4px;font-size:11px;color:var(--fg-subtle)">(1)</span>
+            </summary>
+            <div class="source-files-body">
+                <ul class="source-files-list">
+            <li><a href="../sources/docs/about-bank-of-z/index.html">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+                    <path d="M4 2h6l4 4v8a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M10 2v4h4" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                index
+            </a></li>
+                </ul>
+            </div>
+        </details>
+                        <h1 id="application-components" tabindex="-1">Application Components</h1>
+<h2 id="1-overview" tabindex="-1">1. Overview</h2>
+<p>Bank of Z is a hybrid IBM Z banking application. It combines a browser-based user interface with API-driven integration, enterprise transaction processing, shared data services and messaging. Users work with customers, accounts and transactions through one web interface. They don’t need to know which backend processes a request.</p>
+<p>The application is built from these components:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Bank of Z UI</td>
+<td>Browser-based banking interface</td>
+</tr>
+<tr>
+<td>2</td>
+<td>z/OS Connect</td>
+<td>REST API layer between the UI and the backend</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CICS</td>
+<td>Transaction processing for the CICS processing path</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Money and account management IMS database</td>
+<td>Account data for the IMS processing path</td>
+</tr>
+<tr>
+<td>5</td>
+<td>IMS TM</td>
+<td>Transaction processing for the IMS processing path</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Money and account management Db2 database</td>
+<td>Account and transaction data store</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Account history Db2 database</td>
+<td>Historical account and transaction data</td>
+</tr>
+<tr>
+<td>8</td>
+<td>IBM MQ</td>
+<td>Asynchronous messaging with external systems</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Bank of Q</td>
+<td>External banking system used for money transfer scenarios</td>
+</tr>
+</tbody>
+</table>
+<p>The two transaction-processing paths, CICS and IMS TM, differ underneath. The user still sees one consistent application.</p>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<h3 id="21-architectural-approach" tabindex="-1">2.1 Architectural Approach</h3>
+<p>Bank of Z combines modern web technologies with IBM Z transaction-processing systems. It integrates CICS, IMS Transaction Manager, Db2 for z/OS, IMS databases, z/OS Connect and IBM MQ into one banking solution.</p>
+<p>A browser-based UI submits requests. z/OS Connect routes them to the appropriate transaction-processing environment. Business functions run in either CICS or IMS TM, and both share common data and application services.</p>
+<p>The architecture combines:</p>
+<ul>
+<li>A browser-based user interface</li>
+<li>z/OS Connect APIs</li>
+<li>CICS transaction processing</li>
+<li>IMS Transaction Manager (IMS TM)</li>
+<li>Db2 databases</li>
+<li>IMS databases</li>
+<li>MQ messaging</li>
+<li>IBM Z development and DevSecOps tooling</li>
+</ul>
+<p>The solution documentation embeds the architecture diagram with this Markdown reference:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">MARKDOWN</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-markdown">![Architecture Diagram](../about-bank-of-z/images/architecture-diagram.png)</code></pre>
+</div>
+<h3 id="22-high-level-component-diagram" tabindex="-1">2.2 High-Level Component Diagram</h3>
+<p>The diagram below shows the main components and how they connect. The UI calls z/OS Connect over REST. z/OS Connect fronts both the CICS and IMS TM processing paths. The paths store data in Db2 and IMS databases, and IBM MQ links Bank of Z to Bank of Q.</p>
 <div class="mermaid">
 graph TD
-    subgraph Presentation Tier [Presentation Tier]
-        UI[Bank of Z UI - Browser-Based]
-    end
-
-    subgraph API Integration Tier [API Integration Tier]
-        ZCON[z/OS Connect]
-    end
-
-    subgraph Transaction Processing Tier [Transaction Processing Tier]
-        CICS[CICS TS - Transaction Processing]
-        IMSTM[IMS TM - Transaction Manager]
-    end
-
-    subgraph Database and Storage Tier [Database & Storage Tier]
-        DB2_CORE[(Money & Account Db2 Database)]
-        DB2_HIST[(Account History Db2 Database)]
-        IMS_DB[(Money & Account IMS Database)]
-    end
-
-    subgraph Asynchronous Integration Tier [Asynchronous Integration Tier]
-        MQ[IBM MQ Message Queue]
-        BQ[Bank of Q - External System]
-    end
-
-    %% Communications and Flows
-    UI -->|REST APIs JSON/HTTP| ZCON
-    ZCON -->|REST to CICS Service| CICS
-    ZCON -->|REST to IMS Service| IMSTM
-
-    %% CICS Processing Path Datastores
-    CICS -->|SQL Read/Write| DB2_CORE
-    CICS -->|SQL Insert| DB2_HIST
-    CICS -->|MQPUT / MQGET| MQ
-
-    %% IMS Processing Path Datastores
-    IMSTM -->|DL/I Calls| IMS_DB
-    IMSTM -.->|Access| DB2_CORE
-
-    %% External System Integration
-    MQ <-->|Asynchronous Channels| BQ
+    UI[Bank of Z UI] -->|REST APIs| ZC[z/OS Connect]
+    ZC --> CICS[CICS]
+    ZC --> IMSTM[IMS TM]
+    CICS --> DB2M[Money and Account Management Db2]
+    CICS --> DB2H[Account History Db2]
+    IMSTM --> IMSDB[Money and Account Management IMS Database]
+    IMSTM --> DB2M
+    CICS --> MQ[IBM MQ]
+    MQ <--> BOQ[Bank of Q]
 </div>
-<h3 id="122-architectural-description" tabindex="-1">1.2.2. Architectural Description</h3>
-<p>As illustrated in the diagram, requests originate from the <strong>Bank of Z UI</strong> as standard RESTful API payloads. These are processed by the <strong>z/OS Connect</strong> gateway, which transforms JSON payloads into binary structures (such as COBOL copybooks) required by the backends.</p>
-<p>Depending on the targeted transaction path:</p>
-<ol>
-<li><strong>The CICS Path</strong> uses business logic running in CICS to perform operations against the <strong>Money and Account Management Db2 database</strong>, writes audit trials to the <strong>Account History Db2 database</strong>, or queues asynchronous messages to external networks via <strong>IBM MQ</strong>.</li>
-<li><strong>The IMS Path</strong> route routes work to <strong>IMS TM</strong>, executing transaction programs that manipulate data stored inside hierarchical <strong>IMS Databases</strong> or access the shared <strong>Db2 core tables</strong>.</li>
-</ol>
-<hr>
-<h2 id="13-core-application-components" tabindex="-1">1.3. Core Application Components</h2>
-<h3 id="131-bank-of-z-ui" tabindex="-1">1.3.1. Bank of Z UI</h3>
-<p>The Bank of Z user interface provides a modern, browser-based experience for performing banking operations. It abstracts backend complexities, allowing users to manage customer information, view accounts, and perform transaction operations without needing to know which specific backend system (CICS or IMS) is processing the request.</p>
-<h3 id="132-zos-connect" tabindex="-1">1.3.2. z/OS Connect</h3>
-<p>z/OS Connect acts as the primary API gateway and integration layer between the web-based user interface and the backend mainframe transaction environments. It exposes native mainframe services as standard, high-performance RESTful APIs, converting HTTP JSON payloads to mainframe byte-arrays, and vice versa.</p>
-<h3 id="133-cics" tabindex="-1">1.3.3. CICS</h3>
-<p>Customer Information Control System (CICS) delivers the primary enterprise transaction-processing capabilities for the Bank of Z application. It hosts the business logic for customer profile operations, account balance changes, and real-time transaction processing. CICS programs run in a highly secure, scalable, and transactional environment.</p>
-<h3 id="134-money-and-account-management-ims-database" tabindex="-1">1.3.4. Money and Account Management IMS Database</h3>
-<p>Supporting the IMS processing path, this hierarchical IMS database is structured to support high-performance account management operations. It allows IMS transactions to store, update, and fetch customer relationship and financial account data rapidly.</p>
-<h3 id="135-ims-tm" tabindex="-1">1.3.5. IMS TM</h3>
-<p>Information Management System Transaction Manager (IMS TM) manages and schedules the execution of transaction workloads along the IMS processing path. It processes incoming transaction requests for account and customer management, maintaining system integrity and workload balancing.</p>
-<h3 id="136-money-and-account-management-db2-database" tabindex="-1">1.3.6. Money and Account Management Db2 Database</h3>
-<p>This relational database is the primary data store for the CICS processing path. It contains tables holding real-time customer and account balances. In addition to CICS, IMS-based transactional programs can also access this database when shared relational lookups are required.</p>
-<h3 id="137-account-history-db2-database" tabindex="-1">1.3.7. Account History Db2 Database</h3>
-<p>The Account History Db2 database is dedicated to auditing, inquiry, and historical reporting. It archives completed transaction logs and historical statement data, keeping the primary operational tables optimized for real-time transactions.</p>
-<h3 id="138-ibm-mq" tabindex="-1">1.3.8. IBM MQ</h3>
-<p>IBM MQ acts as the asynchronous message-oriented middleware. It guarantees message delivery between Bank of Z and decoupled external components. By utilizing queues, it enables robust inter-application processing without requiring synchronous connections.</p>
-<h3 id="139-bank-of-q" tabindex="-1">1.3.9. Bank of Q</h3>
-<p>Bank of Q represents an independent, external banking system that communicates with Bank of Z. Using IBM MQ as the transport mechanism, Bank of Q exchanges transaction messages to demonstrate realistic inter-bank transfers and asynchronous messaging patterns.</p>
-<hr>
-<h2 id="14-component-relationships" tabindex="-1">1.4. Component Relationships</h2>
-<p>The interplay between components is designed to ensure maximum decoupled operations. The following diagram maps the step-by-step sequence of a standard fund transfer request, highlighting how synchronous API calls, transactional databases, and asynchronous queueing operate in tandem.</p>
+<p>Notes on the diagram:</p>
+<ul>
+<li>The CICS-to-Db2 and IMS TM-to-Db2 links reflect that the Money and Account Management Db2 database is the primary data store for the CICS path and is also accessed by IMS-based transactions.</li>
+<li>Account History Db2 is shown from CICS as the inquiry and reporting data source. Its description doesn’t name a specific consumer.</li>
+<li>Drawing IBM MQ as connected to CICS is a simplification. The source describes MQ only as the messaging link between Bank of Z and external systems.</li>
+</ul>
+<h3 id="23-layered-view" tabindex="-1">2.3 Layered View</h3>
+<p>The components fall into four layers:</p>
+<div class="mermaid">
+graph TD
+    subgraph Presentation
+        UI[Bank of Z UI]
+    end
+    subgraph Integration
+        ZC[z/OS Connect]
+        MQ[IBM MQ]
+    end
+    subgraph Transaction Processing
+        CICS[CICS]
+        IMSTM[IMS TM]
+    end
+    subgraph Data
+        DB2M[Money and Account Management Db2]
+        DB2H[Account History Db2]
+        IMSDB[Money and Account Management IMS DB]
+    end
+    UI --> ZC
+    ZC --> CICS
+    ZC --> IMSTM
+    CICS --> DB2M
+    CICS --> DB2H
+    IMSTM --> IMSDB
+    IMSTM --> DB2M
+    MQ --- CICS
+</div>
+<h2 id="3-presentation-and-api-components" tabindex="-1">3. Presentation and API Components</h2>
+<h3 id="31-bank-of-z-ui" tabindex="-1">3.1 Bank of Z UI</h3>
+<p>The Bank of Z UI is the browser-based interface for banking operations. Through one application interface, users can manage:</p>
+<ul>
+<li>Customer information</li>
+<li>Accounts</li>
+<li>Transactions</li>
+</ul>
+<p>The UI hides which backend system processes each request.</p>
+<h3 id="32-zos-connect" tabindex="-1">3.2 z/OS Connect</h3>
+<p>z/OS Connect is the API layer between the UI and the backend transaction-processing systems. It exposes REST API services that let the UI communicate with both CICS and IMS applications. Because of this, the UI doesn’t need to know about backend protocols or the environment that handles a request.</p>
+<h2 id="4-transaction-processing-components" tabindex="-1">4. Transaction Processing Components</h2>
+<h3 id="41-cics" tabindex="-1">4.1 CICS</h3>
+<p>CICS provides transaction-processing services for the CICS processing path. It handles:</p>
+<ul>
+<li>Customer management</li>
+<li>Account management</li>
+<li>Transaction processing</li>
+</ul>
+<h3 id="42-ims-tm" tabindex="-1">4.2 IMS TM</h3>
+<p>IMS Transaction Manager provides the same kinds of services for the IMS processing path:</p>
+<ul>
+<li>Customer management</li>
+<li>Account management</li>
+<li>Transaction processing</li>
+</ul>
+<h3 id="43-comparing-the-two-processing-paths" tabindex="-1">4.3 Comparing the Two Processing Paths</h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>CICS Path</th>
+<th>IMS Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transaction manager</td>
+<td>CICS</td>
+<td>IMS TM</td>
+</tr>
+<tr>
+<td>Business functions</td>
+<td>Customer, account and transaction processing</td>
+<td>Customer, account and transaction processing</td>
+</tr>
+<tr>
+<td>Primary data store</td>
+<td>Money and Account Management Db2</td>
+<td>Money and Account Management IMS database</td>
+</tr>
+<tr>
+<td>Shared data</td>
+<td>Money and Account Management Db2</td>
+<td>Also accesses Money and Account Management Db2</td>
+</tr>
+<tr>
+<td>API entry point</td>
+<td>z/OS Connect</td>
+<td>z/OS Connect</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-data-components" tabindex="-1">5. Data Components</h2>
+<h3 id="51-money-and-account-management-db2-database" tabindex="-1">5.1 Money and Account Management Db2 Database</h3>
+<p>This database stores account and transaction data. It is the primary data store for the CICS processing path. IMS-based transactions also access it, which makes it a shared data service across both paths.</p>
+<h3 id="52-account-history-db2-database" tabindex="-1">5.2 Account History Db2 Database</h3>
+<p>This database stores historical account and transaction information. It supports inquiry and reporting functions.</p>
+<h3 id="53-money-and-account-management-ims-database" tabindex="-1">5.3 Money and Account Management IMS Database</h3>
+<p>This database supports account management for the IMS processing path. IMS applications use it to manage and retrieve customer and account information.</p>
+<h3 id="54-data-relationships" tabindex="-1">5.4 Data Relationships</h3>
+<div class="mermaid">
+graph LR
+    CICS[CICS Path] -->|primary store| DB2M[(Money and Account Mgmt Db2)]
+    IMS[IMS Path] -->|also accesses| DB2M
+    IMS -->|account management| IMSDB[(Money and Account Mgmt IMS DB)]
+    DB2H[(Account History Db2)] -->|inquiry and reporting data| REP[Inquiry and Reporting]
+</div>
+<h2 id="6-messaging-and-external-integration" tabindex="-1">6. Messaging and External Integration</h2>
+<h3 id="61-ibm-mq" tabindex="-1">6.1 IBM MQ</h3>
+<p>IBM MQ provides messaging for asynchronous communication between Bank of Z and external systems. It supports integration scenarios that need reliable message delivery and decoupled processing.</p>
+<h3 id="62-bank-of-q" tabindex="-1">6.2 Bank of Q</h3>
+<p>Bank of Q represents an external banking system. It exchanges information with Bank of Z through IBM MQ. It is used to demonstrate inter-application communication and money transfer scenarios.</p>
+<h3 id="63-messaging-flow" tabindex="-1">6.3 Messaging Flow</h3>
+<div class="mermaid">
+graph LR
+    BOZ[Bank of Z] -->|message| MQ[IBM MQ]
+    MQ -->|message| BOQ[Bank of Q]
+    BOQ -->|reply| MQ
+    MQ -->|reply| BOZ
+</div>
+<p>Because MQ decouples the two systems, Bank of Z and Bank of Q can process messages independently. Neither has to be available at the same moment the other sends.</p>
+<h2 id="7-component-relationships-and-request-flow" tabindex="-1">7. Component Relationships and Request Flow</h2>
+<h3 id="71-interaction-summary" tabindex="-1">7.1 Interaction Summary</h3>
+<p>The Bank of Z UI communicates with z/OS Connect through REST APIs. z/OS Connect gives access to the transaction-processing environments. Business logic runs there, and data is stored in Db2 for z/OS and IMS databases. IBM MQ handles asynchronous communication with external systems.</p>
+<h3 id="72-typical-request-sequence" tabindex="-1">7.2 Typical Request Sequence</h3>
+<p>The sequence below shows a typical banking request along the CICS path. The IMS path follows the same pattern with IMS TM and its databases.</p>
 <div class="mermaid">
 sequenceDiagram
-    autonumber
-    actor Customer as Bank Customer
+    participant User
     participant UI as Bank of Z UI
-    participant ZCON as z/OS Connect
-    participant CICS as CICS Engine
-    participant DB2 as Db2 Database (Core/History)
+    participant ZC as z/OS Connect
+    participant TP as CICS or IMS TM
+    participant DB as Db2 / IMS Database
+
+    User->>UI: Perform banking operation
+    UI->>ZC: REST API request
+    ZC->>TP: Route to processing path
+    TP->>DB: Read or update data
+    DB-->>TP: Result
+    TP-->>ZC: Response
+    ZC-->>UI: REST API response
+    UI-->>User: Display result
+</div>
+<h3 id="73-money-transfer-sequence-with-bank-of-q" tabindex="-1">7.3 Money Transfer Sequence with Bank of Q</h3>
+<p>This sequence shows an external transfer scenario that uses IBM MQ. The exact queue and message definitions aren’t described in the source, so the sequence is simplified.</p>
+<div class="mermaid">
+sequenceDiagram
+    participant BOZ as Bank of Z
     participant MQ as IBM MQ
-    participant BQ as Bank of Q (External)
+    participant BOQ as Bank of Q
 
-    Customer->>UI: Initiate External Fund Transfer
-    UI->>ZCON: HTTP POST /transfers (JSON Payload)
-    Note over ZCON: Translates JSON to COMMAREA / Container
-    ZCON->>CICS: Invoke Transfer Program (DFHCOMMAREA)
-    
-    critical Perform Transaction
-        CICS->>DB2: Execute SQL Updates (Debit Account)
-        DB2-->>CICS: SQLCODE 0 (Success)
-        CICS->>DB2: Write to Account History Database
-        DB2-->>CICS: SQLCODE 0 (Audit success)
-        CICS->>MQ: Queue Transfer Message (MQPUT to Bank of Q queue)
-        MQ-->>CICS: MQRC_NONE (Message Accepted)
-    end
-
-    CICS-->>ZCON: Return Binary Response Data
-    Note over ZCON: Translates COMMAREA to JSON
-    ZCON-->>UI: HTTP 201 Created (JSON Response)
-    UI-->>Customer: Display Transfer Initiated Confirmation
-
-    %% Asynchronous Flow
-    Note over MQ, BQ: Asynchronous message transmission
-    MQ->>BQ: Deliver Transfer Message
-    BQ-->>MQ: Acknowledge Receipt
+    BOZ->>MQ: Put transfer message
+    MQ->>BOQ: Deliver message asynchronously
+    BOQ-->>MQ: Put response message
+    MQ-->>BOZ: Deliver response
 </div>
-<h3 id="141-sequence-workflow-breakdown" tabindex="-1">1.4.1. Sequence Workflow Breakdown</h3>
-<ol>
-<li><strong>User Request Initiation</strong>: The user requests an external fund transfer via the web browser (UI).</li>
-<li><strong>API Parsing</strong>: <code>z/OS Connect</code> intercepts the JSON request, mapping fields to the specific binary structures required by CICS.</li>
-<li><strong>Core Processing</strong>: The CICS COBOL program initiates a database unit of work, performing updates to account balance records in the <strong>Money and Account Management Db2 database</strong>.</li>
-<li><strong>Audit Trail</strong>: An entry is appended to the <strong>Account History Db2 database</strong> to maintain auditability.</li>
-<li><strong>Decoupled Integration</strong>: To notify the external system (Bank of Q), CICS executes an <code>MQPUT</code> call. This allows the transaction to complete on the mainframe side without waiting for the external system’s immediate availability.</li>
-<li><strong>API Response</strong>: CICS returns execution results back to z/OS Connect, which responds to the UI, completing the synchronous lifecycle.</li>
-<li><strong>Asynchronous Execution</strong>: IBM MQ ensures that the transfer message is reliably delivered to <strong>Bank of Q</strong> for processing.</li>
-</ol>
-<hr>
-<h2 id="15-application-code-and-payload-examples" tabindex="-1">1.5. Application Code and Payload Examples</h2>
-<p>To illustrate how these components communicate, below are sample payloads and transactional structures representing the interface between the <strong>Bank of Z UI</strong>, <strong>z/OS Connect</strong>, and the <strong>Db2 databases</strong>.</p>
-<h3 id="151-api-request-payload-ui-to-zos-connect" tabindex="-1">1.5.1. API Request Payload (UI to z/OS Connect)</h3>
-<p>The web frontend sends a JSON payload to the REST endpoint exposed by z/OS Connect:</p>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">JSON</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-json">{
-  &quot;transactionId&quot;: &quot;TXN98472910&quot;,
-  &quot;sourceAccountNumber&quot;: &quot;0010098273&quot;,
-  &quot;destinationBankCode&quot;: &quot;BANK_OF_Q&quot;,
-  &quot;destinationAccountNumber&quot;: &quot;0099817264&quot;,
-  &quot;transferAmount&quot;: 1500.00,
-  &quot;currency&quot;: &quot;USD&quot;,
-  &quot;memo&quot;: &quot;Payment for external invoice&quot;
-}</code></pre>
-</div>
-<h3 id="152-core-database-operation-cobol--db2-embedded-sql" tabindex="-1">1.5.2. Core Database Operation (COBOL / DB2 Embedded SQL)</h3>
-<p>The following example represents a snippet of the CICS COBOL program executing the database update against the <strong>Money and Account Management Db2 database</strong>:</p>
-<div class="code-block">
-  <div class="code-block-header">
-    <span class="code-block-lang">COBOL</span>
-    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
-  </div>
-  <pre><code class="language-cobol">IDENTIFICATION DIVISION.
-       PROGRAM-ID. BZTRANSFER.
-       
-       DATA DIVISION.
-       WORKING-STORAGE SECTION.
-       EXEC SQL INCLUDE SQLCA END-EXEC.
-       
-       01  DB-VARIABLES.
-           05 DB-AMOUNT          PIC S9(13)V99 COMP-3.
-           05 DB-ACCOUNT-NUM     PIC X(10).
-           
-       LINKAGE SECTION.
-       01  DFHCOMMAREA.
-           05 LK-TXN-ID          PIC X(11).
-           05 LK-SRC-ACCT        PIC X(10).
-           05 LK-DEST-BANK       PIC X(10).
-           05 LK-DEST-ACCT       PIC X(10).
-           05 LK-AMOUNT          PIC S9(13)V99 COMP-3.
-           05 LK-RESPONSE-CODE   PIC S9(4) COMP.
+<h2 id="8-summary" tabindex="-1">8. Summary</h2>
+<p>Bank of Z is a hybrid IBM Z application that brings together:</p>
+<ul>
+<li>A modern browser UI</li>
+<li>API-driven integration through z/OS Connect</li>
+<li>Dual transaction-processing paths in CICS and IMS TM</li>
+<li>Shared data services in Db2 for z/OS and IMS databases</li>
+<li>Asynchronous messaging with the external Bank of Q system through IBM MQ</li>
+</ul>
+<p>Together, these components show how multiple IBM Z technologies can be integrated into one application, with modern APIs, shared data services and DevSecOps workflows.</p>
 
-       PROCEDURE DIVISION.
-       MAIN-PROCESS.
-           MOVE LK-SRC-ACCT TO DB-ACCOUNT-NUM.
-           MOVE LK-AMOUNT   TO DB-AMOUNT.
-
-           * Execute the account debit update
-           EXEC SQL
-               UPDATE ACCOUNT_T
-               SET BALANCE = BALANCE - :DB-AMOUNT
-               WHERE ACCOUNT_NUM = :DB-ACCOUNT-NUM
-           END-EXEC.
-
-           IF SQLCODE NOT = 0
-               MOVE 99 TO LK-RESPONSE-CODE
-               EXEC SQL ROLLBACK END-EXEC
-               EXEC CICS RETURN END-EXEC
-           END-IF.
-
-           * Record transactional history
-           EXEC SQL
-               INSERT INTO TX_HISTORY_T (TX_ID, ACCT_NUM, TX_TYPE, AMOUNT)
-               VALUES (:LK-TXN-ID, :DB-ACCOUNT-NUM, &#039;DEBIT&#039;, :DB-AMOUNT)
-           END-EXEC.
-
-           IF SQLCODE NOT = 0
-               MOVE 98 TO LK-RESPONSE-CODE
-               EXEC SQL ROLLBACK END-EXEC
-           ELSE
-               MOVE 00 TO LK-RESPONSE-CODE
-               EXEC SQL COMMIT END-EXEC
-           END-IF.
-
-           EXEC CICS RETURN END-EXEC.</code></pre>
-</div>
                         <div class="related-pages">
                             <p class="related-pages-title">Related Pages</p>
                             <div class="card-grid">
                                 
+            <a href="cics-program-catalog.html" class="card">
+                <span class="card-title">CICS COBOL Program Catalog</span>
+                <span class="card-description">Program-level documentation for the CICS COBOL programs: the BNKMENU menu, BNK1CAC create account screen, DELACC account deletion and CRDTAGY2 credit agency simulation.</span>
+            </a>
+            <a href="application-flow.html" class="card">
+                <span class="card-title">Application and Transaction Flow</span>
+                <span class="card-description">How a request moves through the system, from the terminal menu through the transactions to DB2 and the audit trail.</span>
+            </a>
             <a href="architecture-overview.html" class="card">
-                <span class="card-title">Architecture Overview</span>
-                <span class="card-description">High-level architectural overview of Bank of Z, covering the CICS, COBOL, DB2, and MQ stack on IBM Z.</span>
-            </a>
-            <a href="cics-ui-programs.html" class="card">
-                <span class="card-title">CICS Online (UI) Programs</span>
-                <span class="card-description">Reference for the CICS BMS online programs that drive the terminal UI: the main menu (BNKMENU) and the Create Account screen (BNK1CAC).</span>
-            </a>
-            <a href="cics-service-programs.html" class="card">
-                <span class="card-title">CICS Service &amp; Backend Programs</span>
-                <span class="card-description">Reference for backend CICS COBOL service programs, including DELACC (account deletion with RACF security and DB2 audit).</span>
+                <span class="card-title">High-Level Architecture Overview</span>
+                <span class="card-description">A summary of the Bank of Z solution: the main building blocks, the technology stack and how the pieces fit together.</span>
             </a>
                             </div>
                         </div>
@@ -482,37 +547,50 @@ sequenceDiagram
                     <nav class="toc-panel" aria-label="On this page">
   <span class="toc-panel-label">On this page</span>
   <ul class="toc-list">
-<li class="toc-level-2"><a href="#11-overview">1.1. Overview</a></li>
-<li class="toc-level-2"><a href="#12-system-architecture">1.2. System Architecture</a>
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
 <ul>
-<li class="toc-level-3"><a href="#121-architectural-representation">1.2.1. Architectural Representation</a></li>
-<li class="toc-level-3"><a href="#122-architectural-description">1.2.2. Architectural Description</a></li>
+<li class="toc-level-3"><a href="#21-architectural-approach">2.1 Architectural Approach</a></li>
+<li class="toc-level-3"><a href="#22-high-level-component-diagram">2.2 High-Level Component Diagram</a></li>
+<li class="toc-level-3"><a href="#23-layered-view">2.3 Layered View</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#13-core-application-components">1.3. Core Application Components</a>
+<li class="toc-level-2"><a href="#3-presentation-and-api-components">3. Presentation and API Components</a>
 <ul>
-<li class="toc-level-3"><a href="#131-bank-of-z-ui">1.3.1. Bank of Z UI</a></li>
-<li class="toc-level-3"><a href="#132-zos-connect">1.3.2. z/OS Connect</a></li>
-<li class="toc-level-3"><a href="#133-cics">1.3.3. CICS</a></li>
-<li class="toc-level-3"><a href="#134-money-and-account-management-ims-database">1.3.4. Money and Account Management IMS Database</a></li>
-<li class="toc-level-3"><a href="#135-ims-tm">1.3.5. IMS TM</a></li>
-<li class="toc-level-3"><a href="#136-money-and-account-management-db2-database">1.3.6. Money and Account Management Db2 Database</a></li>
-<li class="toc-level-3"><a href="#137-account-history-db2-database">1.3.7. Account History Db2 Database</a></li>
-<li class="toc-level-3"><a href="#138-ibm-mq">1.3.8. IBM MQ</a></li>
-<li class="toc-level-3"><a href="#139-bank-of-q">1.3.9. Bank of Q</a></li>
+<li class="toc-level-3"><a href="#31-bank-of-z-ui">3.1 Bank of Z UI</a></li>
+<li class="toc-level-3"><a href="#32-zos-connect">3.2 z/OS Connect</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#14-component-relationships">1.4. Component Relationships</a>
+<li class="toc-level-2"><a href="#4-transaction-processing-components">4. Transaction Processing Components</a>
 <ul>
-<li class="toc-level-3"><a href="#141-sequence-workflow-breakdown">1.4.1. Sequence Workflow Breakdown</a></li>
+<li class="toc-level-3"><a href="#41-cics">4.1 CICS</a></li>
+<li class="toc-level-3"><a href="#42-ims-tm">4.2 IMS TM</a></li>
+<li class="toc-level-3"><a href="#43-comparing-the-two-processing-paths">4.3 Comparing the Two Processing Paths</a></li>
 </ul>
 </li>
-<li class="toc-level-2"><a href="#15-application-code-and-payload-examples">1.5. Application Code and Payload Examples</a>
+<li class="toc-level-2"><a href="#5-data-components">5. Data Components</a>
 <ul>
-<li class="toc-level-3"><a href="#151-api-request-payload-ui-to-zos-connect">1.5.1. API Request Payload (UI to z/OS Connect)</a></li>
-<li class="toc-level-3"><a href="#152-core-database-operation-cobol--db2-embedded-sql">1.5.2. Core Database Operation (COBOL / DB2 Embedded SQL)</a></li>
+<li class="toc-level-3"><a href="#51-money-and-account-management-db2-database">5.1 Money and Account Management Db2 Database</a></li>
+<li class="toc-level-3"><a href="#52-account-history-db2-database">5.2 Account History Db2 Database</a></li>
+<li class="toc-level-3"><a href="#53-money-and-account-management-ims-database">5.3 Money and Account Management IMS Database</a></li>
+<li class="toc-level-3"><a href="#54-data-relationships">5.4 Data Relationships</a></li>
 </ul>
 </li>
+<li class="toc-level-2"><a href="#6-messaging-and-external-integration">6. Messaging and External Integration</a>
+<ul>
+<li class="toc-level-3"><a href="#61-ibm-mq">6.1 IBM MQ</a></li>
+<li class="toc-level-3"><a href="#62-bank-of-q">6.2 Bank of Q</a></li>
+<li class="toc-level-3"><a href="#63-messaging-flow">6.3 Messaging Flow</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#7-component-relationships-and-request-flow">7. Component Relationships and Request Flow</a>
+<ul>
+<li class="toc-level-3"><a href="#71-interaction-summary">7.1 Interaction Summary</a></li>
+<li class="toc-level-3"><a href="#72-typical-request-sequence">7.2 Typical Request Sequence</a></li>
+<li class="toc-level-3"><a href="#73-money-transfer-sequence-with-bank-of-q">7.3 Money Transfer Sequence with Bank of Q</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#8-summary">8. Summary</a></li>
 </ul>
 
 </nav>

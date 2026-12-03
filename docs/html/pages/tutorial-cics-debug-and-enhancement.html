@@ -1,0 +1,774 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorials: CICS Debugging and Enhancement - Bank of Z – Architecture and Developer Knowledge Base</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <script src="../assets/mermaid.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            flowchart: { useMaxWidth: true }
+        });
+    </script>
+
+    <!-- Prism.js for syntax highlighting (bundled — no CDN required) -->
+    <link rel="stylesheet" href="../assets/prism-tomorrow.css">
+    <script src="../assets/prism-core.js"></script>
+    <script src="../assets/prism-languages.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="header-app-name"><a href="../../index.html" style="color: inherit; text-decoration: none;">Bank of Z – Architecture and Developer Knowledge Base</a></span>
+        </div>
+        <div class="header-right">
+        </div>
+    </header>
+    <div class="shell">
+        <aside class="sidebar" id="wiki-sidebar">
+            <nav>
+                
+        <div class="nav-home-wrap">
+            <a href="../../index.html" class="nav-home">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6.5L8 2l6 4.5V14a1 1 0 01-1 1H3a1 1 0 01-1-1V6.5z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                    <path d="M6 15V9h4v6" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+                </svg>
+                Home
+            </a>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Application Documentation</div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Overview</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="project-overview.html" class="nav-link" data-page-id="project-overview">Project Overview and Purpose</a>
+                <a href="architecture-overview.html" class="nav-link" data-page-id="architecture-overview">High-Level Architecture Overview</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Getting Started</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="prerequisites.html" class="nav-link" data-page-id="prerequisites">Prerequisites and Installation Overview</a>
+                <a href="local-tools-setup.html" class="nav-link" data-page-id="local-tools-setup">Local Development Tools Setup</a>
+                <a href="environment-configuration.html" class="nav-link" data-page-id="environment-configuration">Environment Configuration</a>
+                <a href="deployment-options.html" class="nav-link" data-page-id="deployment-options">Deployment Options</a>
+                <a href="verification.html" class="nav-link" data-page-id="verification">Verifying the Installation</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Architecture</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="application-components.html" class="nav-link" data-page-id="application-components">Application Components</a>
+                <a href="application-flow.html" class="nav-link" data-page-id="application-flow">Application and Transaction Flow</a>
+                <a href="build-and-deployment-architecture.html" class="nav-link" data-page-id="build-and-deployment-architecture">Build and Deployment Architecture</a>
+                <a href="cics-program-catalog.html" class="nav-link" data-page-id="cics-program-catalog">CICS COBOL Program Catalog</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle open" type="button">
+                <span class="nav-toggle-text">Development Guide</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items open">
+                <a href="development-workflows.html" class="nav-link" data-page-id="development-workflows">Development Workflows</a>
+                <a href="workflow-comparison-and-best-practices.html" class="nav-link" data-page-id="workflow-comparison-and-best-practices">Workflow Comparison and Best Practices</a>
+                <a href="tutorial-deploy-and-build.html" class="nav-link" data-page-id="tutorial-deploy-and-build">Tutorials: Deploying and Incremental Builds</a>
+                <a href="tutorial-cics-debug-and-enhancement.html" class="nav-link active" data-page-id="tutorial-cics-debug-and-enhancement">Tutorials: CICS Debugging and Enhancement</a>
+                <a href="devops-pipeline-explained.html" class="nav-link" data-page-id="devops-pipeline-explained">DevOps Pipeline Explained</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Reference</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="configuration-reference.html" class="nav-link" data-page-id="configuration-reference">Configuration Reference</a>
+                <a href="commands-reference.html" class="nav-link" data-page-id="commands-reference">Commands Reference</a>
+                <a href="repository-structure-and-scripts.html" class="nav-link" data-page-id="repository-structure-and-scripts">Repository Structure and Scripts</a>
+                <a href="glossary.html" class="nav-link" data-page-id="glossary">Glossary</a>
+            </div>
+        </div>
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">Troubleshooting</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="troubleshooting-guide.html" class="nav-link" data-page-id="troubleshooting-guide">Troubleshooting Guide</a>
+                <a href="omen-abend-fix.html" class="nav-link" data-page-id="omen-abend-fix">Fixing the OMEN Transaction Abend</a>
+            </div>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-group-label">Program Documentation</div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">program</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">src</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+            <div class="nav-section">
+                <button class="nav-section-toggle" type="button">
+                    <span class="nav-toggle-text">base</span>
+                    <span class="nav-section-chevron">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+                <div class="nav-section-items">
+                <div class="nav-section">
+                    <button class="nav-section-toggle" type="button">
+                        <span class="nav-toggle-text">cics</span>
+                        <span class="nav-section-chevron">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="nav-section-items">
+                    <div class="nav-section">
+                        <button class="nav-section-toggle" type="button">
+                            <span class="nav-toggle-text">cobol</span>
+                            <span class="nav-section-chevron">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="nav-section-items">
+                            <a href="../sources/program/src/base/cics/cobol/DELACC.html" class="nav-link">DELACC</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNKMENU.html" class="nav-link">BNKMENU</a>
+                            <a href="../sources/program/src/base/cics/cobol/BNK1CAC.html" class="nav-link">BNK1CAC</a>
+                            <a href="../sources/program/src/base/cics/cobol/CRDTAGY2.html" class="nav-link">CRDTAGY2</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="nav-section">
+        <button class="nav-section-toggle" type="button">
+            <span class="nav-toggle-text">docs</span>
+            <span class="nav-section-chevron">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+        </button>
+        <div class="nav-section-items">
+        <div class="nav-section">
+            <button class="nav-section-toggle" type="button">
+                <span class="nav-toggle-text">about-bank-of-z</span>
+                <span class="nav-section-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="nav-section-items">
+                <a href="../sources/docs/about-bank-of-z/index.html" class="nav-link">index</a>
+            </div>
+        </div>
+        </div>
+    </div>
+            </nav>
+        </aside>
+        <main class="main">
+            <div class="page-container">
+                <div class="content-layout">
+                    <div class="prose">
+                        
+                        <h1 id="tutorials-cics-debugging-and-enhancement" tabindex="-1">Tutorials: CICS Debugging and Enhancement</h1>
+<p>This document provides hands-on tutorials for debugging CICS transactions and implementing functional enhancements within the Bank of Z CICS application. It covers using IBM Z Open Debug in Visual Studio Code with the Debug Profile Service (DPS) and Remote Debug Service (RDS), as well as executing full-lifecycle application enhancements using modern IBM Z development tooling such as Z Understand, Bob AI, and IBM Z Open Editor.</p>
+<hr>
+<h2 id="1-overview" tabindex="-1">1. Overview</h2>
+<p>Modern mainframe application development combines enterprise-grade z/OS transaction processing with modern IDE experiences. The Bank of Z CICS application processes banking transactions—such as customer inquiries (<code>INQCUST</code>)—initiated through web interfaces and routed via z/OS Connect.</p>
+<p>To develop and maintain these services effectively, developers perform two key operational activities:</p>
+<ol>
+<li><strong>Interactive Debugging</strong>: Intercepting running CICS tasks without affecting concurrent users on the CICS region to inspect memory, set breakpoints, and step through COBOL execution.</li>
+<li><strong>Application Enhancement</strong>: Analyzing cross-component dependencies, planning changes, updating COBOL source and data structures, and deploying/verifying updates through automated pipelines.</li>
+</ol>
+<hr>
+<h2 id="2-system-architecture" tabindex="-1">2. System Architecture</h2>
+<p>The Bank of Z architecture links client-facing applications to z/OS middleware and debugging infrastructure. User requests arrive via the web application and pass through z/OS Connect to invoke CICS transactions. When a transaction matching an active debug profile executes, CICS intercepts the task and routes control to Visual Studio Code through the Debug Profile Service and Remote Debug Service.</p>
+<h3 id="21-architectural-components-and-responsibilities" tabindex="-1">2.1. Architectural Components and Responsibilities</h3>
+<p>The debugging and enhancement ecosystem relies on the following components:</p>
+<ul>
+<li><strong>IBM Z Open Debug (VS Code Extension)</strong>: Acts as the Debug Adapter Protocol (DAP) client, rendering COBOL source lines, managing breakpoints, and displaying program variables.</li>
+<li><strong>Remote Debug Service (RDS)</strong>: Runs as a started task listening on port <code>8194</code>, bridging communication between the VS Code DAP client and the Debug Profile Service.</li>
+<li><strong>Debug Profile Service (DPS)</strong>: A RESTful service listening on port <code>8192</code> that registers debug triggers. It ensures that only transactions executed under a specified TSO user ID are intercepted.</li>
+<li><strong>CICS Region (<code>CICSBOZ</code>)</strong>: Executes application programs (such as <code>INQCUST</code>). When compiled with the <code>TEST</code> or <code>TEST(SOURCE)</code> compiler option, CICS suspends matching tasks and registers them with the DPS.</li>
+<li><strong>z/OS Connect</strong>: Exposes CICS programs as RESTful APIs to client applications like the Bank of Z web interface.</li>
+</ul>
+<hr>
+<h2 id="3-tutorial-debugging-a-cics-transaction" tabindex="-1">3. Tutorial: Debugging a CICS Transaction</h2>
+<p>This tutorial walks through debugging the <code>INQCUST</code> COBOL customer inquiry program using IBM Z Open Debug in VS Code.</p>
+<h3 id="31-prerequisites" tabindex="-1">3.1. Prerequisites</h3>
+<p>Ensure the following prerequisites are met:</p>
+<ul>
+<li>The Bank of Z application is built and deployed.</li>
+<li>VS Code is installed with the <strong>IBM Developer for z/OS Enterprise Edition (IDzEE)</strong> extension pack (including IBM Z Open Debug).</li>
+<li>The target CICS region is active, and the <code>OMEN</code> transaction is reachable.</li>
+<li><code>INQCUST</code> is compiled with <code>TEST</code> or <code>TEST(SOURCE)</code> to generate side-file listings (<code>.dbg</code>).</li>
+</ul>
+<h3 id="32-debug-interaction-sequence" tabindex="-1">3.2. Debug Interaction Sequence</h3>
+<p>The following diagram illustrates the lifecycle of a parked debug session when a transaction is triggered from the web application:</p>
+<h3 id="33-step-1-configure-the-zowe-zopendebug-profile" tabindex="-1">3.3. Step 1: Configure the Zowe zOpenDebug Profile</h3>
+<p>The repository provides a pre-configured <code>zOpenDebug</code> profile block. Configure the host connection and secure credentials.</p>
+<ol>
+<li>Open <code>zowe.config.user.json</code> (created from <code>zowe.config.user.json.template</code>) and configure the host:<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">JSON</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-json">{
+     &quot;profiles&quot;: {
+       &quot;bank-of-z&quot;: {
+         &quot;properties&quot;: {
+           &quot;host&quot;: &quot;192.168.1.10&quot;
+         },
+         &quot;secure&quot;: [&quot;user&quot;, &quot;password&quot;]
+       }
+     }
+   }</code></pre>
+</div>
+</li>
+<li>Store your credentials in the secure credential vault:<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">zowe config secure</code></pre>
+</div>
+Enter your TSO user ID and password when prompted.</li>
+<li>Validate profile resolution:<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">BASH</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-bash">zowe config list --root</code></pre>
+</div>
+Confirm <code>bank-of-z.zOpenDebug</code> lists <code>dpsPort: 8192</code> and <code>rdsPort: 8194</code>.</li>
+</ol>
+<h3 id="34-step-2-verify-the-launch-configuration" tabindex="-1">3.4. Step 2: Verify the Launch Configuration</h3>
+<p>Verify <code>.vscode/launch.json</code> contains the <code>zOpenDebug</code> parked session configuration:</p>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">JSON</span>
+    <button class="code-block-copy" type="button" onclick="(function(btn){var pre=btn.closest('.code-block').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},2000)});})(this)">Copy</button>
+  </div>
+  <pre><code class="language-json">{
+  &quot;version&quot;: &quot;0.2.0&quot;,
+  &quot;configurations&quot;: [
+    {
+      &quot;type&quot;: &quot;zOpenDebug&quot;,
+      &quot;request&quot;: &quot;launch&quot;,
+      &quot;name&quot;: &quot;Z Open Debug: Connect to a parked debug session&quot;,
+      &quot;connection&quot;: {
+        &quot;type&quot;: &quot;zowe&quot;,
+        &quot;name&quot;: &quot;bank-of-z.zOpenDebug&quot;
+      }
+    }
+  ]
+}</code></pre>
+</div>
+<p>This configuration connects to tasks already parked on the DPS waiting for debugger attachment.</p>
+<h3 id="35-step-3-create-and-activate-a-debug-profile" tabindex="-1">3.5. Step 3: Create and Activate a Debug Profile</h3>
+<ol>
+<li>Open the <strong>Zowe Explorer</strong> view in VS Code.</li>
+<li>In the <strong>Z/OS DEBUGGER PROFILES</strong> section, expand <strong>Debug Profiles</strong>, right-click <strong>CICS</strong>, and select <strong>Create</strong>.</li>
+<li>Specify the profile parameters:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Profile name</strong></td>
+<td><code>INQCUST-debug</code></td>
+<td>Arbitrary descriptive identifier</td>
+</tr>
+<tr>
+<td><strong>CICS system</strong></td>
+<td><code>CICSBOZ</code></td>
+<td>Target CICS region identifier</td>
+</tr>
+<tr>
+<td><strong>Load module / program</strong></td>
+<td><code>INQCUST</code></td>
+<td>Program to intercept</td>
+</tr>
+<tr>
+<td><strong>Qualified user ID</strong></td>
+<td><code>CICSUSER</code></td>
+<td>TSO/CICS user ID executing the request</td>
+</tr>
+</tbody>
+</table>
+<ol start="4">
+<li>Save the profile.</li>
+<li>Right-click the newly created profile and select <strong>Activate for Debug</strong>. A bug icon with a green indicator confirms the profile is active.</li>
+</ol>
+<h3 id="36-step-4-trigger-the-cics-transaction" tabindex="-1">3.6. Step 4: Trigger the CICS Transaction</h3>
+<ol>
+<li>Navigate to the Bank of Z web application interface.</li>
+<li>Search for a customer whose ID begins with <code>C</code> (e.g., <code>C0001</code>).</li>
+<li>The web request routes through z/OS Connect to <code>INQCUST</code>. CICS intercepts the transaction and parks the execution.</li>
+</ol>
+<blockquote>
+<p><strong>Note on Timeouts</strong>: Requests routed through z/OS Connect have a timeout defined in <code>cics.xml</code> via the <code>requestTimeout</code> attribute of <code>&lt;zosconnect_cicsIpicConnection&gt;</code> (default is 5 minutes). If debug sessions exceed this limit, adjust <code>cics.xml</code> (generated via <code>.setup/setup/setup-zosconnect-server.sh</code>).</p>
+</blockquote>
+<h3 id="37-step-5-attach-the-debug-session-and-inspect-execution" tabindex="-1">3.7. Step 5: Attach the Debug Session and Inspect Execution</h3>
+<ol>
+<li>Switch to the <strong>Run and Debug</strong> view in VS Code (<code>Ctrl+Shift+D</code> / <code>Cmd+Shift+D</code>).</li>
+<li>Select <strong>Z Open Debug: Connect to a parked debug session</strong> from the launch dropdown.</li>
+<li>Press <code>F5</code> or click <strong>Start Debugging</strong>.</li>
+<li>The debugger attaches to the parked session, opens <code>INQCUST.cbl</code>, and pauses execution on the first statement.</li>
+</ol>
+<p>Use the VS Code debug controls to step through execution:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Shortcut</th>
+<th>Execution Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Continue</strong></td>
+<td><code>F5</code></td>
+<td>Runs to the next breakpoint or program completion</td>
+</tr>
+<tr>
+<td><strong>Step Over</strong></td>
+<td><code>F10</code></td>
+<td>Executes the current statement without stepping into paragraphs/subprograms</td>
+</tr>
+<tr>
+<td><strong>Step Into</strong></td>
+<td><code>F11</code></td>
+<td>Steps inside a called sub-program or internal routine</td>
+</tr>
+<tr>
+<td><strong>Step Out</strong></td>
+<td><code>Shift+F11</code></td>
+<td>Executes remaining statements in the current routine and returns to the caller</td>
+</tr>
+<tr>
+<td><strong>Stop</strong></td>
+<td><code>Shift+F5</code></td>
+<td>Terminates debug session immediately; abends the CICS task with <code>ADBS</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="38-troubleshooting-debug-sessions" tabindex="-1">3.8. Troubleshooting Debug Sessions</h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Probable Cause</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cannot connect to parked session</td>
+<td>Transaction ran before debug attach was initiated; profile inactive</td>
+<td>Activate DPS profile before triggering the transaction from the web UI</td>
+</tr>
+<tr>
+<td>Disassembly shown instead of source</td>
+<td>Missing listing file or invalid <code>.zdx.json</code> path</td>
+<td>Check USS listing path in <code>.zdx.json</code> and ensure compile step produced <code>.dbg</code></td>
+</tr>
+<tr>
+<td>Transaction abends with <code>ADBS</code></td>
+<td>Debug session stopped instead of disconnected</td>
+<td>Use <strong>Disconnect</strong> to let the CICS transaction finish normally</td>
+</tr>
+<tr>
+<td>Intercepting other users’ tasks</td>
+<td>User ID omitted or wildcarded in profile</td>
+<td>Set the <code>userId</code> field in the debug profile to your specific user ID</td>
+</tr>
+<tr>
+<td>RDS connection refused</td>
+<td>Port 8194 blocked or RDS task inactive</td>
+<td>Confirm network access to port 8194 and verify the RDS started task status</td>
+</tr>
+<tr>
+<td>Unverified breakpoints (hollow)</td>
+<td>Local source file mismatch with z/OS listing</td>
+<td>Synchronize local workspace source with the compiled load module version</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="4-tutorial-cics-enhancement-scenario" tabindex="-1">4. Tutorial: CICS Enhancement Scenario</h2>
+<p>This scenario demonstrates planning, implementing, and deploying an application-wide enhancement: adding a new customer email field across the Bank of Z CICS application.</p>
+<h3 id="41-overview-and-objectives" tabindex="-1">4.1. Overview and Objectives</h3>
+<p>The enhancement lifecycle involves:</p>
+<ul>
+<li>Analyzing the CICS application architecture and data flow.</li>
+<li>Assessing cross-program impact using Z Understand and Bob AI.</li>
+<li>Modifying database structures, copybooks, and COBOL programs.</li>
+<li>Compiling and deploying updated artifacts through automated pipelines.</li>
+<li>Verifying functional changes via the web application interface.</li>
+</ul>
+<h3 id="42-enhancement-lifecycle-flow" tabindex="-1">4.2. Enhancement Lifecycle Flow</h3>
+<div class="mermaid">
+graph LR
+    subgraph Phase_1 [Analysis & Planning]
+        A[Explore Codebase with Z Understand] --> B[Perform Impact Analysis]
+        B --> C[Generate Implementation Plan with Bob AI]
+    end
+
+    subgraph Phase_2 [Implementation]
+        C --> D[Update Database Definitions]
+        D --> E[Modify COBOL Source in Z Open Editor]
+    end
+
+    subgraph Phase_3 [Build & Verification]
+        E --> F[Run Build & Deployment Pipeline]
+        F --> G[Validate DB & Verify in Web UI]
+    end
+</div>
+<h3 id="43-part-1-understand-and-plan-the-enhancement" tabindex="-1">4.3. Part 1: Understand and Plan the Enhancement</h3>
+<p>Before making code modifications, analyze the application dependencies to determine all affected artifacts:</p>
+<ol>
+<li><strong>Architecture Exploration</strong>: Use <strong>Z Understand</strong> to inspect the call hierarchy, copybooks, and data structures used across the CICS transactions.</li>
+<li><strong>Impact Analysis</strong>: Identify all components referencing customer records:
+<ul>
+<li>Data storage definitions and database layouts.</li>
+<li>Shared copybooks defining the customer record schema.</li>
+<li>Inquiry (<code>INQCUST</code>) and update COBOL source files.</li>
+<li>API mapping definitions in z/OS Connect.</li>
+</ul>
+</li>
+<li><strong>Planning with AI Assistance</strong>: Use <strong>Bob AI</strong> to create an implementation checklist and step-by-step modification plan covering database alterations and program changes.</li>
+</ol>
+<h3 id="44-part-2-implement-deploy-and-validate-the-enhancement" tabindex="-1">4.4. Part 2: Implement, Deploy, and Validate the Enhancement</h3>
+<ol>
+<li><strong>Modify Database and Application Artifacts</strong>:
+<ul>
+<li>Update the customer data definition to accommodate the new email field.</li>
+<li>Update relevant copybook records.</li>
+<li>Edit COBOL programs using <strong>IBM Z Open Editor</strong> to populate, validate, and return the email field.</li>
+</ul>
+</li>
+<li><strong>Build and Deploy</strong>:
+<ul>
+<li>Trigger the automated build and deployment pipeline to recompile COBOL source files with debug side-files and install new load modules into the CICS region.</li>
+</ul>
+</li>
+<li><strong>Validate and Verify</strong>:
+<ul>
+<li>Inspect the updated database definitions to ensure the schema update succeeded.</li>
+<li>Launch the Bank of Z web application, retrieve a customer record, and verify that the newly added email field displays and updates correctly.</li>
+</ul>
+</li>
+</ol>
+
+                        <div class="related-pages">
+                            <p class="related-pages-title">Related Pages</p>
+                            <div class="card-grid">
+                                
+            <a href="cics-program-catalog.html" class="card">
+                <span class="card-title">CICS COBOL Program Catalog</span>
+                <span class="card-description">Program-level documentation for the CICS COBOL programs: the BNKMENU menu, BNK1CAC create account screen, DELACC account deletion and CRDTAGY2 credit agency simulation.</span>
+            </a>
+            <a href="troubleshooting-guide.html" class="card">
+                <span class="card-title">Troubleshooting Guide</span>
+                <span class="card-description">Common problems and how to resolve them across installation, deployment and runtime.</span>
+            </a>
+                            </div>
+                        </div>
+                    </div>
+                    <nav class="toc-panel" aria-label="On this page">
+  <span class="toc-panel-label">On this page</span>
+  <ul class="toc-list">
+<li class="toc-level-2"><a href="#1-overview">1. Overview</a></li>
+<li class="toc-level-2"><a href="#2-system-architecture">2. System Architecture</a>
+<ul>
+<li class="toc-level-3"><a href="#21-architectural-components-and-responsibilities">2.1. Architectural Components and Responsibilities</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#3-tutorial-debugging-a-cics-transaction">3. Tutorial: Debugging a CICS Transaction</a>
+<ul>
+<li class="toc-level-3"><a href="#31-prerequisites">3.1. Prerequisites</a></li>
+<li class="toc-level-3"><a href="#32-debug-interaction-sequence">3.2. Debug Interaction Sequence</a></li>
+<li class="toc-level-3"><a href="#33-step-1-configure-the-zowe-zopendebug-profile">3.3. Step 1: Configure the Zowe zOpenDebug Profile</a></li>
+<li class="toc-level-3"><a href="#34-step-2-verify-the-launch-configuration">3.4. Step 2: Verify the Launch Configuration</a></li>
+<li class="toc-level-3"><a href="#35-step-3-create-and-activate-a-debug-profile">3.5. Step 3: Create and Activate a Debug Profile</a></li>
+<li class="toc-level-3"><a href="#36-step-4-trigger-the-cics-transaction">3.6. Step 4: Trigger the CICS Transaction</a></li>
+<li class="toc-level-3"><a href="#37-step-5-attach-the-debug-session-and-inspect-execution">3.7. Step 5: Attach the Debug Session and Inspect Execution</a></li>
+<li class="toc-level-3"><a href="#38-troubleshooting-debug-sessions">3.8. Troubleshooting Debug Sessions</a></li>
+</ul>
+</li>
+<li class="toc-level-2"><a href="#4-tutorial-cics-enhancement-scenario">4. Tutorial: CICS Enhancement Scenario</a>
+<ul>
+<li class="toc-level-3"><a href="#41-overview-and-objectives">4.1. Overview and Objectives</a></li>
+<li class="toc-level-3"><a href="#42-enhancement-lifecycle-flow">4.2. Enhancement Lifecycle Flow</a></li>
+<li class="toc-level-3"><a href="#43-part-1-understand-and-plan-the-enhancement">4.3. Part 1: Understand and Plan the Enhancement</a></li>
+<li class="toc-level-3"><a href="#44-part-2-implement-deploy-and-validate-the-enhancement">4.4. Part 2: Implement, Deploy, and Validate the Enhancement</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+    /* toc-spy.js — highlights the active heading in the TOC panel on scroll */
+    (function () {
+      function init() {
+        var panel = document.querySelector('.toc-panel');
+        if (!panel) return;
+        var links = Array.prototype.slice.call(panel.querySelectorAll('a[href^="#"]'));
+        if (!links.length) return;
+
+        var headingIds = links.map(function (a) { return a.getAttribute('href').slice(1); });
+        var headings = headingIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+        function clearActive() {
+          panel.querySelectorAll('.toc-active').forEach(function (el) { el.classList.remove('toc-active'); });
+          panel.querySelectorAll('.toc-parent-active').forEach(function (el) { el.classList.remove('toc-parent-active'); });
+        }
+
+        function setActive(id) {
+          clearActive();
+          var link = panel.querySelector('a[href="#' + id + '"]');
+          if (!link) return;
+          link.classList.add('toc-active');
+          var li = link.closest('li');
+          if (li) {
+            var parentLi = li.parentElement && li.parentElement.closest('li');
+            if (parentLi) parentLi.classList.add('toc-parent-active');
+          }
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActive(entry.target.id);
+            }
+          });
+        }, { rootMargin: '0px 0px -70% 0px', threshold: 0 });
+
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+    </script>
+    <script>
+    /* sidebar-toggle.js — persists open/closed state across navigation */
+    (function () {
+
+      var STORAGE_KEY = 'sb_open';
+
+      function getOpenSet() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function saveOpenSet(set) {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(set)); } catch (e) {}
+      }
+
+      function findItems(toggle) {
+        var node = toggle.nextSibling;
+        while (node) {
+          if (node.nodeType === 1 && node.classList.contains('nav-section-items'))
+            return node;
+          node = node.nextSibling;
+        }
+        return null;
+      }
+
+      function toggleKey(toggle, index) {
+        var label = (toggle.querySelector('.nav-toggle-text') || toggle).textContent.trim().replace(/\s+/g, ' ');
+        return index + ':' + label;
+      }
+
+      function openSection(toggle, items, key, set) {
+        toggle.classList.add('open');
+        items.classList.add('open');
+        if (set) set[key] = true;
+      }
+
+      function closeSection(toggle, items, key, set) {
+        toggle.classList.remove('open');
+        items.classList.remove('open');
+        if (set) set[key] = false;
+      }
+
+      function init() {
+        var sidebar = document.getElementById('wiki-sidebar');
+        var toggles = Array.prototype.slice.call(
+          document.querySelectorAll('.nav-section-toggle')
+        );
+
+        var activeIdx = -1;
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+          if (items.querySelector('.nav-link.active')) {
+            activeIdx = idx;
+          }
+        });
+
+        var savedSet = getOpenSet();
+        var openSet = savedSet || {};
+
+        if (activeIdx !== -1) {
+          openSet[toggleKey(toggles[activeIdx], activeIdx)] = true;
+        }
+
+        toggles.forEach(function (toggle, idx) {
+          var items = findItems(toggle);
+          if (!items) return;
+
+          var key = toggleKey(toggle, idx);
+          var shouldOpen = openSet[key] === true;
+
+          if (shouldOpen) {
+            toggle.classList.add('open');
+            items.classList.add('open');
+          }
+
+          toggle.addEventListener('click', function () {
+            var nowOpen = toggle.classList.contains('open');
+            if (nowOpen) {
+              closeSection(toggle, items, key, openSet);
+            } else {
+              openSection(toggle, items, key, openSet);
+            }
+            saveOpenSet(openSet);
+          });
+        });
+
+        saveOpenSet(openSet);
+
+        /* Restore sidebar scroll position after sections are expanded so the
+           scroll height is correct when we apply scrollTop. */
+        if (sidebar) {
+          try {
+            var savedScroll = sessionStorage.getItem('sb_scroll');
+            if (savedScroll !== null) { sidebar.scrollTop = parseInt(savedScroll, 10) || 0; }
+          } catch (_e) {}
+        }
+
+        window.addEventListener('pagehide', function () {
+          saveOpenSet(openSet);
+          if (sidebar) {
+            try { sessionStorage.setItem('sb_scroll', String(sidebar.scrollTop)); } catch (_e) {}
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+    })();
+    </script>
+    <script>
+    /* nav-tracking.js — only stamps sessionStorage when clicking a source-file link
+       that lives inside the "Source Files" disclosure section, not from sidebar or cards. */
+    (function () {
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+        if (!link) return;
+        var href = link.getAttribute('href');
+        if (!href || href.indexOf('sources/') === -1) return;
+        /* Only set referrer when the click originates from inside the Source Files
+           disclosure (.source-files-disclosure). Any other path — sidebar, cards,
+           direct navigation — must not set a referrer. */
+        if (!link.closest('.source-files-disclosure')) return;
+        try {
+          sessionStorage.setItem('wiki_referrer', JSON.stringify({
+            href: location.href,
+            title: document.title,
+            file: location.pathname.split('/').pop()
+          }));
+        } catch (_e) {}
+      });
+    })();
+    </script>
+    <footer class="wiki-footer">Made by IBM Bob Premium Package for Z</footer>
+</body>
+</html>
