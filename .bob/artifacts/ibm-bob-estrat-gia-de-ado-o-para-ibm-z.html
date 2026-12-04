@@ -1,0 +1,97 @@
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>IBM Bob: Estratégia de Adoção e Capacidades para IBM Z</title>
+<style>
+  body { margin:0; background:#ffffff; color:#1f2328; font-family:-apple-system,"Segoe UI",system-ui,sans-serif; font-size:14px; line-height:1.6; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 24px; }
+  .tags span { display:inline-block; background:#eef2f7; color:#57606a; border-radius:12px; padding:2px 12px; font-size:12px; margin-right:6px; }
+  h1 { font-size:24px; line-height:1.3; margin:14px 0 4px; }
+  .sub { color:#57606a; font-size:14px; margin:0 0 24px; }
+  section { background:#f7f8fa; border:1px solid #e5e7eb; border-radius:8px; padding:16px 18px; margin-bottom:16px; }
+  h2 { font-size:16px; margin:0 0 4px; }
+  .badge { font-size:12px; color:#57606a; margin:0 0 10px; }
+  p { margin:0 0 10px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  .card { background:#ffffff; border:1px solid #e5e7eb; border-radius:6px; padding:10px 12px; }
+  .card b { display:block; margin-bottom:2px; }
+  .card span { color:#57606a; }
+  .kpi { text-align:center; }
+  .kpi .n { font-size:28px; font-weight:700; line-height:1.2; color:#3b82d4; }
+  .accent { border-left:3px solid #3b82d4; }
+  .owner { color:#3b82d4; font-size:12px; }
+  footer { text-align:center; font-size:12px; color:#57606a; border-top:1px solid #e5e7eb; margin-top:24px; padding-top:12px; }
+  @media (max-width:600px){ .grid,.grid3{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tags"><span>IBM &amp; NTT Data</span><span>Modernização Mainframe</span></div>
+  <h1>IBM Bob: Estratégia de Adoção e Capacidades para IBM Z</h1>
+  <p class="sub">Alinhamento executivo e técnico para posicionamento, arquitetura e superação de barreiras culturais no Bradesco.</p>
+
+  <section>
+    <h2>Posicionamento de Solução vs. Risco de Comoditização</h2>
+    <p class="badge">Programas COMP e CNPJ</p>
+    <p>Com a transição de grandes bancos para modelos de subscrição anual e a concorrência direta de LLMs genéricos (Copilot, OpenAI, Anthropic), a venda isolada de ferramenta corre risco de rejeição por similaridade de prompts.</p>
+    <div class="grid">
+      <div class="card"><b>Risco identificado</b><span>Tratar a IA como assistente de código genérico gera outputs comparáveis e comoditiza a proposta de valor.</span></div>
+      <div class="card accent"><b>Diretriz estratégica</b><span>Comercializar uma abordagem completa de resolução de negócio, ancorada em governança, metadados e contexto Z.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Controle &amp; Cobertura Z</h2>
+    <div class="grid" style="margin-top:8px">
+      <div class="card kpi"><div class="n">100%</div><span>COBOL, PL/I, JCL, Rexx e Assembler</span></div>
+      <div class="card kpi"><div class="n">200</div><span>BobCoins/hora (limite por usuário)</span></div>
+    </div>
+    <div class="card" style="margin-top:10px"><b>Painel de governança tokenizada</b><span>Gestão granular de orçamento (ex.: cota de 2.000 moedas) com habilitação seletiva de extensões.</span></div>
+  </section>
+
+  <section>
+    <h2>Arquitetura de 4 Camadas &amp; z/Understand</h2>
+    <p class="badge">SaaS Híbrido · On-Prem OpenShift</p>
+    <div class="grid">
+      <div class="card"><b>Bob Core &amp; Orquestração</b><span>Camadas de interação (VS Code/CLI), contexto, orquestração e Model Gateway multi-LLM (Granite, Anthropic, Mistral, OpenAI).</span></div>
+      <div class="card"><b>Mecanismo z/Understand</b><span>Ingestão de metadados para construir grafos de dependência entre copybooks, programas e jobs, superando a análise de arquivos isolados.</span></div>
+    </div>
+    <div class="grid3" style="margin-top:10px">
+      <div class="card"><b>Perfil zArchitect</b><span>Mapeamento sistêmico prévio a alterações.</span></div>
+      <div class="card"><b>Perfil zCode</b><span>Geração, refatoração e revisão de código.</span></div>
+      <div class="card"><b>Agents.md &amp; Skills</b><span>Adesão a regras locais (ex.: Exavision).</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Demonstração &amp; Casos Reais</h2>
+    <p class="badge">Zowe + MCP Server</p>
+    <p>Operação em painel lateral do VS Code com acesso direto a PDS e copybooks, sem emulador 3270.</p>
+    <div class="card" style="margin-bottom:8px"><b>Fault Analysis</b><span>Listagem direta de abends e Job IDs por HLQ, dispensando extração manual pelo time de operações.</span></div>
+    <div class="card" style="margin-bottom:8px"><b>Documentação viva</b><span>Criação de páginas HTML com fluxo transacional e diagramas para onboarding acelerado.</span></div>
+    <div class="card"><b>Código &amp; massa de teste</b><span>Geração de lógica COBOL (validação de CPF), JCL e lote com 1.000 registros sintéticos.</span></div>
+  </section>
+
+  <section>
+    <h2>Desafios de Adoção Cultural &amp; Segurança</h2>
+    <div class="grid" style="margin-top:8px">
+      <div class="card"><b>Barreira de IDE</b><span>Especialistas seniores habituados à tela verde demandam capacitação conceitual sobre VS Code antes da adoção de agentes de IA.</span></div>
+      <div class="card"><b>Homologação bancária</b><span>Trâmites de segurança do banco são o principal risco de cronograma; busca-se liberação do modelo SaaS enquanto o On-Premise avança.</span></div>
+    </div>
+    <div class="card accent" style="margin-top:10px"><b>Estratégia de implementação: squad piloto</b><span>Implantação de uma esteira COBOL guiada por agentes e skills, replicando o modelo já validado em Java antes do rollout massivo.</span></div>
+  </section>
+
+  <section>
+    <h2>Plano de Ação &amp; Próximos Passos</h2>
+    <p class="badge">Tarefas ativas</p>
+    <div class="card" style="margin-bottom:8px"><b>Workshop prático e hands-on com NTT Data</b><span>Revisão de casos reais com falhas e dúvidas operacionais da semana.</span><br /><span class="owner">@Rafael Testa / Próxima semana</span></div>
+    <div class="card" style="margin-bottom:8px"><b>Alinhamento executivo de governança</b><span>Reunião com Emerson, Tássi, Thiaguinho e Fernand para fechar tese de adoção.</span><br /><span class="owner">@Rafael Testa / TBD</span></div>
+    <div class="card"><b>Integração Control-M &amp; MCP Protocol</b><span>Avaliar APIs do Bradesco e validar visualização de malhas com time de DevOps.</span><br /><span class="owner">@Rafael Testa / @Valtinho / TBD</span></div>
+  </section>
+
+  <footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

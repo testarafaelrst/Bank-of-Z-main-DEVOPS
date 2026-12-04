@@ -57,15 +57,17 @@ Standards for COBOL, PL/I and JCL are enforced via the workspace skill `bank-of-
 
 ## Technical Documentation
 
-**Locations:** `docs/docs/architecture/` (`application-components.md`, `application-flow.md`, `build-and-deployment.md`), `docs/program/`, and per-program technical specs (Markdown, in Portuguese) kept in `.bobz/specs/`.
+**Locations:** `docs/docs/architecture/` (`application-components.md`, `application-flow.md`, `build-and-deployment.md`), `docs/program/`, `docs/explain/`, and per-program technical specs (Markdown, in Portuguese) kept in `.bobz/specs/`.
 
 | Program | Documentation File(s) | Description/Purpose |
 |---------|----------------------|---------------------|
 | `src/base/batch/cobol/LSTCUST.cbl` | `.bobz/specs/LSTCUST-technical-spec.md` | Batch customer listing |
-| `src/base/batch/cobol/DEVOPSPL.cbl` | `.bobz/specs/DEVOPSPL-technical-spec.md` | Standalone batch, no file I/O (DevOps pipeline demo) |
+| `src/base/batch/cobol/DEVOPSPL.cbl` | `.bobz/specs/DEVOPSPL-technical-spec.md`, `docs/explain/developer_DEVOPSPL.md` | Standalone batch, no file I/O (DevOps pipeline demo) |
+| `src/base/batch/cobol/CPFVALID.cbl` | `.bobz/specs/CPFVALID-technical-spec.md` | Validação em lote dos dígitos verificadores de CPFs (batch, arquivo sequencial → relatório) |
 | `src/base/batch/cobol/BANKTRX.cbl` | `docs/docs/architecture/application-components.md` | Standalone batch, no file I/O |
 | `src/base/cics/cobol/BANKDATA.cbl` | `docs/docs/architecture/application-components.md` | Data load/initialization |
-| `src/base/cics/cobol/BNKMENU.cbl` | `docs/program/src/base/cics/cobol/BNKMENU.md` | Main menu |
+| `src/base/cics/cobol/BNKMENU.cbl` | `docs/program/src/base/cics/cobol/BNKMENU.md`, `docs/explain/business_BNKMENU.md` | Main menu UI |
+| `src/base/cics/cobol/BNK1CAC.cbl` | `docs/program/src/base/cics/cobol/BNK1CAC.md`, `docs/explain/business_BNK1CAC.md` | Create account UI (pseudoconversational, tran OCAC) |
 | `src/base/cics/cobol/CRDTAGY2.cbl` | `docs/program/src/base/cics/cobol/CRDTAGY2.md` | Credit agency interaction |
 | `src/base/cics/cobol/BNKSECCK.cbl` | `.bobz/specs/BNKSECCK-technical-spec.md`, `.bobz/specs/RACF-security-technical-index.md` | RACF security check |
 | `src/base/cics/cobol/CREACC.cbl` | `.bobz/specs/CREACC-technical-spec.md` | Create account |
